@@ -1,0 +1,3304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PanelVerse — Dark-Mode Manhwa &amp; Manga Catalog</title>
+    <meta
+      name="description"
+      content="Dark-mode Manhwa &amp; Manga reading catalog with instant search, genre filtering, chapter tracking, and Telegram chapter links."
+    />
+    <!-- UPDATE canonical, og:url, og:image, and twitter:image WITH YOUR GITHUB PAGES URL & PREVIEW BANNER -->
+    <link rel="canonical" href="https://chauszaid888-a11y.github.io/" />
+    <meta property="og:site_name" content="PanelVerse" />
+    <meta property="og:title" content="PanelVerse — Dark-Mode Manhwa &amp; Manga Catalog" />
+    <meta
+      property="og:description"
+      content="Dark-mode Manhwa &amp; Manga reading catalog with instant search, genre filtering, chapter tracking, and Telegram chapter links."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chauszaid888-a11y.github.io/" />
+    <meta property="og:image" content="https://chauszaid888-a11y.github.io/preview-banner.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://chauszaid888-a11y.github.io/preview-banner.jpg" />
+    <meta name="theme-color" content="#0b0d12" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ef4444'/%3E%3Cpath d='M7 7h8v18H7V7zm10 0h8v8h-8V7zm0 10h8v8h-8v-8z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+
+    <!-- PASTE HILLTOPADS META VERIFICATION TAG HERE -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-obsidian: #0b0d12;
+        --bg-elevated: #131722;
+        --bg-elevated-soft: #171c29;
+        --bg-hover: #1d2333;
+        --bg-glass: rgba(11, 13, 18, 0.84);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent-crimson: #ef4444;
+        --accent-coral: #f97316;
+        --accent-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+        --accent-soft: rgba(239, 68, 68, 0.14);
+        --accent-border: rgba(239, 68, 68, 0.36);
+        --success-bg: rgba(16, 185, 129, 0.14);
+        --success-text: #34d399;
+        --ongoing-bg: rgba(239, 68, 68, 0.18);
+        --ongoing-text: #fca5a5;
+        --completed-bg: rgba(56, 189, 248, 0.16);
+        --completed-text: #7dd3fc;
+        --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+        --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+        --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --container-max: 1240px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background-color: var(--bg-obsidian);
+        background-image:
+          radial-gradient(ellipse 80% 45% at 50% -10%, rgba(239, 68, 68, 0.08), transparent 65%),
+          radial-gradient(ellipse 60% 40% at 90% 10%, rgba(249, 115, 22, 0.05), transparent 60%);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.55;
+        letter-spacing: 0.005em;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      input,
+      a {
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-coral);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 16px;
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 24px;
+        }
+      }
+
+      /* Sticky Top Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--bg-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .navbar-inner {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        min-height: 60px;
+        padding-block: 8px;
+      }
+
+      @media (max-width: 639px) {
+        .navbar-inner {
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto auto;
+          gap: 8px 10px;
+          padding-block: 8px 10px;
+        }
+
+        .nav-search-wrap {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+      }
+
+      .brand-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding-inline: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: opacity 160ms var(--ease-out);
+      }
+
+      .brand-btn:hover {
+        opacity: 0.9;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--accent-gradient);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+        flex-shrink: 0;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+      }
+
+      .brand-wordmark span {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-search-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        justify-self: end;
+      }
+
+      @media (max-width: 639px) {
+        .nav-search-wrap {
+          max-width: none;
+          justify-self: stretch;
+        }
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 42px;
+        padding: 0 38px 0 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent-border);
+        background: var(--bg-elevated-soft);
+      }
+
+      .search-clear {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .search-clear.visible {
+        display: inline-flex;
+      }
+
+      .search-clear:hover {
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .tg-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 10px;
+        background: var(--accent-gradient);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
+        transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+      }
+
+      .tg-nav-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+      }
+
+      .tg-nav-btn:active {
+        transform: translateY(0);
+      }
+
+      @media (max-width: 380px) {
+        .navbar-inner {
+          gap: 8px;
+        }
+
+        .brand-btn {
+          gap: 7px;
+          padding-inline: 0;
+        }
+
+        .brand-wordmark {
+          font-size: 1.06rem;
+        }
+
+        .tg-nav-btn {
+          padding: 0 11px;
+          gap: 6px;
+          font-size: 0.8rem;
+        }
+      }
+
+      /* Main Content Shell */
+      main {
+        padding-block: 20px 56px;
+      }
+
+      @media (min-width: 768px) {
+        main {
+          padding-block: 28px 72px;
+        }
+      }
+
+      .view-hidden {
+        display: none !important;
+      }
+
+      /* Featured Hero Banner */
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-elevated);
+        min-height: 360px;
+        display: grid;
+        align-items: end;
+        box-shadow: var(--shadow-card);
+      }
+
+      @media (min-width: 768px) {
+        .hero-card {
+          min-height: 410px;
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          gap: 32px;
+        }
+      }
+
+      .hero-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .hero-backdrop img,
+      .hero-backdrop svg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.52;
+        transform: scale(1.02);
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          linear-gradient(90deg, rgba(11, 13, 18, 0.96) 0%, rgba(11, 13, 18, 0.84) 55%, rgba(11, 13, 18, 0.45) 100%),
+          linear-gradient(180deg, rgba(11, 13, 18, 0.15) 0%, rgba(11, 13, 18, 0.94) 100%);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 24px 20px;
+        max-width: 680px;
+      }
+
+      @media (min-width: 768px) {
+        .hero-content {
+          padding: 40px 44px;
+        }
+      }
+
+      .hero-kicker-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .hero-featured-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: #fca5a5;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .rating-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: rgba(11, 13, 18, 0.76);
+        border: 1px solid var(--border-strong);
+        color: #fbbf24;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .status-badge.ongoing {
+        background: var(--ongoing-bg);
+        color: var(--ongoing-text);
+        border: 1px solid rgba(239, 68, 68, 0.28);
+      }
+
+      .status-badge.completed {
+        background: var(--completed-bg);
+        color: var(--completed-text);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+      }
+
+      .hero-title {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+        color: var(--text-primary);
+      }
+
+      .hero-meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .hero-genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .genre-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .hero-synopsis {
+        margin: 0 0 20px;
+        color: #cbd5e1;
+        font-size: 0.94rem;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @media (max-width: 479px) {
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .hero-actions .btn-primary,
+        .hero-actions .btn-secondary {
+          width: 100%;
+        }
+      }
+
+      .hero-poster-wrap {
+        display: none;
+        position: relative;
+        z-index: 2;
+        padding-right: 44px;
+      }
+
+      @media (min-width: 900px) {
+        .hero-poster-wrap {
+          display: block;
+        }
+      }
+
+      .hero-poster-frame {
+        width: 210px;
+        aspect-ratio: 2 / 3;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+        background: var(--bg-obsidian);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: var(--accent-gradient);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.32);
+        transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.07);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      /* Genre Filter Bar */
+      .genre-section {
+        margin-top: 24px;
+      }
+
+      .genre-rail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        padding-right: 20px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      @media (max-width: 767px) {
+        .genre-rail {
+          -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        }
+      }
+
+      .genre-rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .genre-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          transform 140ms var(--ease-out);
+      }
+
+      .genre-chip:hover {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+        background: var(--bg-hover);
+      }
+
+      .genre-chip.active {
+        background: var(--accent-gradient);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
+      }
+
+      /* Latest Updates Catalog Grid */
+      .catalog-section {
+        margin-top: 22px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .section-count {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (min-width: 640px) {
+        .catalog-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .catalog-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      .series-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition:
+          transform 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          background-color 180ms var(--ease-out);
+      }
+
+      .series-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        background: var(--bg-elevated-soft);
+      }
+
+      .card-cover-btn {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        overflow: hidden;
+        background: #0f131d;
+        text-align: left;
+      }
+
+      .poster-media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms var(--ease-out);
+      }
+
+      .series-card:hover .poster-media {
+        transform: scale(1.03);
+      }
+
+      .card-cover-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 13, 18, 0.55) 0%, transparent 32%, rgba(11, 13, 18, 0.85) 100%);
+        pointer-events: none;
+      }
+
+      .card-top-badges {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        pointer-events: none;
+      }
+
+      .card-top-badges .status-badge,
+      .card-top-badges .rating-badge {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      @media (min-width: 768px) {
+        .card-body {
+          padding: 14px;
+          gap: 10px;
+        }
+      }
+
+      .card-title-btn {
+        text-align: left;
+        display: block;
+        width: 100%;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text-primary);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transition: color 150ms var(--ease-out);
+      }
+
+      .card-title-btn:hover .card-title {
+        color: #fca5a5;
+      }
+
+      .card-submeta {
+        margin-top: 4px;
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-chapters {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 4px;
+      }
+
+      .chapter-chip-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        font-size: 0.78rem;
+        transition:
+          background-color 150ms var(--ease-out),
+          border-color 150ms var(--ease-out),
+          color 150ms var(--ease-out);
+      }
+
+      .chapter-chip-btn:hover {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: var(--accent-border);
+      }
+
+      .chapter-chip-btn.is-read {
+        opacity: 0.62;
+        color: var(--text-muted);
+      }
+
+      .chapter-chip-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .chapter-chip-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chapter-chip-btn.is-read .chapter-chip-label {
+        color: var(--text-secondary);
+      }
+
+      .chapter-chip-date {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .read-pill {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .new-pill {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: #fca5a5;
+        font-size: 0.64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        flex-shrink: 0;
+      }
+
+      /* Continue Reading Horizontal Rail */
+      .continue-section {
+        margin-top: 22px;
+      }
+
+      .continue-rail {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .continue-rail::-webkit-scrollbar {
+        display: none;
+      }
+
+      .continue-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 248px;
+        max-width: 290px;
+        flex-shrink: 0;
+        padding: 10px;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        text-align: left;
+        transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+      }
+
+      .continue-card:hover {
+        border-color: var(--accent-border);
+        background: var(--bg-hover);
+        transform: translateY(-2px);
+      }
+
+      .continue-thumb {
+        width: 46px;
+        height: 68px;
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-obsidian);
+      }
+
+      .continue-meta {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .continue-title {
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 4px;
+      }
+
+      .continue-resume {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #fca5a5;
+        white-space: nowrap;
+      }
+
+      /* Empty State */
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 48px 20px;
+        text-align: center;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+      }
+
+      .empty-state h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+      }
+
+      .empty-state p {
+        margin: 0 0 18px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* Ad Slot Container (Home, Grid, Detail & Modal) */
+      .inline-ad-section {
+        margin-top: 24px;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .home-ad-section {
+        margin-top: 32px;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .catalog-grid-ad {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        padding-block: 6px;
+      }
+
+      .ad-frame {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 340px;
+        padding: 12px;
+        border-radius: var(--radius-lg);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+      }
+
+      .ad-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .ad-slot-300x250 {
+        width: 100%;
+        max-width: 300px;
+        min-height: 250px;
+        border-radius: 10px;
+        border: 1px dashed rgba(255, 255, 255, 0.14);
+        background: rgba(11, 13, 18, 0.72);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 16px;
+        color: var(--text-muted);
+        overflow: hidden;
+      }
+
+      .ad-slot-placeholder-title {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+      }
+
+      .ad-slot-placeholder-sub {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      /* Series Detail View */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        font-size: 0.88rem;
+        font-weight: 600;
+        transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+      }
+
+      .back-btn:hover {
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+      }
+
+      .detail-hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 20px;
+        border-radius: var(--radius-xl);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-card);
+      }
+
+      @media (min-width: 768px) {
+        .detail-hero {
+          grid-template-columns: 240px 1fr;
+          gap: 32px;
+          padding: 28px;
+        }
+      }
+
+      .detail-poster {
+        width: 180px;
+        aspect-ratio: 2 / 3;
+        margin-inline: auto;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-obsidian);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      }
+
+      @media (min-width: 768px) {
+        .detail-poster {
+          width: 100%;
+          margin-inline: 0;
+        }
+      }
+
+      .detail-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .detail-title {
+        margin: 0 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .detail-alt {
+        margin: 0 0 14px;
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+      }
+
+      .detail-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        margin-bottom: 14px;
+        font-size: 0.86rem;
+        color: var(--text-secondary);
+      }
+
+      .detail-genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      .detail-synopsis {
+        margin: 0 0 22px;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        max-width: 70ch;
+      }
+
+      .detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn-icon-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .btn-icon-action:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+
+      .btn-icon-action.is-bookmarked {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: #fca5a5;
+      }
+
+      /* Chapter List Section */
+      .chapters-panel {
+        margin-top: 24px;
+        padding: 20px;
+        border-radius: var(--radius-xl);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+      }
+
+      @media (min-width: 768px) {
+        .chapters-panel {
+          padding: 24px 28px;
+        }
+      }
+
+      .chapters-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .chapters-heading-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .chapters-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chapters-controls {
+          width: auto;
+        }
+      }
+
+      .chapter-search-input {
+        flex: 1;
+        min-width: 190px;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-obsidian);
+        color: var(--text-primary);
+        font-size: 0.88rem;
+      }
+
+      .chapter-search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .chapter-search-input:focus {
+        outline: none;
+        border-color: var(--accent-border);
+      }
+
+      .sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 10px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .sort-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--bg-hover);
+      }
+
+      .chapter-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .chapter-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-height: 56px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        text-align: left;
+        transition:
+          border-color 150ms var(--ease-out),
+          background-color 150ms var(--ease-out),
+          transform 150ms var(--ease-out);
+      }
+
+      .chapter-row:hover {
+        border-color: var(--accent-border);
+        background: var(--bg-hover);
+        transform: translateX(2px);
+      }
+
+      .chapter-row.is-latest {
+        border-color: rgba(239, 68, 68, 0.32);
+        background: linear-gradient(90deg, rgba(239, 68, 68, 0.09) 0%, rgba(11, 13, 18, 0.95) 65%);
+      }
+
+      .chapter-row.is-read {
+        opacity: 0.64;
+      }
+
+      .chapter-row-main {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        min-width: 0;
+      }
+
+      .chapter-row-title {
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .chapter-row.is-read .chapter-row-title {
+        color: var(--text-secondary);
+      }
+
+      .tag-latest {
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: #fca5a5;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .tag-read {
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .chapter-row-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+      }
+
+      .tg-mini-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-secondary);
+        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .chapter-row:hover .tg-mini-icon {
+        background: var(--accent-soft);
+        color: #fca5a5;
+      }
+
+      /* 5-Second Ad Gate Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(5, 7, 11, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 110ms var(--ease-out), visibility 0s linear 110ms;
+      }
+
+      .modal-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 110ms var(--ease-out), visibility 0s linear 0s;
+      }
+
+      .modal-card {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        padding: 22px 20px;
+        border-radius: var(--radius-xl);
+        background: #151a27;
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-modal);
+        transform: translateY(8px) scale(0.985);
+        transition: transform 130ms var(--ease-out);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+      }
+
+      .modal-backdrop.open .modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        font-size: 1.25rem;
+        line-height: 1;
+        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .modal-close:hover {
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .modal-series-name {
+        margin: 0 44px 4px 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #fca5a5;
+      }
+
+      .modal-chapter-title {
+        margin: 0 44px 8px 0;
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text-primary);
+      }
+
+      .modal-instruction {
+        margin: 0 0 16px;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+
+      @media (max-width: 360px) {
+        .modal-backdrop {
+          padding: 10px;
+        }
+
+        .modal-card {
+          padding: 18px 12px;
+        }
+      }
+
+      .modal-ad-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 12px;
+        border-radius: var(--radius-lg);
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        margin-bottom: 16px;
+      }
+
+      .modal-ad-slot {
+        width: 100%;
+        min-height: 250px;
+        overflow: hidden;
+      }
+
+      .countdown-panel {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .countdown-ring-wrap {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .countdown-ring-svg {
+        width: 46px;
+        height: 46px;
+        transform: rotate(-90deg);
+      }
+
+      .countdown-ring-track {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.1);
+        stroke-width: 4;
+      }
+
+      .countdown-ring-fill {
+        fill: none;
+        stroke: url(#pvRingGradient);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 113.1;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 280ms linear;
+      }
+
+      .countdown-number {
+        position: absolute;
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+
+      .countdown-bar-col {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .countdown-status-text {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 7px;
+      }
+
+      .countdown-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .countdown-progress-bar {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: var(--accent-gradient);
+        transition: width 280ms linear;
+      }
+
+      .modal-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 700;
+        transition:
+          background 180ms var(--ease-out),
+          color 180ms var(--ease-out),
+          transform 160ms var(--ease-out),
+          opacity 160ms var(--ease-out);
+      }
+
+      .modal-action-btn.is-disabled {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      .modal-action-btn.is-ready {
+        background: var(--accent-gradient);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+      }
+
+      .modal-action-btn.is-ready:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.06);
+      }
+
+      .modal-tg-note {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .modal-tg-note p {
+        margin: 0;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        color: var(--text-secondary);
+      }
+
+      .modal-tg-join-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: #fca5a5;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+      }
+
+      .modal-tg-join-btn:hover {
+        background: rgba(239, 68, 68, 0.24);
+        color: #ffffff;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-subtle);
+        background: rgba(11, 13, 18, 0.9);
+        padding-block: 28px 36px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .footer-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-tg-link {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #fca5a5;
+        transition: color 150ms var(--ease-out);
+      }
+
+      .footer-tg-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      .footer-disclaimer {
+        margin: 0;
+        max-width: 620px;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: var(--text-muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Shared SVG gradient definition for countdown ring -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="pvRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="100%" stop-color="#f97316" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Sticky Top Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="PanelVerse Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M4 4h7v16H4V4zm9 0h7v7h-7V4zm0 9h7v7h-7v-7z" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">Panel<span>Verse</span></span>
+        </button>
+
+        <div class="nav-search-wrap">
+          <label for="searchInput" class="sr-only">Search manhwa or manga by title, author, or genre</label>
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search title, author, or genre..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <a
+          id="navTelegramLink"
+          class="tg-nav-btn"
+          href="https://t.me/+HhpJJKCYXOY5MWVl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21.5 4.5L2.8 11.7c-.9.35-.88 1.63.03 1.95l4.7 1.64 1.82 5.63c.27.84 1.33 1.05 1.9.38l2.7-3.17 4.92 3.58c.74.54 1.79.13 1.97-.77L22.9 5.93c.18-.9-.67-1.69-1.4-1.43z"
+              fill="currentColor"
+            />
+          </svg>
+          <span>Join Telegram</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HOME VIEW -->
+      <section id="homeView" aria-label="Catalog Home">
+        <!-- Featured Hero Banner -->
+        <div id="heroContainer"></div>
+
+        <!-- Genre Filter Chips -->
+        <nav class="genre-section" aria-label="Genre filters">
+          <div id="genreRail" class="genre-rail"></div>
+        </nav>
+
+        <!-- Home Top 300x250 Banner Ad Slot -->
+        <section class="inline-ad-section" aria-label="Sponsored banner">
+          <div class="ad-frame">
+            <span class="ad-label">Sponsored</span>
+            <div class="ad-slot-300x250" id="homeTopAdSlot">
+              <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+              <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+              <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Continue Reading Rail (shown when localStorage has reading history) -->
+        <section id="continueReadingSection" class="continue-section view-hidden" aria-labelledby="continueReadingHeading">
+          <div class="section-header">
+            <h2 id="continueReadingHeading" class="section-title">Continue Reading</h2>
+          </div>
+          <div id="continueReadingRail" class="continue-rail"></div>
+        </section>
+
+        <!-- Latest Updates Grid -->
+        <section class="catalog-section" aria-labelledby="catalogHeading">
+          <div class="section-header">
+            <h2 id="catalogHeading" class="section-title">Latest Updates</h2>
+            <span id="catalogCount" class="section-count tabular-nums"></span>
+          </div>
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </section>
+
+        <!-- Home Bottom 300x250 Banner Ad Slot -->
+        <section class="home-ad-section" aria-label="Sponsored banner">
+          <div class="ad-frame">
+            <span class="ad-label">Sponsored</span>
+            <div class="ad-slot-300x250" id="homeBottomAdSlot">
+              <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+              <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+              <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- SERIES DETAIL VIEW -->
+      <section id="detailView" class="view-hidden" aria-label="Series Details"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-row">
+          <span class="brand-wordmark">Panel<span>Verse</span></span>
+          <a
+            id="footerTelegramLink"
+            class="footer-tg-link"
+            href="https://t.me/+HhpJJKCYXOY5MWVl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Telegram Channel ↗
+          </a>
+        </div>
+        <p class="footer-disclaimer">
+          DMCA &amp; Info Notice: PanelVerse acts solely as a chapter index and catalog. No comic panels, images, or
+          media files are hosted directly on this site; all external links open official community Telegram posts.
+        </p>
+      </div>
+    </footer>
+
+    <!-- 6-Second Ad Gate Modal -->
+    <div
+      id="adGateModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adGateChapterTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-card">
+        <button type="button" id="adGateCloseBtn" class="modal-close" aria-label="Close modal">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <p id="adGateSeriesTitle" class="modal-series-name"></p>
+        <h2 id="adGateChapterTitle" class="modal-chapter-title"></h2>
+        <p class="modal-instruction">Support us — please stay on this screen for 6 seconds to unlock your Telegram link.</p>
+
+        <div class="modal-ad-wrap">
+          <span class="ad-label">Sponsored</span>
+          <div class="ad-slot-300x250 modal-ad-slot" id="modalAdSlot">
+            <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+            <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+            <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+          </div>
+        </div>
+
+        <div class="countdown-panel">
+          <div class="countdown-ring-wrap" aria-hidden="true">
+            <svg class="countdown-ring-svg" viewBox="0 0 44 44">
+              <circle class="countdown-ring-track" cx="22" cy="22" r="18" />
+              <circle id="countdownRingFill" class="countdown-ring-fill" cx="22" cy="22" r="18" />
+            </svg>
+            <span id="countdownNumber" class="countdown-number tabular-nums">6</span>
+          </div>
+          <div class="countdown-bar-col">
+            <div id="countdownStatusText" class="countdown-status-text tabular-nums">
+              Preparing Telegram link in 6s...
+            </div>
+            <div class="countdown-track" aria-hidden="true">
+              <div id="countdownProgressBar" class="countdown-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <a
+          id="adGateActionBtn"
+          class="modal-action-btn is-disabled"
+          href="#pending"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled="true"
+        >
+          Please wait 6s...
+        </a>
+
+        <div class="modal-tg-note">
+          <p>New here? Join the Telegram channel first so chapter links open smoothly.</p>
+          <a
+            id="modalTelegramJoinBtn"
+            class="modal-tg-join-btn"
+            href="https://t.me/+HhpJJKCYXOY5MWVl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join Channel ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =========================================================================
+      // PANELVERSE CONTENT MANAGER (PRIVATE DEVELOPER-ONLY WORKFLOW)
+      // -------------------------------------------------------------------------
+      // How to add a new series or chapter in 30 seconds on GitHub:
+      // 1. Update TELEGRAM_CHANNEL_URL below with your real Telegram channel URL.
+      // 2. To add a new chapter: push or unshift a new object into that series'
+      //    `chapters` array: { num: 10, title: "Chapter Name", date: "Today", tgUrl: "https://t.me/YOUR_CHANNEL/10" }
+      // 3. To add a new series: copy one object inside SERIES_DATA and change
+      //    `id`, `title`, `author`, `genres`, `synopsis`, `coverUrl`, and `chapters`.
+      //    Leave `coverUrl` / `bannerUrl` empty ("") to use automatic bespoke SVG art.
+      // =========================================================================
+
+      const TELEGRAM_CHANNEL_URL = "https://t.me/+HhpJJKCYXOY5MWVl";
+
+      const GENRES = ["All", "Saved", "Action", "Romance", "Drama", "Fantasy", "Mature", "Mystery"];
+
+      const SERIES_DATA = [
+        {
+          id: "ashen-sovereign",
+          title: "Ashen Sovereign",
+          altTitle: "잿빛 군주",
+          author: "Kaelen Yoon",
+          status: "Ongoing",
+          rating: "4.9",
+          views: "482K",
+          genres: ["Action", "Fantasy", "Drama"],
+          coverUrl: "",
+          bannerUrl: "",
+          synopsis:
+            "After the Seventh Citadel collapses into ember-choked ruins, disgraced swordsman Rayen Calder inherits a fractured crown that remembers every duel fought by its past bearers. Hunted by the High Conclave, he must unite rival border clans before the winter eclipse seals the realm.",
+          featured: true,
+          theme: {
+            primary: "#ef4444",
+            secondary: "#7f1d1d",
+            glow: "#f97316",
+            motif: "blade"
+          },
+          // Replace each `tgUrl` below with your real Telegram chapter post link (e.g., https://t.me/c/123456789/12)
+          chapters: [
+            { num: 9, title: "Throne of Cinders", date: "2h ago", tgUrl: "https://t.me/YOUR_CHANNEL/109" /* Paste Ch. 9 Telegram post link */ },
+            { num: 8, title: "Oath Under Iron Rain", date: "3d ago", tgUrl: "https://t.me/YOUR_CHANNEL/108" /* Paste Ch. 8 Telegram post link */ },
+            { num: 7, title: "The Red Bastion", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/107" /* Paste Ch. 7 Telegram post link */ },
+            { num: 6, title: "Ashes of the Northern Gate", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/106" /* Paste Ch. 6 Telegram post link */ },
+            { num: 5, title: "Echoes in Obsidian", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/105" /* Paste Ch. 5 Telegram post link */ },
+            { num: 4, title: "A Pact Sealed in Frost", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/104" /* Paste Ch. 4 Telegram post link */ },
+            { num: 3, title: "Steel and Ember", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/103" /* Paste Ch. 3 Telegram post link */ },
+            { num: 2, title: "The Shattered Banner", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/102" /* Paste Ch. 2 Telegram post link */ },
+            { num: 1, title: "Fall of the Seventh Spire", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/101" /* Paste Ch. 1 Telegram post link */ }
+          ]
+        },
+        {
+          id: "velvet-and-thorns",
+          title: "Velvet & Thorns",
+          altTitle: "벨벳과 가시",
+          author: "Sora Takahashi",
+          status: "Ongoing",
+          rating: "4.8",
+          views: "315K",
+          genres: ["Romance", "Drama", "Mature"],
+          coverUrl: "",
+          bannerUrl: "",
+          synopsis:
+            "Inside a prestigious botanical conservatory masking old-money rivalries, archivist Claire Vance enters a calculated engagement with cold-eyed heir Julian Arden. What starts as a fragile contract to protect her family's estate turns into a maze of whispered loyalties and unspoken devotion.",
+          featured: false,
+          theme: {
+            primary: "#f43f5e",
+            secondary: "#4c0519",
+            glow: "#fb7185",
+            motif: "rose"
+          },
+          // Replace each `tgUrl` below with your real Telegram chapter post link
+          chapters: [
+            { num: 8, title: "Midnight Conservatory", date: "5h ago", tgUrl: "https://t.me/YOUR_CHANNEL/208" /* Paste Ch. 8 Telegram post link */ },
+            { num: 7, title: "Glasshouse Promises", date: "4d ago", tgUrl: "https://t.me/YOUR_CHANNEL/207" /* Paste Ch. 7 Telegram post link */ },
+            { num: 6, title: "The Crimson Ribbon", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/206" /* Paste Ch. 6 Telegram post link */ },
+            { num: 5, title: "Letters Never Sent", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/205" /* Paste Ch. 5 Telegram post link */ },
+            { num: 4, title: "Winter Waltz", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/204" /* Paste Ch. 4 Telegram post link */ },
+            { num: 3, title: "A Fragile Truce", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/203" /* Paste Ch. 3 Telegram post link */ },
+            { num: 2, title: "The Heir's Ledger", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/202" /* Paste Ch. 2 Telegram post link */ },
+            { num: 1, title: "Thorns at Dusk", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/201" /* Paste Ch. 1 Telegram post link */ }
+          ]
+        },
+        {
+          id: "glass-meridian",
+          title: "Glass Meridian",
+          altTitle: "유리 자오선",
+          author: "Min-jun Park",
+          status: "Ongoing",
+          rating: "4.7",
+          views: "198K",
+          genres: ["Mystery", "Drama", "Action"],
+          coverUrl: "",
+          bannerUrl: "",
+          synopsis:
+            "When an entire express train vanishes between coastal stations in heavy fog, forensic cartographer Seo-yeon Han uncovers a subterranean rail network erased from every civic blueprint. Every clue drags her closer to a syndicate rewriting the city's memory.",
+          featured: false,
+          theme: {
+            primary: "#38bdf8",
+            secondary: "#0c4a6e",
+            glow: "#f97316",
+            motif: "prism"
+          },
+          // Replace each `tgUrl` below with your real Telegram chapter post link
+          chapters: [
+            { num: 7, title: "Platform Zero", date: "1d ago", tgUrl: "https://t.me/YOUR_CHANNEL/307" /* Paste Ch. 7 Telegram post link */ },
+            { num: 6, title: "The Missing Blueprint", date: "6d ago", tgUrl: "https://t.me/YOUR_CHANNEL/306" /* Paste Ch. 6 Telegram post link */ },
+            { num: 5, title: "Signal in the Fog", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/305" /* Paste Ch. 5 Telegram post link */ },
+            { num: 4, title: "Subway 14", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/304" /* Paste Ch. 4 Telegram post link */ },
+            { num: 3, title: "Broken Compass", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/303" /* Paste Ch. 3 Telegram post link */ },
+            { num: 2, title: "Static on Line Three", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/302" /* Paste Ch. 2 Telegram post link */ },
+            { num: 1, title: "The 11:42 Departure", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/301" /* Paste Ch. 1 Telegram post link */ }
+          ]
+        },
+        {
+          id: "starlight-atelier",
+          title: "Starlight Atelier",
+          altTitle: "별빛 아틀리에",
+          author: "Hana Nishimura",
+          status: "Completed",
+          rating: "4.9",
+          views: "640K",
+          genres: ["Romance", "Fantasy", "Mystery"],
+          coverUrl: "",
+          bannerUrl: "",
+          synopsis:
+            "In a lantern-lit clockwork capital where celestial glassmakers trap constellations inside pocket astrolabes, apprentice artisan Mira signs on with an enigmatic master craftsman. Together they decode a century-old sky chart before the final comet passes.",
+          featured: false,
+          theme: {
+            primary: "#f97316",
+            secondary: "#431407",
+            glow: "#fbbf24",
+            motif: "astrolabe"
+          },
+          // Replace each `tgUrl` below with your real Telegram chapter post link
+          chapters: [
+            { num: 10, title: "Final Constellation (End)", date: "2d ago", tgUrl: "https://t.me/YOUR_CHANNEL/410" /* Paste Ch. 10 Telegram post link */ },
+            { num: 9, title: "Comet Over Belltower", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/409" /* Paste Ch. 9 Telegram post link */ },
+            { num: 8, title: "Lanterns on the Canal", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/408" /* Paste Ch. 8 Telegram post link */ },
+            { num: 7, title: "The Clockmaker's Secret", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/407" /* Paste Ch. 7 Telegram post link */ },
+            { num: 6, title: "Silver Filigree", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/406" /* Paste Ch. 6 Telegram post link */ },
+            { num: 5, title: "Eclipse in the Workshop", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/405" /* Paste Ch. 5 Telegram post link */ },
+            { num: 4, title: "Borrowed Starlight", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/404" /* Paste Ch. 4 Telegram post link */ },
+            { num: 3, title: "The Brass Astrolabe", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/403" /* Paste Ch. 3 Telegram post link */ },
+            { num: 2, title: "Apprentice's Oath", date: "3m ago", tgUrl: "https://t.me/YOUR_CHANNEL/402" /* Paste Ch. 2 Telegram post link */ },
+            { num: 1, title: "Doorway of Glass", date: "3m ago", tgUrl: "https://t.me/YOUR_CHANNEL/401" /* Paste Ch. 1 Telegram post link */ }
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // PURE CATALOG & STATE HELPERS
+      // =========================================================================
+
+      const STORAGE_KEY_READ = "panelverse_read_chapters_v1";
+      const STORAGE_KEY_LAST = "panelverse_last_read_v1";
+      const STORAGE_KEY_BOOKMARKS = "panelverse_bookmarks_v1";
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isRecentChapter(dateStr) {
+        return /\b(today|now|\d+h\s+ago|1d\s+ago)\b/i.test(String(dateStr || ""));
+      }
+
+      function filterSeriesList(seriesList, query, activeGenre, bookmarkedMap = {}) {
+        const q = String(query || "").trim().toLowerCase();
+        const genre = String(activeGenre || "All");
+
+        return seriesList.filter((item) => {
+          const matchesGenre =
+            genre === "All" ||
+            (genre === "Saved"
+              ? Boolean(bookmarkedMap && bookmarkedMap[item.id])
+              : Array.isArray(item.genres) &&
+                item.genres.some((g) => g.toLowerCase() === genre.toLowerCase()));
+
+          if (!matchesGenre) return false;
+          if (!q) return true;
+
+          const haystack = [
+            item.title,
+            item.altTitle,
+            item.author,
+            item.status,
+            ...(Array.isArray(item.genres) ? item.genres : [])
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return haystack.includes(q);
+        });
+      }
+
+      function sortChapterList(chapters, order) {
+        const copy = [...(chapters || [])];
+        copy.sort((a, b) => (order === "asc" ? a.num - b.num : b.num - a.num));
+        return copy;
+      }
+
+      function filterChapterList(chapters, query, order) {
+        const q = String(query || "").trim().toLowerCase();
+        const sorted = sortChapterList(chapters, order);
+        if (!q) return sorted;
+
+        return sorted.filter((ch) => {
+          const numText = String(ch.num);
+          const fullLabel = `chapter ${ch.num} ch. ${ch.num} ${ch.title || ""}`.toLowerCase();
+          return numText.includes(q) || fullLabel.includes(q);
+        });
+      }
+
+      function getLatestChapter(series) {
+        const sorted = sortChapterList(series.chapters, "desc");
+        return sorted[0] || null;
+      }
+
+      function getFirstChapter(series) {
+        const sorted = sortChapterList(series.chapters, "asc");
+        return sorted[0] || null;
+      }
+
+      function createPosterSvgDataUri(series, isBanner) {
+        const theme = series.theme || {
+          primary: "#ef4444",
+          secondary: "#3f0d12",
+          glow: "#f97316",
+          motif: "blade"
+        };
+        const width = isBanner ? 960 : 400;
+        const height = isBanner ? 540 : 600;
+        const safeTitle = escapeHtml(series.title);
+        const safeAuthor = escapeHtml(series.author);
+
+        let motifSvg = "";
+        if (theme.motif === "blade") {
+          motifSvg = `
+            <circle cx="${width * 0.65}" cy="${height * 0.36}" r="${height * 0.22}" fill="${theme.primary}" opacity="0.18"/>
+            <circle cx="${width * 0.65}" cy="${height * 0.36}" r="${height * 0.16}" fill="none" stroke="${theme.glow}" stroke-width="2" opacity="0.65"/>
+            <path d="M${width * 0.52} ${height * 0.14} L${width * 0.57} ${height * 0.68} L${width * 0.5} ${height * 0.78} L${width * 0.45} ${height * 0.68} Z" fill="#f1f5f9" opacity="0.88"/>
+            <path d="M${width * 0.38} ${height * 0.67} L${width * 0.64} ${height * 0.67}" stroke="${theme.glow}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M0 ${height * 0.72} L${width * 0.35} ${height * 0.56} L${width * 0.62} ${height * 0.75} L${width} ${height * 0.52} L${width} ${height} L0 ${height} Z" fill="#0b0d12" opacity="0.85"/>
+          `;
+        } else if (theme.motif === "rose") {
+          motifSvg = `
+            <path d="M${width * 0.25} ${height * 0.18} Q${width * 0.5} ${height * 0.04} ${width * 0.75} ${height * 0.18} L${width * 0.75} ${height * 0.85} L${width * 0.25} ${height * 0.85} Z" fill="none" stroke="${theme.primary}" stroke-width="2" opacity="0.45"/>
+            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.15}" fill="${theme.primary}" opacity="0.22"/>
+            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.09}" fill="none" stroke="${theme.glow}" stroke-width="2.5" opacity="0.8"/>
+            <path d="M${width * 0.5} ${height * 0.28} C${width * 0.66} ${height * 0.35}, ${width * 0.62} ${height * 0.56}, ${width * 0.5} ${height * 0.76} C${width * 0.38} ${height * 0.56}, ${width * 0.34} ${height * 0.35}, ${width * 0.5} ${height * 0.28} Z" fill="${theme.primary}" opacity="0.35"/>
+          `;
+        } else if (theme.motif === "prism") {
+          motifSvg = `
+            <polygon points="${width * 0.5},${height * 0.16} ${width * 0.78},${height * 0.58} ${width * 0.22},${height * 0.58}" fill="none" stroke="${theme.primary}" stroke-width="2.5" opacity="0.75"/>
+            <polygon points="${width * 0.5},${height * 0.24} ${width * 0.7},${height * 0.54} ${width * 0.3},${height * 0.54}" fill="${theme.primary}" opacity="0.18"/>
+            <line x1="0" y1="${height * 0.72}" x2="${width}" y2="${height * 0.46}" stroke="${theme.glow}" stroke-width="2" opacity="0.55"/>
+            <line x1="0" y1="${height * 0.78}" x2="${width}" y2="${height * 0.52}" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>
+          `;
+        } else {
+          motifSvg = `
+            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.22}" fill="none" stroke="${theme.primary}" stroke-width="2" opacity="0.65"/>
+            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.16}" fill="none" stroke="${theme.glow}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.75"/>
+            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.06}" fill="${theme.glow}" opacity="0.85"/>
+            <circle cx="${width * 0.3}" cy="${height * 0.22}" r="3" fill="#f1f5f9" opacity="0.7"/>
+            <circle cx="${width * 0.74}" cy="${height * 0.26}" r="2.5" fill="#f1f5f9" opacity="0.7"/>
+            <circle cx="${width * 0.68}" cy="${height * 0.66}" r="3.5" fill="${theme.glow}" opacity="0.8"/>
+          `;
+        }
+
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">
+            <defs>
+              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#131722"/>
+                <stop offset="55%" stop-color="${theme.secondary}"/>
+                <stop offset="100%" stop-color="#0b0d12"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="${theme.primary}" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="${width}" height="${height}" fill="url(#bg)"/>
+            <rect width="${width}" height="${height}" fill="url(#glow)"/>
+            <rect x="14" y="14" width="${width - 28}" height="${height - 28}" rx="10" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="0" y1="${height * 0.64}" x2="${width}" y2="${height * 0.54}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            ${motifSvg}
+            ${
+              isBanner
+                ? ""
+                : `<rect x="0" y="${height - 96}" width="${width}" height="96" fill="rgba(11,13,18,0.65)"/>
+                   <text x="24" y="${height - 50}" fill="#f1f5f9" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="23" font-weight="800" opacity="0.96">${safeTitle}</text>
+                   <text x="24" y="${height - 24}" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">${safeAuthor}</text>`
+            }
+          </svg>
+        `.trim();
+
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+
+      // =========================================================================
+      // CLIENT-SIDE APPLICATION STATE & STORAGE
+      // =========================================================================
+
+      const appState = {
+        view: "home",
+        activeSeriesId: null,
+        searchQuery: "",
+        activeGenre: "All",
+        chapterQuery: "",
+        chapterSort: "desc",
+        readMap: loadJsonStorage(STORAGE_KEY_READ, {}),
+        lastReadMap: loadJsonStorage(STORAGE_KEY_LAST, {}),
+        bookmarksMap: loadJsonStorage(STORAGE_KEY_BOOKMARKS, {}),
+        modalTimerId: null,
+        modalRemainingMs: 6000,
+        modalLastTick: 0,
+        modalPaused: false,
+        modalSecondsLeft: 6,
+        pendingChapter: null,
+        lastFocusedEl: null
+      };
+
+      function loadJsonStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJsonStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Ignore storage quota errors in private browsing
+        }
+      }
+
+      function chapterReadKey(seriesId, chapterNum) {
+        return `${seriesId}::${chapterNum}`;
+      }
+
+      function isChapterRead(seriesId, chapterNum) {
+        return Boolean(appState.readMap[chapterReadKey(seriesId, chapterNum)]);
+      }
+
+      function markChapterAsRead(seriesId, chapterNum) {
+        appState.readMap[chapterReadKey(seriesId, chapterNum)] = true;
+        appState.lastReadMap[seriesId] = { num: chapterNum, ts: Date.now() };
+        saveJsonStorage(STORAGE_KEY_READ, appState.readMap);
+        saveJsonStorage(STORAGE_KEY_LAST, appState.lastReadMap);
+      }
+
+      function getLastReadChapterNum(seriesId) {
+        const entry = appState.lastReadMap[seriesId];
+        if (!entry) return null;
+        return typeof entry === "object" ? entry.num : entry;
+      }
+
+      function isSeriesBookmarked(seriesId) {
+        return Boolean(appState.bookmarksMap[seriesId]);
+      }
+
+      function toggleSeriesBookmark(seriesId) {
+        if (appState.bookmarksMap[seriesId]) {
+          delete appState.bookmarksMap[seriesId];
+        } else {
+          appState.bookmarksMap[seriesId] = true;
+        }
+        saveJsonStorage(STORAGE_KEY_BOOKMARKS, appState.bookmarksMap);
+        return Boolean(appState.bookmarksMap[seriesId]);
+      }
+
+      // =========================================================================
+      // DOM REFERENCES
+      // =========================================================================
+
+      const els = {
+        brandHomeBtn: document.getElementById("brandHomeBtn"),
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        navTelegramLink: document.getElementById("navTelegramLink"),
+        footerTelegramLink: document.getElementById("footerTelegramLink"),
+        homeView: document.getElementById("homeView"),
+        detailView: document.getElementById("detailView"),
+        heroContainer: document.getElementById("heroContainer"),
+        genreRail: document.getElementById("genreRail"),
+        continueReadingSection: document.getElementById("continueReadingSection"),
+        continueReadingRail: document.getElementById("continueReadingRail"),
+        catalogGrid: document.getElementById("catalogGrid"),
+        catalogCount: document.getElementById("catalogCount"),
+        adGateModal: document.getElementById("adGateModal"),
+        adGateCloseBtn: document.getElementById("adGateCloseBtn"),
+        adGateSeriesTitle: document.getElementById("adGateSeriesTitle"),
+        adGateChapterTitle: document.getElementById("adGateChapterTitle"),
+        countdownNumber: document.getElementById("countdownNumber"),
+        countdownStatusText: document.getElementById("countdownStatusText"),
+        countdownRingFill: document.getElementById("countdownRingFill"),
+        countdownProgressBar: document.getElementById("countdownProgressBar"),
+        adGateActionBtn: document.getElementById("adGateActionBtn"),
+        modalTelegramJoinBtn: document.getElementById("modalTelegramJoinBtn")
+      };
+
+      // Sync Telegram links
+      els.navTelegramLink.href = TELEGRAM_CHANNEL_URL;
+      els.footerTelegramLink.href = TELEGRAM_CHANNEL_URL;
+      els.modalTelegramJoinBtn.href = TELEGRAM_CHANNEL_URL;
+
+      // =========================================================================
+      // POSTER HELPER (REAL IMAGE WITH AUTOMATIC SVG FALLBACK)
+      // =========================================================================
+
+      function renderPosterMarkup(series, isBanner, className, eager = false) {
+        const fallbackUri = createPosterSvgDataUri(series, isBanner);
+        const primarySrc = isBanner ? series.bannerUrl || series.coverUrl : series.coverUrl;
+        const altText = isBanner ? `${series.title} featured backdrop` : `${series.title} cover poster`;
+        const loadingAttr = eager ? "eager" : "lazy";
+
+        if (!primarySrc) {
+          return `<img class="${className}" src="${fallbackUri}" alt="${escapeHtml(altText)}" loading="${loadingAttr}" />`;
+        }
+
+        return `<img class="${className}" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(altText)}" referrerpolicy="no-referrer" loading="${loadingAttr}" onerror="this.onerror=null;this.src='${fallbackUri}'" />`;
+      }
+
+      // =========================================================================
+      // RENDERERS
+      // =========================================================================
+
+      function updateHeroVisibility() {
+        const isFiltering = Boolean(appState.searchQuery.trim()) || appState.activeGenre !== "All";
+        els.heroContainer.classList.toggle("view-hidden", isFiltering);
+      }
+
+      function renderHero() {
+        updateHeroVisibility();
+        const featuredSeries = SERIES_DATA.find((s) => s.featured) || SERIES_DATA[0];
+        if (!featuredSeries) {
+          els.heroContainer.innerHTML = "";
+          return;
+        }
+
+        const latestCh = getLatestChapter(featuredSeries);
+        const statusClass = featuredSeries.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+
+        els.heroContainer.innerHTML = `
+          <article class="hero-card" aria-label="Featured Series: ${escapeHtml(featuredSeries.title)}">
+            <div class="hero-backdrop" aria-hidden="true">
+              ${renderPosterMarkup(featuredSeries, true, "", true)}
+            </div>
+            <div class="hero-scrim" aria-hidden="true"></div>
+
+            <div class="hero-content">
+              <div class="hero-kicker-row">
+                <span class="hero-featured-tag">Featured</span>
+                <span class="rating-badge tabular-nums" aria-label="Rating ${escapeHtml(featuredSeries.rating)} out of 5">
+                  &#9733; ${escapeHtml(featuredSeries.rating)}
+                </span>
+                <span class="status-badge ${statusClass}">${escapeHtml(featuredSeries.status)}</span>
+              </div>
+
+              <h1 class="hero-title">${escapeHtml(featuredSeries.title)}</h1>
+
+              <div class="hero-meta-line">
+                <span>${escapeHtml(featuredSeries.author)}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="tabular-nums">${escapeHtml(featuredSeries.views)} views</span>
+                ${
+                  latestCh
+                    ? `<span aria-hidden="true">&middot;</span><span class="tabular-nums">Ch. ${latestCh.num} (${escapeHtml(latestCh.date)})</span>`
+                    : ""
+                }
+              </div>
+
+              <div class="hero-genres">
+                ${featuredSeries.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+              </div>
+
+              <p class="hero-synopsis">${escapeHtml(featuredSeries.synopsis)}</p>
+
+              <div class="hero-actions">
+                ${
+                  latestCh
+                    ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(featuredSeries.id)}" data-chapter-num="${latestCh.num}">
+                        Read Latest (Ch. ${latestCh.num})
+                      </button>`
+                    : ""
+                }
+                <button type="button" class="btn-secondary" data-action="open-series" data-series-id="${escapeHtml(featuredSeries.id)}">
+                  View All Chapters
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-poster-wrap">
+              <div class="hero-poster-frame">
+                ${renderPosterMarkup(featuredSeries, false, "poster-media", true)}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderGenres() {
+        els.genreRail.innerHTML = GENRES.map((genre) => {
+          const isActive = appState.activeGenre === genre;
+          return `
+            <button
+              type="button"
+              class="genre-chip ${isActive ? "active" : ""}"
+              data-action="select-genre"
+              data-genre="${escapeHtml(genre)}"
+              aria-pressed="${isActive ? "true" : "false"}"
+            >
+              ${escapeHtml(genre)}
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderContinueReading() {
+        const isFiltering = Boolean(appState.searchQuery.trim()) || appState.activeGenre !== "All";
+        const entries = Object.entries(appState.lastReadMap || {})
+          .map(([seriesId, rawVal]) => {
+            const series = SERIES_DATA.find((s) => s.id === seriesId);
+            if (!series) return null;
+            const num = typeof rawVal === "object" && rawVal !== null ? Number(rawVal.num) : Number(rawVal);
+            const ts = typeof rawVal === "object" && rawVal !== null ? Number(rawVal.ts || 0) : 0;
+            const chapter = series.chapters.find((c) => Number(c.num) === num);
+            if (!chapter) return null;
+            return { series, chapter, ts };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.ts - a.ts);
+
+        if (isFiltering || entries.length === 0) {
+          els.continueReadingSection.classList.add("view-hidden");
+          els.continueReadingRail.innerHTML = "";
+          return;
+        }
+
+        els.continueReadingSection.classList.remove("view-hidden");
+        els.continueReadingRail.innerHTML = entries
+          .map(({ series, chapter }) => `
+            <button
+              type="button"
+              class="continue-card"
+              data-action="read-chapter"
+              data-series-id="${escapeHtml(series.id)}"
+              data-chapter-num="${chapter.num}"
+              aria-label="Resume ${escapeHtml(series.title)} Chapter ${chapter.num}"
+            >
+              <div class="continue-thumb">
+                ${renderPosterMarkup(series, false, "poster-media")}
+              </div>
+              <div class="continue-meta">
+                <div class="continue-title">${escapeHtml(series.title)}</div>
+                <div class="continue-resume tabular-nums">Resume Ch. ${chapter.num} &#8594;</div>
+              </div>
+            </button>
+          `)
+          .join("");
+      }
+
+      function renderCatalogGrid() {
+        updateHeroVisibility();
+        renderContinueReading();
+
+        const filtered = filterSeriesList(
+          SERIES_DATA,
+          appState.searchQuery,
+          appState.activeGenre,
+          appState.bookmarksMap
+        );
+        els.catalogCount.textContent =
+          filtered.length === SERIES_DATA.length
+            ? `${filtered.length} Series`
+            : `${filtered.length} of ${SERIES_DATA.length} Series`;
+
+        if (filtered.length === 0) {
+          const isSavedEmpty = appState.activeGenre === "Saved" && !appState.searchQuery.trim();
+          els.catalogGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>${isSavedEmpty ? "No saved series yet" : "No matching series found"}</h3>
+              <p>${
+                isSavedEmpty
+                  ? "Open any series and tap Save to bookmark it here for quick reading."
+                  : "Try clearing your search query or switching back to all genres."
+              }</p>
+              <button type="button" class="btn-secondary" data-action="reset-filters">${
+                isSavedEmpty ? "Browse All Series" : "Reset Filters"
+              }</button>
+            </div>
+          `;
+          return;
+        }
+
+        els.catalogGrid.innerHTML = filtered
+          .map((series, index) => {
+            const topChapters = sortChapterList(series.chapters, "desc").slice(0, 2);
+            const statusClass = series.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+            const cardHtml = `
+              <article class="series-card" data-series-id="${escapeHtml(series.id)}">
+                <button
+                  type="button"
+                  class="card-cover-btn"
+                  data-action="open-series"
+                  data-series-id="${escapeHtml(series.id)}"
+                  aria-label="Open ${escapeHtml(series.title)} details"
+                >
+                  ${renderPosterMarkup(series, false, "poster-media")}
+                  <div class="card-cover-overlay" aria-hidden="true"></div>
+                  <div class="card-top-badges">
+                    <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
+                    <span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>
+                  </div>
+                </button>
+
+                <div class="card-body">
+                  <button
+                    type="button"
+                    class="card-title-btn"
+                    data-action="open-series"
+                    data-series-id="${escapeHtml(series.id)}"
+                  >
+                    <h3 class="card-title">${escapeHtml(series.title)}</h3>
+                    <div class="card-submeta">${escapeHtml(series.genres.slice(0, 2).join(" · "))}</div>
+                  </button>
+
+                  <div class="card-chapters">
+                    ${topChapters
+                      .map((ch) => {
+                        const read = isChapterRead(series.id, ch.num);
+                        const isNew = !read && isRecentChapter(ch.date);
+                        return `
+                          <button
+                            type="button"
+                            class="chapter-chip-btn ${read ? "is-read" : ""}"
+                            data-action="read-chapter"
+                            data-series-id="${escapeHtml(series.id)}"
+                            data-chapter-num="${ch.num}"
+                            aria-label="Read ${escapeHtml(series.title)} Chapter ${ch.num}"
+                          >
+                            <span class="chapter-chip-left">
+                              <span class="chapter-chip-label tabular-nums">Ch. ${ch.num}</span>
+                              ${isNew ? `<span class="new-pill">NEW</span>` : ""}
+                            </span>
+                            ${
+                              read
+                                ? `<span class="read-pill">Read</span>`
+                                : `<span class="chapter-chip-date tabular-nums">${escapeHtml(ch.date)}</span>`
+                            }
+                          </button>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+                </div>
+              </article>
+            `;
+
+            const shouldInsertGridAd = (index + 1) % 4 === 0;
+            if (!shouldInsertGridAd) return cardHtml;
+
+            const adBlockNum = Math.floor((index + 1) / 4);
+            return `${cardHtml}
+              <div class="catalog-grid-ad" aria-label="Sponsored banner">
+                <div class="ad-frame">
+                  <span class="ad-label">Sponsored</span>
+                  <div class="ad-slot-300x250" id="gridAdSlot-${adBlockNum}">
+                    <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+                    <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+                    <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderDetailView() {
+        const series = SERIES_DATA.find((s) => s.id === appState.activeSeriesId);
+        if (!series) {
+          navigateHome();
+          return;
+        }
+
+        const firstCh = getFirstChapter(series);
+        const latestCh = getLatestChapter(series);
+        const lastReadNum = getLastReadChapterNum(series.id);
+        const bookmarked = isSeriesBookmarked(series.id);
+        const statusClass = series.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+
+        els.detailView.innerHTML = `
+          <button type="button" class="back-btn" data-action="go-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Back to Home</span>
+          </button>
+
+          <div class="detail-hero">
+            <div class="detail-poster">
+              ${renderPosterMarkup(series, false, "poster-media", true)}
+            </div>
+
+            <div class="detail-info">
+              <h1 class="detail-title">${escapeHtml(series.title)}</h1>
+              <p class="detail-alt">${escapeHtml(series.altTitle)}</p>
+
+              <div class="detail-stats">
+                <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
+                <span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>
+                <span>Author: <strong>${escapeHtml(series.author)}</strong></span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="tabular-nums">${escapeHtml(series.views)} Views</span>
+                ${
+                  lastReadNum
+                    ? `<span aria-hidden="true">&middot;</span><span class="tabular-nums">Last read: Ch. ${lastReadNum}</span>`
+                    : ""
+                }
+              </div>
+
+              <div class="detail-genres">
+                ${series.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+              </div>
+
+              <p class="detail-synopsis">${escapeHtml(series.synopsis)}</p>
+
+              <div class="detail-actions">
+                ${
+                  firstCh
+                    ? `<button type="button" class="btn-secondary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-num="${firstCh.num}">
+                        First Chapter (Ch. ${firstCh.num})
+                      </button>`
+                    : ""
+                }
+                ${
+                  latestCh
+                    ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-num="${latestCh.num}">
+                        Latest Chapter (Ch. ${latestCh.num})
+                      </button>`
+                    : ""
+                }
+                <button
+                  type="button"
+                  id="detailBookmarkBtn"
+                  class="btn-icon-action ${bookmarked ? "is-bookmarked" : ""}"
+                  data-action="toggle-bookmark"
+                  data-series-id="${escapeHtml(series.id)}"
+                  aria-pressed="${bookmarked ? "true" : "false"}"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${bookmarked ? "currentColor" : "none"}" aria-hidden="true">
+                    <path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  </svg>
+                  <span>${bookmarked ? "Saved" : "Save"}</span>
+                </button>
+                <button
+                  type="button"
+                  id="detailShareBtn"
+                  class="btn-icon-action"
+                  data-action="share-series"
+                  data-series-id="${escapeHtml(series.id)}"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2" />
+                    <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                    <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2" />
+                    <path d="M8.6 13.5l6.8 4m0-11l-6.8 4" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                  <span>Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Series Detail Top 300x250 Banner Ad Slot -->
+          <section class="inline-ad-section" aria-label="Sponsored banner">
+            <div class="ad-frame">
+              <span class="ad-label">Sponsored</span>
+              <div class="ad-slot-300x250" id="detailTopAdSlot">
+                <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+                <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+                <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapters-panel" aria-labelledby="chaptersListHeading">
+            <div class="chapters-toolbar">
+              <div class="chapters-heading-wrap">
+                <h2 id="chaptersListHeading" class="section-title">Chapters</h2>
+                <span id="detailChapterCount" class="section-count tabular-nums"></span>
+              </div>
+
+              <div class="chapters-controls">
+                <label for="chapterSearchInput" class="sr-only">Search chapter number</label>
+                <input
+                  id="chapterSearchInput"
+                  class="chapter-search-input"
+                  type="search"
+                  placeholder="Search chapter number..."
+                  value="${escapeHtml(appState.chapterQuery)}"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="chapterSortBtn"
+                  class="sort-btn"
+                  data-action="toggle-chapter-sort"
+                  aria-label="Toggle chapter sort order"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 4v16m0 0l-4-4m4 4l4-4M17 20V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>${appState.chapterSort === "desc" ? "Newest First" : "Oldest First"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="chapterListContainer" class="chapter-list"></div>
+          </section>
+
+          <!-- Series Detail Bottom 300x250 Banner Ad Slot -->
+          <section class="home-ad-section" aria-label="Sponsored banner">
+            <div class="ad-frame">
+              <span class="ad-label">Sponsored</span>
+              <div class="ad-slot-300x250" id="detailBottomAdSlot">
+                <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+                <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+                <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+              </div>
+            </div>
+          </section>
+        `;
+
+        renderChapterRows(series);
+
+        const chapterSearchEl = document.getElementById("chapterSearchInput");
+        if (chapterSearchEl) {
+          chapterSearchEl.addEventListener("input", (event) => {
+            appState.chapterQuery = event.target.value;
+            renderChapterRows(series);
+          });
+        }
+      }
+
+      function renderChapterRows(series) {
+        const container = document.getElementById("chapterListContainer");
+        const countEl = document.getElementById("detailChapterCount");
+        if (!container) return;
+
+        const latestCh = getLatestChapter(series);
+        const filtered = filterChapterList(series.chapters, appState.chapterQuery, appState.chapterSort);
+
+        if (countEl) {
+          countEl.textContent = `${filtered.length} of ${series.chapters.length}`;
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No chapters match "${escapeHtml(appState.chapterQuery)}"</h3>
+              <p>Clear the chapter filter to view all ${series.chapters.length} chapters.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((ch) => {
+            const isLatest = latestCh && ch.num === latestCh.num;
+            const read = isChapterRead(series.id, ch.num);
+            const isNew = !isLatest && !read && isRecentChapter(ch.date);
+
+            return `
+              <button
+                type="button"
+                class="chapter-row ${isLatest ? "is-latest" : ""} ${read ? "is-read" : ""}"
+                data-action="read-chapter"
+                data-series-id="${escapeHtml(series.id)}"
+                data-chapter-num="${ch.num}"
+              >
+                <div class="chapter-row-main">
+                  <span class="chapter-row-title tabular-nums">Chapter ${ch.num} — ${escapeHtml(ch.title)}</span>
+                  ${isLatest ? `<span class="tag-latest">Latest</span>` : ""}
+                  ${isNew ? `<span class="new-pill">NEW</span>` : ""}
+                  ${read ? `<span class="tag-read">Read</span>` : ""}
+                </div>
+                <div class="chapter-row-meta">
+                  <span class="tabular-nums">${escapeHtml(ch.date)}</span>
+                  <span class="tg-mini-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 17L17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      // =========================================================================
+      // CLIENT-SIDE ROUTING
+      // =========================================================================
+
+      function navigateHome(pushHash = true) {
+        appState.view = "home";
+        appState.activeSeriesId = null;
+        els.homeView.classList.remove("view-hidden");
+        els.detailView.classList.add("view-hidden");
+        renderHero();
+        renderGenres();
+        renderCatalogGrid();
+        if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
+          history.pushState(null, "", "#home");
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function navigateToSeries(seriesId, pushHash = true) {
+        const series = SERIES_DATA.find((s) => s.id === seriesId);
+        if (!series) {
+          navigateHome(pushHash);
+          return;
+        }
+        appState.view = "detail";
+        appState.activeSeriesId = series.id;
+        appState.chapterQuery = "";
+        appState.chapterSort = "desc";
+        els.homeView.classList.add("view-hidden");
+        els.detailView.classList.remove("view-hidden");
+        renderDetailView();
+        if (pushHash && window.location.hash !== `#series/${series.id}`) {
+          history.pushState(null, "", `#series/${series.id}`);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function syncRouteFromHash() {
+        if (els.adGateModal.classList.contains("open")) {
+          closeAdGate();
+        }
+        const hash = window.location.hash || "";
+        if (hash.startsWith("#series/")) {
+          const id = decodeURIComponent(hash.slice("#series/".length));
+          navigateToSeries(id, false);
+        } else {
+          navigateHome(false);
+        }
+      }
+
+      // =========================================================================
+      // 6-SECOND AD GATE MODAL (VISIBILITY-AWARE ACCUMULATOR & FOCUS TRAP)
+      // =========================================================================
+
+      const RING_CIRCUMFERENCE = 113.1;
+      const AD_GATE_DURATION_MS = 6000;
+
+      function completeAdGateChapterRead() {
+        if (!appState.pendingChapter || appState.pendingChapter.marked) return;
+        const { series, chapter } = appState.pendingChapter;
+        appState.pendingChapter.marked = true;
+        markChapterAsRead(series.id, chapter.num);
+        if (appState.view === "home") {
+          renderCatalogGrid();
+        } else if (appState.view === "detail" && appState.activeSeriesId === series.id) {
+          renderDetailView();
+        }
+      }
+
+      function startAdGateInterval() {
+        clearAdGateTimer();
+        if (!els.adGateModal.classList.contains("open") || appState.modalRemainingMs <= 0) return;
+        if (document.visibilityState !== "visible") {
+          pauseAdGate();
+          return;
+        }
+        appState.modalPaused = false;
+        appState.modalLastTick = Date.now();
+        updateCountdownUi(appState.modalRemainingMs, false);
+
+        appState.modalTimerId = window.setInterval(() => {
+          if (!els.adGateModal.classList.contains("open") || !appState.pendingChapter) {
+            clearAdGateTimer();
+            return;
+          }
+          if (document.visibilityState !== "visible" || appState.modalPaused) {
+            pauseAdGate();
+            return;
+          }
+          const now = Date.now();
+          const delta = Math.min(250, Math.max(0, now - appState.modalLastTick));
+          appState.modalLastTick = now;
+          appState.modalRemainingMs = Math.max(0, appState.modalRemainingMs - delta);
+          appState.modalSecondsLeft = Math.ceil(appState.modalRemainingMs / 1000);
+          updateCountdownUi(appState.modalRemainingMs, false);
+
+          if (appState.modalRemainingMs <= 0) {
+            clearAdGateTimer();
+            completeAdGateChapterRead();
+          }
+        }, 100);
+      }
+
+      function pauseAdGate() {
+        if (!els.adGateModal.classList.contains("open") || appState.modalRemainingMs <= 0) return;
+        appState.modalPaused = true;
+        clearAdGateTimer();
+        updateCountdownUi(appState.modalRemainingMs, true);
+      }
+
+      function handleVisibilityChange() {
+        if (!els.adGateModal.classList.contains("open") || appState.modalRemainingMs <= 0) return;
+        if (document.visibilityState !== "visible") {
+          pauseAdGate();
+        } else if (appState.modalPaused) {
+          startAdGateInterval();
+        }
+      }
+
+      function openAdGate(seriesId, chapterNum, triggerEl = null) {
+        const series = SERIES_DATA.find((s) => s.id === seriesId);
+        if (!series) return;
+        const chapter = series.chapters.find((c) => Number(c.num) === Number(chapterNum));
+        if (!chapter) return;
+
+        clearAdGateTimer();
+        appState.lastFocusedEl = triggerEl || document.activeElement;
+        appState.pendingChapter = { series, chapter, marked: false };
+        appState.modalRemainingMs = AD_GATE_DURATION_MS;
+        appState.modalSecondsLeft = 6;
+        appState.modalPaused = document.visibilityState !== "visible";
+
+        els.adGateSeriesTitle.textContent = series.title;
+        els.adGateChapterTitle.textContent = `Chapter ${chapter.num} — ${chapter.title}`;
+        els.adGateActionBtn.setAttribute("href", "#pending");
+
+        updateCountdownUi(appState.modalRemainingMs, appState.modalPaused);
+
+        els.adGateModal.classList.add("open");
+        els.adGateModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        els.adGateCloseBtn.focus();
+        if (typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => {
+            if (els.adGateModal.classList.contains("open")) {
+              els.adGateCloseBtn.focus();
+            }
+          });
+        }
+
+        if (!appState.modalPaused) {
+          startAdGateInterval();
+        }
+      }
+
+      function updateCountdownUi(remainingMs, isPaused = false) {
+        const secondsLeft = Math.max(0, Math.ceil(remainingMs / 1000));
+        const elapsedRatio = Math.min(1, Math.max(0, (AD_GATE_DURATION_MS - remainingMs) / AD_GATE_DURATION_MS));
+        const progressPct = elapsedRatio * 100;
+        const dashOffset = elapsedRatio * RING_CIRCUMFERENCE;
+
+        els.countdownNumber.textContent = String(secondsLeft);
+        els.countdownRingFill.style.strokeDashoffset = String(dashOffset);
+        els.countdownProgressBar.style.width = `${progressPct}%`;
+
+        if (remainingMs > 0) {
+          els.countdownStatusText.textContent = isPaused
+            ? "Paused — return to continue"
+            : `Preparing Telegram link in ${secondsLeft}s...`;
+          els.adGateActionBtn.textContent = isPaused
+            ? `Paused (${secondsLeft}s left)`
+            : `Please wait ${secondsLeft}s...`;
+          els.adGateActionBtn.setAttribute("href", "#pending");
+          els.adGateActionBtn.classList.add("is-disabled");
+          els.adGateActionBtn.classList.remove("is-ready");
+          els.adGateActionBtn.setAttribute("aria-disabled", "true");
+          els.adGateActionBtn.setAttribute("tabindex", "-1");
+        } else {
+          const unlockedUrl = appState.pendingChapter ? appState.pendingChapter.chapter.tgUrl : "#pending";
+          els.countdownStatusText.textContent = "Your Telegram link is ready.";
+          els.adGateActionBtn.textContent = "Open in Telegram ↗";
+          els.adGateActionBtn.setAttribute("href", unlockedUrl);
+          els.adGateActionBtn.classList.remove("is-disabled");
+          els.adGateActionBtn.classList.add("is-ready");
+          els.adGateActionBtn.setAttribute("aria-disabled", "false");
+          els.adGateActionBtn.removeAttribute("tabindex");
+        }
+      }
+
+      function clearAdGateTimer() {
+        if (appState.modalTimerId !== null) {
+          window.clearInterval(appState.modalTimerId);
+          appState.modalTimerId = null;
+        }
+      }
+
+      function closeAdGate() {
+        clearAdGateTimer();
+        appState.modalPaused = false;
+        appState.modalRemainingMs = AD_GATE_DURATION_MS;
+        els.adGateActionBtn.setAttribute("href", "#pending");
+        els.adGateModal.classList.remove("open");
+        els.adGateModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        appState.pendingChapter = null;
+
+        const returnTarget = appState.lastFocusedEl;
+        appState.lastFocusedEl = null;
+        if (returnTarget && typeof returnTarget.focus === "function" && document.contains(returnTarget)) {
+          returnTarget.focus();
+        }
+      }
+
+      function getModalFocusableElements() {
+        return Array.from(
+          els.adGateModal.querySelectorAll(
+            'button:not([disabled]), a[href]:not([aria-disabled="true"]):not([tabindex="-1"]), input:not([disabled])'
+          )
+        );
+      }
+
+      async function shareSeriesLink(series, buttonEl) {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#series/${series.id}`;
+        const shareTitle = `${series.title} — PanelVerse`;
+        const shareText = `Read ${series.title} by ${series.author} on PanelVerse`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = shareUrl;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+
+        if (buttonEl) {
+          const labelSpan = buttonEl.querySelector("span");
+          if (labelSpan) {
+            const orig = labelSpan.textContent;
+            labelSpan.textContent = "Link Copied!";
+            window.setTimeout(() => {
+              labelSpan.textContent = orig;
+            }, 1800);
+          }
+        }
+      }
+
+      // =========================================================================
+      // EVENT LISTENERS (DELEGATED & DIRECT)
+      // =========================================================================
+
+      els.brandHomeBtn.addEventListener("click", () => {
+        appState.searchQuery = "";
+        appState.activeGenre = "All";
+        els.searchInput.value = "";
+        els.clearSearchBtn.classList.remove("visible");
+        navigateHome();
+      });
+
+      els.searchInput.addEventListener("input", (event) => {
+        appState.searchQuery = event.target.value;
+        els.clearSearchBtn.classList.toggle("visible", appState.searchQuery.length > 0);
+        if (appState.view !== "home") {
+          navigateHome();
+        } else {
+          renderCatalogGrid();
+        }
+      });
+
+      els.clearSearchBtn.addEventListener("click", () => {
+        appState.searchQuery = "";
+        els.searchInput.value = "";
+        els.clearSearchBtn.classList.remove("visible");
+        els.searchInput.focus();
+        renderCatalogGrid();
+      });
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-action]");
+        if (!target) return;
+
+        const action = target.getAttribute("data-action");
+        if (action === "open-series") {
+          const seriesId = target.getAttribute("data-series-id");
+          if (seriesId) navigateToSeries(seriesId);
+        } else if (action === "read-chapter") {
+          const seriesId = target.getAttribute("data-series-id");
+          const chapterNum = Number(target.getAttribute("data-chapter-num"));
+          if (seriesId && !Number.isNaN(chapterNum)) {
+            openAdGate(seriesId, chapterNum, target);
+          }
+        } else if (action === "select-genre") {
+          appState.activeGenre = target.getAttribute("data-genre") || "All";
+          renderGenres();
+          renderCatalogGrid();
+        } else if (action === "reset-filters") {
+          appState.searchQuery = "";
+          appState.activeGenre = "All";
+          els.searchInput.value = "";
+          els.clearSearchBtn.classList.remove("visible");
+          renderGenres();
+          renderCatalogGrid();
+        } else if (action === "go-home") {
+          navigateHome();
+        } else if (action === "toggle-bookmark") {
+          const seriesId = target.getAttribute("data-series-id");
+          if (seriesId) {
+            toggleSeriesBookmark(seriesId);
+            if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
+              renderDetailView();
+            }
+          }
+        } else if (action === "share-series") {
+          const seriesId = target.getAttribute("data-series-id");
+          const series = SERIES_DATA.find((s) => s.id === seriesId);
+          if (series) shareSeriesLink(series, target);
+        } else if (action === "toggle-chapter-sort") {
+          appState.chapterSort = appState.chapterSort === "desc" ? "asc" : "desc";
+          const sortBtn = document.getElementById("chapterSortBtn");
+          if (sortBtn) {
+            const labelSpan = sortBtn.querySelector("span");
+            if (labelSpan) {
+              labelSpan.textContent = appState.chapterSort === "desc" ? "Newest First" : "Oldest First";
+            }
+          }
+          const series = SERIES_DATA.find((s) => s.id === appState.activeSeriesId);
+          if (series) renderChapterRows(series);
+        }
+      });
+
+      els.adGateCloseBtn.addEventListener("click", closeAdGate);
+
+      els.adGateModal.addEventListener("click", (event) => {
+        if (event.target === els.adGateModal) {
+          closeAdGate();
+        }
+      });
+
+      els.adGateActionBtn.addEventListener("click", (event) => {
+        if (
+          appState.modalRemainingMs > 0 ||
+          els.adGateActionBtn.classList.contains("is-disabled") ||
+          els.adGateActionBtn.getAttribute("href") === "#pending"
+        ) {
+          event.preventDefault();
+          return;
+        }
+        completeAdGateChapterRead();
+      });
+
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+
+      document.addEventListener("keydown", (event) => {
+        if (!els.adGateModal.classList.contains("open")) return;
+
+        if (event.key === "Escape") {
+          closeAdGate();
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const focusables = getModalFocusableElements();
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const currentIdx = focusables.indexOf(document.activeElement);
+          if (currentIdx === -1) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          } else if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      window.addEventListener("hashchange", syncRouteFromHash);
+      window.addEventListener("popstate", syncRouteFromHash);
+
+      // Initial Boot
+      syncRouteFromHash();
+    </script>
+  </body>
+</html>
