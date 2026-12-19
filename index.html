@@ -1276,10 +1276,20 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        padding: 16px;
+        padding: 0;
         color: var(--text-muted);
         overflow: hidden;
         box-sizing: border-box;
+      }
+
+      .ad-slot-iframe {
+        width: 100%;
+        max-width: 300px;
+        height: 250px;
+        border: 0;
+        display: block;
+        overflow: hidden;
+        background: transparent;
       }
 
       @media (max-width: 360px) {
@@ -2325,9 +2335,7 @@
         <section class="inline-ad-section" aria-label="Sponsored banner">
           <div class="ad-frame">
             <span class="ad-label">Sponsored</span>
-            <div class="ad-slot-300x250" id="homeTopAdSlot">
-              <script>(function(zwjbwo){var d = document,    s = d.createElement('script'),    l = d.currentScript || d.scripts[d.scripts.length - 1];s.settings = zwjbwo || {};s.src = "\/\/massivesalad.com\/bEX.VLs\/duGvlT0\/Y\/Whch\/SeymQ9WuLZGUhlFkfPAT\/cy3kN\/TgIk3EMnzxcutWNFzucu1XMQjTcA0DM-QW";s.async = true;s.referrerPolicy = 'no-referrer-when-downgrade';l.parentNode.insertBefore(s, l);})({})</script>
-            </div>
+            <div class="ad-slot-300x250" id="homeTopAdSlot" data-ad-zone="zwjbwo"></div>
           </div>
         </section>
 
@@ -2367,20 +2375,7 @@
         <section class="home-ad-section" aria-label="Sponsored banner">
           <div class="ad-frame">
             <span class="ad-label">Sponsored</span>
-            <div class="ad-slot-300x250" id="homeBottomAdSlot">
-              <script>
-(function(zmqvvj){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = zmqvvj || {};
-s.src = "\/\/massivesalad.com\/boXnVgsid.GLlq0uYHWgcW\/eeImg9\/u\/Z-UZlukgPMTscW3ENeT\/MOyOMxT\/M\/tLNXzWcQ1oMkzOIwx\/NYwf";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-            </div>
+            <div class="ad-slot-300x250" id="homeBottomAdSlot" data-ad-zone="zmqvvj"></div>
           </div>
         </section>
       </section>
@@ -3021,6 +3016,9 @@ l.parentNode.insertBefore(s, l);
         modalPaused: false,
         modalSecondsLeft: 6,
         pendingChapter: null,
+        homeAdRafId: null,
+        homeAdVisitSeq: 0,
+        homeAdsActive: false,
         detailAdRafId: null,
         modalAdRafId: null,
         modalAdOpenSeq: 0,
@@ -3164,6 +3162,8 @@ l.parentNode.insertBefore(s, l);
         navTelegramLink: document.getElementById("navTelegramLink"),
         footerTelegramLink: document.getElementById("footerTelegramLink"),
         homeView: document.getElementById("homeView"),
+        homeTopAdSlot: document.getElementById("homeTopAdSlot"),
+        homeBottomAdSlot: document.getElementById("homeBottomAdSlot"),
         detailView: document.getElementById("detailView"),
         detailHeroContainer: document.getElementById("detailHeroContainer"),
         detailTopAdSection: document.getElementById("detailTopAdSection"),
@@ -3280,8 +3280,20 @@ l.parentNode.insertBefore(s, l);
         }
       };
 
-      // Dynamic HilltopAds zones for views/modals that start hidden on initial page load
+      // Isolated <iframe srcdoc="..."> HilltopAds zones (only mounted when slot's view/modal is visible)
       const DYNAMIC_AD_ZONES = {
+        homeTopAdSlot: {
+          key: "zwjbwo",
+          src: "//massivesalad.com/bEX.VLs/duGvlT0/Y/Whch/SeymQ9WuLZGUhlFkfPAT/cy3kN/TgIk3EMnzxcutWNFzucu1XMQjTcA0DM-QW"
+        },
+        homeBottomAdSlot: {
+          key: "zmqvvj",
+          src: "//massivesalad.com/boXnVgsid.GLlq0uYHWgcW/eeImg9/u/Z-UZlukgPMTscW3ENeT/MOyOMxT/M/tLNXzWcQ1oMkzOIwx/NYwf"
+        },
+        gridAdSlot: {
+          key: "aju",
+          src: "//massivesalad.com/bUX/V.sddVGZlW0/YbW-cI/KeTmU9muSZiUJl/kpPdTIc/3oNGTVIR3fMczMcOttNMzBc/1fMTjRcB0uM/QS"
+        },
         detailTopAdSlot: {
           key: "zmqvvj",
           src: "//massivesalad.com/boXnVgsid.GLlq0uYHWgcW/eeImg9/u/Z-UZlukgPMTscW3ENeT/MOyOMxT/M/tLNXzWcQ1oMkzOIwx/NYwf"
@@ -3296,19 +3308,33 @@ l.parentNode.insertBefore(s, l);
         }
       };
 
+      function buildHilltopAdSrcdoc(zoneConfig) {
+        const safeKey = String((zoneConfig && zoneConfig.key) || "ad").replace(/[^a-zA-Z0-9_]/g, "") || "ad";
+        const safeSrc = JSON.stringify(String((zoneConfig && zoneConfig.src) || "")).replace(/</g, "\\u003c");
+        return `<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer-when-downgrade"><style>html,body{margin:0;padding:0;width:300px;height:250px;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style></head><body><script>(function(${safeKey}){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];s.settings=${safeKey}||{};s.src=${safeSrc};s.async=true;s.referrerPolicy='no-referrer-when-downgrade';l.parentNode.insertBefore(s,l);})({});<\/script></body></html>`;
+      }
+
       function mountDynamicHilltopAd(slotEl, zoneConfig, sessionKey) {
         if (!slotEl || !zoneConfig || !zoneConfig.src) return;
         if (slotEl.dataset.adMounted === "true" && slotEl.dataset.adSessionKey === sessionKey) return;
         slotEl.innerHTML = "";
         slotEl.dataset.adMounted = "true";
         slotEl.dataset.adSessionKey = sessionKey;
-        const s = document.createElement("script");
-        s.settings = {};
-        s.src = zoneConfig.src;
-        s.async = true;
-        s.referrerPolicy = "no-referrer-when-downgrade";
-        s.dataset.adZone = zoneConfig.key;
-        slotEl.appendChild(s);
+        const iframe = document.createElement("iframe");
+        iframe.className = "ad-slot-iframe";
+        iframe.title = "Sponsored banner";
+        iframe.width = "300";
+        iframe.height = "250";
+        iframe.setAttribute("scrolling", "no");
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        iframe.setAttribute(
+          "sandbox",
+          "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-top-navigation-by-user-activation"
+        );
+        iframe.dataset.adZone = zoneConfig.key;
+        iframe.srcdoc = buildHilltopAdSrcdoc(zoneConfig);
+        slotEl.appendChild(iframe);
       }
 
       function resetDynamicHilltopAd(slotEl) {
@@ -3316,6 +3342,51 @@ l.parentNode.insertBefore(s, l);
         slotEl.innerHTML = "";
         delete slotEl.dataset.adMounted;
         delete slotEl.dataset.adSessionKey;
+      }
+
+      function cancelHomeAdSchedule() {
+        if (appState.homeAdRafId !== null) {
+          window.cancelAnimationFrame(appState.homeAdRafId);
+          appState.homeAdRafId = null;
+        }
+      }
+
+      function resetHomeAds() {
+        cancelHomeAdSchedule();
+        appState.homeAdsActive = false;
+        resetDynamicHilltopAd(els.homeTopAdSlot);
+        resetDynamicHilltopAd(els.homeBottomAdSlot);
+        if (els.catalogGrid) {
+          els.catalogGrid.querySelectorAll('.ad-slot-300x250[id^="gridAdSlot-"]').forEach((slotEl) => {
+            resetDynamicHilltopAd(slotEl);
+          });
+        }
+      }
+
+      function scheduleHomeAds() {
+        if (appState.view !== "home") return;
+        if (!appState.homeAdsActive) {
+          appState.homeAdsActive = true;
+          appState.homeAdVisitSeq += 1;
+        }
+        const sessionKey = `home::${appState.homeAdVisitSeq}`;
+        const topReady =
+          els.homeTopAdSlot &&
+          els.homeTopAdSlot.dataset.adMounted === "true" &&
+          els.homeTopAdSlot.dataset.adSessionKey === sessionKey;
+        const bottomReady =
+          els.homeBottomAdSlot &&
+          els.homeBottomAdSlot.dataset.adMounted === "true" &&
+          els.homeBottomAdSlot.dataset.adSessionKey === sessionKey;
+        if (topReady && bottomReady) return;
+
+        cancelHomeAdSchedule();
+        appState.homeAdRafId = window.requestAnimationFrame(() => {
+          appState.homeAdRafId = null;
+          if (appState.view !== "home" || els.homeView.classList.contains("view-hidden")) return;
+          mountDynamicHilltopAd(els.homeTopAdSlot, DYNAMIC_AD_ZONES.homeTopAdSlot, sessionKey);
+          mountDynamicHilltopAd(els.homeBottomAdSlot, DYNAMIC_AD_ZONES.homeBottomAdSlot, sessionKey);
+        });
       }
 
       function cancelDetailAdSchedule() {
@@ -4612,35 +4683,18 @@ l.parentNode.insertBefore(s, l);
               <div class="catalog-grid-ad" aria-label="Sponsored banner">
                 <div class="ad-frame">
                   <span class="ad-label">Sponsored</span>
-                  <div class="ad-slot-300x250" id="gridAdSlot-${adBlockNum}">
-                    <script>
-(function(aju){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = aju || {};
-s.src = "\\/\\/massivesalad.com\\/bUX\\/V.sddVGZlW0\\/YbW-cI\\/KeTmU9muSZiUJl\\/kpPdTIc\\/3oNGTVIR3fMczMcOttNMzBc\\/1fMTjRcB0uM\\/QS";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-<\/script>
-                  </div>
+                  <div class="ad-slot-300x250" id="gridAdSlot-${adBlockNum}" data-ad-zone="aju"></div>
                 </div>
               </div>
             `;
           })
           .join("");
 
-        // Activate HilltopAds scripts inside dynamically rendered catalog grid ad slots
+        // Activate isolated iframe srcdoc ads inside dynamically rendered catalog grid ad slots
         els.catalogGrid.querySelectorAll('.ad-slot-300x250[id^="gridAdSlot-"]').forEach((slotEl) => {
           window.MangaHinglishRegisterAdSlot(slotEl.id, (el) => {
-            const inertScript = el.querySelector("script");
-            if (!inertScript || el.dataset.adScriptLoaded === "true") return;
-            el.dataset.adScriptLoaded = "true";
-            const execScript = document.createElement("script");
-            execScript.textContent = inertScript.textContent;
-            inertScript.replaceWith(execScript);
+            if (appState.view !== "home") return;
+            mountDynamicHilltopAd(el, DYNAMIC_AD_ZONES.gridAdSlot, `${el.id}::${appState.homeAdVisitSeq}`);
           });
         });
       }
@@ -4982,6 +5036,7 @@ l.parentNode.insertBefore(s, l);
         els.homeView.classList.remove("view-hidden");
         els.detailView.classList.add("view-hidden");
         resetDetailAds();
+        scheduleHomeAds();
         renderHomeViews();
         if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
           history.pushState(null, "", "#home");
@@ -4998,6 +5053,7 @@ l.parentNode.insertBefore(s, l);
         appState.chaptersError = appState.chaptersErrorBySeries[seriesId] || null;
         els.homeView.classList.add("view-hidden");
         els.detailView.classList.remove("view-hidden");
+        resetHomeAds();
         if (pushHash && window.location.hash !== `#series/${encodeURIComponent(seriesId)}`) {
           history.pushState(null, "", `#series/${encodeURIComponent(seriesId)}`);
         }
