@@ -1029,6 +1029,18 @@
         color: var(--text-muted);
         font-size: 0.72rem;
         padding: 6px;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+      }
+
+      .cover-preview-box:hover,
+      .cover-preview-box:focus-visible,
+      .banner-preview-box:hover,
+      .banner-preview-box:focus-visible {
+        border-color: var(--accent);
+        background: rgba(255, 85, 0, 0.06);
+        color: var(--text-primary);
+        outline: none;
       }
 
       .cover-preview-box img {
@@ -1036,6 +1048,64 @@
         height: 100%;
         object-fit: cover;
         padding: 0;
+      }
+
+      .cover-upload-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        width: 120px;
+      }
+
+      .gallery-upload-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .btn-upload-xs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 140ms ease, background 140ms ease;
+      }
+
+      .btn-upload-xs:hover {
+        border-color: var(--accent);
+        background: rgba(255, 85, 0, 0.12);
+      }
+
+      .btn-upload-xs:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .upload-size-hint {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-align: center;
+        line-height: 1.25;
+      }
+
+      .upload-size-hint.warn {
+        color: var(--danger-text);
+      }
+
+      .upload-size-hint.ok {
+        color: #86efac;
       }
 
       .banner-preview-box {
@@ -1050,6 +1120,8 @@
         color: var(--text-muted);
         font-size: 0.74rem;
         margin-top: 8px;
+        cursor: pointer;
+        transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
       }
 
       .banner-preview-box img {
@@ -2059,16 +2131,26 @@
           </div>
 
           <div class="preview-grid">
-            <div id="seriesCoverPreview" class="cover-preview-box">No cover preview</div>
+            <div class="cover-upload-col">
+              <div id="seriesCoverPreview" class="cover-preview-box" role="button" tabindex="0" aria-label="Click to upload cover image from gallery" title="Tap to upload cover from gallery">No cover preview</div>
+              <button type="button" id="seriesCoverUploadBtn" class="btn-upload-xs" style="width: 100%;">Upload from Gallery</button>
+              <input id="seriesCoverFileInput" type="file" accept="image/*" class="sr-only" />
+              <span id="seriesCoverSizeHint" class="upload-size-hint"></span>
+            </div>
             <div>
               <div class="field">
                 <label for="seriesCoverUrlInput">Cover Image URL (Portrait)</label>
-                <input id="seriesCoverUrlInput" class="input" type="url" placeholder="https://example.com/cover.jpg" />
+                <input id="seriesCoverUrlInput" class="input" type="text" inputmode="url" placeholder="https://example.com/cover.jpg or upload from gallery" />
               </div>
               <div class="field" style="margin-bottom: 0;">
                 <label for="seriesBannerUrlInput">Banner URL (Wide, Optional)</label>
-                <input id="seriesBannerUrlInput" class="input" type="url" placeholder="https://example.com/banner.jpg" />
-                <div id="seriesBannerPreview" class="banner-preview-box">Optional banner preview</div>
+                <input id="seriesBannerUrlInput" class="input" type="text" inputmode="url" placeholder="https://example.com/banner.jpg or upload from gallery" />
+                <div id="seriesBannerPreview" class="banner-preview-box" role="button" tabindex="0" aria-label="Click to upload banner image from gallery" title="Tap to upload banner from gallery">Optional banner preview</div>
+                <div class="gallery-upload-row">
+                  <button type="button" id="seriesBannerUploadBtn" class="btn-upload-xs">Upload from Gallery</button>
+                  <input id="seriesBannerFileInput" type="file" accept="image/*" class="sr-only" />
+                  <span id="seriesBannerSizeHint" class="upload-size-hint"></span>
+                </div>
               </div>
             </div>
           </div>
@@ -2406,6 +2488,48 @@
         } catch {
           return "";
         }
+      }
+
+      const IMAGE_UPLOAD_LIMITS = {
+        cover: { maxWidth: 600, initialQuality: 0.75, maxBytes: 250 * 1024, minQuality: 0.40, step: 0.05, label: "Cover" },
+        banner: { maxWidth: 1000, initialQuality: 0.72, maxBytes: 350 * 1024, minQuality: 0.40, step: 0.05, label: "Banner" }
+      };
+
+      const MAX_COMBINED_DOC_IMAGE_BYTES = 800 * 1024;
+
+      function sanitizeImageUrl(rawUrl) {
+        const value = String(rawUrl ?? "").trim();
+        if (!value) return "";
+        // Allow only safe raster Base64 data URLs (never SVG/HTML data URLs)
+        if (/^data:image\/(?:webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/i.test(value)) {
+          return value;
+        }
+        return sanitizeHttpUrl(value);
+      }
+
+      function isDataImageUrl(value) {
+        return /^data:image\/(?:webp|jpeg|jpg|png|gif);base64,/i.test(String(value ?? "").trim());
+      }
+
+      function getDataUrlByteLength(dataUrl) {
+        return String(dataUrl ?? "").length;
+      }
+
+      function formatByteSize(bytes) {
+        const n = Number(bytes) || 0;
+        if (n < 1024) return `${n} B`;
+        return `${Math.round(n / 1024)} KB`;
+      }
+
+      function computeScaledDimensions(srcWidth, srcHeight, maxWidth) {
+        const w = Number(srcWidth) || 0;
+        const h = Number(srcHeight) || 0;
+        if (w <= 0 || h <= 0) return { width: 0, height: 0 };
+        if (!maxWidth || w <= maxWidth) return { width: Math.round(w), height: Math.round(h) };
+        return {
+          width: Math.round(maxWidth),
+          height: Math.max(1, Math.round((h * maxWidth) / w))
+        };
       }
 
       function normalizeGenres(rawGenre) {
@@ -2813,8 +2937,8 @@
             id,
             title,
             altTitle: String(item.altTitle || "").trim(),
-            coverUrl: sanitizeHttpUrl(item.coverUrl),
-            bannerUrl: sanitizeHttpUrl(item.bannerUrl),
+            coverUrl: sanitizeImageUrl(item.coverUrl),
+            bannerUrl: sanitizeImageUrl(item.bannerUrl),
             status: normalizeStatus(item.status),
             genre: normalizeGenres(item.genre),
             tags: normalizeGenres(item.tags),
@@ -2956,6 +3080,12 @@
         seriesBannerUrlInput: $("seriesBannerUrlInput"),
         seriesCoverPreview: $("seriesCoverPreview"),
         seriesBannerPreview: $("seriesBannerPreview"),
+        seriesCoverUploadBtn: $("seriesCoverUploadBtn"),
+        seriesCoverFileInput: $("seriesCoverFileInput"),
+        seriesCoverSizeHint: $("seriesCoverSizeHint"),
+        seriesBannerUploadBtn: $("seriesBannerUploadBtn"),
+        seriesBannerFileInput: $("seriesBannerFileInput"),
+        seriesBannerSizeHint: $("seriesBannerSizeHint"),
         seriesGenreInput: $("seriesGenreInput"),
         genreTagsList: $("genreTagsList"),
         presetGenresRow: $("presetGenresRow"),
@@ -3137,8 +3267,8 @@
           id: docSnap.id,
           title: String(d.title || docSnap.id).trim(),
           altTitle: String(d.altTitle || "").trim(),
-          coverUrl: sanitizeHttpUrl(d.coverUrl),
-          bannerUrl: sanitizeHttpUrl(d.bannerUrl),
+          coverUrl: sanitizeImageUrl(d.coverUrl),
+          bannerUrl: sanitizeImageUrl(d.bannerUrl),
           status: normalizeStatus(d.status),
           genre: normalizeGenres(d.genre),
           tags: normalizeGenres(d.tags),
@@ -4009,20 +4139,37 @@
         updateSeriesPreviews();
       }
 
+      function updateImageSizeHint(hintEl, urlValue, limitBytes) {
+        if (!hintEl) return;
+        const clean = String(urlValue ?? "").trim();
+        hintEl.classList.remove("ok", "warn");
+        if (!isDataImageUrl(clean)) {
+          hintEl.textContent = "";
+          return;
+        }
+        const bytes = getDataUrlByteLength(clean);
+        const mimeMatch = clean.match(/^data:image\/([a-z0-9]+);/i);
+        const fmt = mimeMatch ? mimeMatch[1].toUpperCase() : "IMG";
+        hintEl.textContent = `${fmt} · ${formatByteSize(bytes)}`;
+        hintEl.classList.add(bytes <= limitBytes ? "ok" : "warn");
+      }
+
       function updateSeriesPreviews() {
-        const coverUrl = sanitizeHttpUrl(els.seriesCoverUrlInput.value);
+        const coverUrl = sanitizeImageUrl(els.seriesCoverUrlInput.value);
         if (coverUrl) {
           els.seriesCoverPreview.innerHTML = `<img src="${escapeHtml(coverUrl)}" data-fallback-text="Failed to load image" alt="Cover preview" referrerpolicy="no-referrer" />`;
         } else {
           els.seriesCoverPreview.textContent = els.seriesCoverUrlInput.value.trim() ? "Invalid URL" : "No cover preview";
         }
+        updateImageSizeHint(els.seriesCoverSizeHint, coverUrl, IMAGE_UPLOAD_LIMITS.cover.maxBytes);
 
-        const bannerUrl = sanitizeHttpUrl(els.seriesBannerUrlInput.value);
+        const bannerUrl = sanitizeImageUrl(els.seriesBannerUrlInput.value);
         if (bannerUrl) {
           els.seriesBannerPreview.innerHTML = `<img src="${escapeHtml(bannerUrl)}" data-fallback-text="Failed to load banner" alt="Banner preview" referrerpolicy="no-referrer" />`;
         } else {
           els.seriesBannerPreview.textContent = els.seriesBannerUrlInput.value.trim() ? "Invalid URL" : "Optional banner preview";
         }
+        updateImageSizeHint(els.seriesBannerSizeHint, bannerUrl, IMAGE_UPLOAD_LIMITS.banner.maxBytes);
 
         const previewTitle = els.seriesTitleInput.value.trim() || "Series Title";
         const previewStatus = normalizeStatus(els.seriesStatusSelect.value);
@@ -4115,6 +4262,165 @@
       els.seriesRatingInput.addEventListener("input", updateSeriesPreviews);
       els.seriesDraftInput.addEventListener("change", updateSeriesPreviews);
       els.seriesPublishAtInput.addEventListener("change", updateSeriesPreviews);
+
+      // Mobile Gallery Direct Upload + Canvas Compression (WebP preferred, JPEG fallback)
+      function supportsWebpEncoding() {
+        try {
+          const testCanvas = document.createElement("canvas");
+          testCanvas.width = 2;
+          testCanvas.height = 2;
+          return testCanvas.toDataURL("image/webp", 0.7).startsWith("data:image/webp");
+        } catch {
+          return false;
+        }
+      }
+
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+            if (!img.naturalWidth || !img.naturalHeight) {
+              reject(new Error("Invalid or empty image dimensions."));
+              return;
+            }
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("Could not read this image. The file may be corrupt or unsupported."));
+          };
+          img.src = objectUrl;
+        });
+      }
+
+      async function compressGalleryImage(file, kind) {
+        const cfg = IMAGE_UPLOAD_LIMITS[kind] || IMAGE_UPLOAD_LIMITS.cover;
+        if (!file) throw new Error("No file selected.");
+        if (file.type && !file.type.startsWith("image/")) {
+          throw new Error("Please select a valid image file (JPG, PNG, WebP, etc.).");
+        }
+
+        const img = await loadImageFromFile(file);
+        const { width, height } = computeScaledDimensions(img.naturalWidth, img.naturalHeight, cfg.maxWidth);
+        if (!width || !height) throw new Error("Could not determine image dimensions.");
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas image compression is not supported on this browser.");
+
+        const encodeWith = (mimeType, fillBg) => {
+          ctx.clearRect(0, 0, width, height);
+          if (fillBg) {
+            ctx.fillStyle = "#0f1117";
+            ctx.fillRect(0, 0, width, height);
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+
+          let q = cfg.initialQuality;
+          let dataUrl = "";
+          while (true) {
+            dataUrl = canvas.toDataURL(mimeType, Number(q.toFixed(2)));
+            if (getDataUrlByteLength(dataUrl) <= cfg.maxBytes) {
+              return { dataUrl, quality: Number(q.toFixed(2)), mimeType };
+            }
+            if (q <= cfg.minQuality + 0.001) {
+              return { dataUrl, quality: Number(q.toFixed(2)), mimeType };
+            }
+            q = Math.max(cfg.minQuality, q - cfg.step);
+          }
+        };
+
+        const hasWebp = supportsWebpEncoding();
+        let best = hasWebp ? encodeWith("image/webp", false) : encodeWith("image/jpeg", true);
+
+        // If WebP still exceeded limit, try JPEG as a fallback in case it compresses smaller
+        if (hasWebp && getDataUrlByteLength(best.dataUrl) > cfg.maxBytes) {
+          const jpegAttempt = encodeWith("image/jpeg", true);
+          if (getDataUrlByteLength(jpegAttempt.dataUrl) < getDataUrlByteLength(best.dataUrl)) {
+            best = jpegAttempt;
+          }
+        }
+
+        const sizeBytes = getDataUrlByteLength(best.dataUrl);
+        if (sizeBytes > cfg.maxBytes) {
+          throw new Error(
+            `${cfg.label} image is still ${formatByteSize(sizeBytes)} even after compressing to quality ${cfg.minQuality.toFixed(2)} (limit: ${formatByteSize(cfg.maxBytes)}). Choose a smaller photo or paste an external image URL to stay under Firestore's 1MB document limit.`
+          );
+        }
+
+        return {
+          dataUrl: best.dataUrl,
+          sizeBytes,
+          quality: best.quality,
+          format: best.mimeType === "image/webp" ? "WebP" : "JPEG"
+        };
+      }
+
+      function bindGalleryImageUpload(kind) {
+        const isCover = kind === "cover";
+        const previewEl = isCover ? els.seriesCoverPreview : els.seriesBannerPreview;
+        const uploadBtn = isCover ? els.seriesCoverUploadBtn : els.seriesBannerUploadBtn;
+        const fileInput = isCover ? els.seriesCoverFileInput : els.seriesBannerFileInput;
+        const urlInput = isCover ? els.seriesCoverUrlInput : els.seriesBannerUrlInput;
+        const hintEl = isCover ? els.seriesCoverSizeHint : els.seriesBannerSizeHint;
+        const cfg = IMAGE_UPLOAD_LIMITS[kind];
+
+        const openPicker = () => {
+          if (uploadBtn.disabled) return;
+          fileInput.click();
+        };
+
+        previewEl.addEventListener("click", openPicker);
+        previewEl.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openPicker();
+          }
+        });
+        uploadBtn.addEventListener("click", openPicker);
+
+        fileInput.addEventListener("change", async (event) => {
+          const file = event.target.files && event.target.files[0];
+          // Always reset immediately so re-selecting the exact same photo fires change again
+          event.target.value = "";
+          if (!file) return;
+
+          const origBtnText = uploadBtn.textContent;
+          uploadBtn.disabled = true;
+          uploadBtn.textContent = "Compressing...";
+          if (hintEl) {
+            hintEl.classList.remove("ok", "warn");
+            hintEl.textContent = "Optimizing...";
+          }
+          els.seriesFormError.classList.add("view-hidden");
+
+          try {
+            const result = await compressGalleryImage(file, kind);
+            urlInput.value = result.dataUrl;
+            updateSeriesPreviews();
+            showToast(`${cfg.label} ready (${result.format}, ${formatByteSize(result.sizeBytes)}).`);
+          } catch (err) {
+            const msg = err && err.message ? err.message : `Failed to process ${cfg.label.toLowerCase()} image.`;
+            if (hintEl) {
+              hintEl.classList.remove("ok");
+              hintEl.classList.add("warn");
+              hintEl.textContent = "Too large / invalid";
+            }
+            showFormError(els.seriesFormError, msg);
+            showToast(msg, "error");
+          } finally {
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = origBtnText;
+          }
+        });
+      }
+
+      bindGalleryImageUpload("cover");
+      bindGalleryImageUpload("banner");
 
       els.seriesGenreInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === ",") {
@@ -4211,13 +4517,21 @@
         if (!state.editingSeriesId && state.seriesList.some((s) => s.id === slug)) {
           return showFormError(els.seriesFormError, `A series with ID "${slug}" already exists.`);
         }
-        const coverUrl = rawCover ? sanitizeHttpUrl(rawCover) : "";
+        const coverUrl = rawCover ? sanitizeImageUrl(rawCover) : "";
         if (rawCover && !coverUrl) {
-          return showFormError(els.seriesFormError, "Cover Image URL must be a valid https:// or http:// link.");
+          return showFormError(els.seriesFormError, "Cover Image URL must be a valid https:// link or uploaded image.");
         }
-        const bannerUrl = rawBanner ? sanitizeHttpUrl(rawBanner) : "";
+        const bannerUrl = rawBanner ? sanitizeImageUrl(rawBanner) : "";
         if (rawBanner && !bannerUrl) {
-          return showFormError(els.seriesFormError, "Banner URL must be a valid https:// or http:// link.");
+          return showFormError(els.seriesFormError, "Banner URL must be a valid https:// link or uploaded image.");
+        }
+        const coverBytes = isDataImageUrl(coverUrl) ? getDataUrlByteLength(coverUrl) : 0;
+        const bannerBytes = isDataImageUrl(bannerUrl) ? getDataUrlByteLength(bannerUrl) : 0;
+        if (coverBytes + bannerBytes > MAX_COMBINED_DOC_IMAGE_BYTES) {
+          return showFormError(
+            els.seriesFormError,
+            `Combined cover + banner image size (${formatByteSize(coverBytes + bannerBytes)}) exceeds the safe ${formatByteSize(MAX_COMBINED_DOC_IMAGE_BYTES)} limit for Firestore's 1MB document cap. Use an external URL for one of them.`
+          );
         }
         if (rating && (Number.isNaN(Number(rating)) || Number(rating) < 0 || Number(rating) > 10)) {
           return showFormError(els.seriesFormError, "Rating must be a number between 0 and 10.");
@@ -5063,13 +5377,13 @@
               } else {
                 const ok = await probeImageUrl(s.coverUrl);
                 if (!ok && !state.healthScanCancelled) {
-                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken cover image", url: s.coverUrl });
+                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken cover image", url: isDataImageUrl(s.coverUrl) ? "(embedded Base64 image)" : s.coverUrl });
                 }
               }
               if (s.bannerUrl && !state.healthScanCancelled) {
                 const ok = await probeImageUrl(s.bannerUrl);
                 if (!ok && !state.healthScanCancelled) {
-                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken banner image", url: s.bannerUrl });
+                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken banner image", url: isDataImageUrl(s.bannerUrl) ? "(embedded Base64 image)" : s.bannerUrl });
                 }
               }
               const loadedChs = state.chaptersBySeries[s.id] || [];
