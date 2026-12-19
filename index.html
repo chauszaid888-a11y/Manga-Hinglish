@@ -2597,6 +2597,7 @@ l.parentNode.insertBefore(s, l);
       const STORAGE_KEY_CHAPTERS_CACHE = "mangahinglish_chapters_cache_v1";
       const STORAGE_KEY_REPORTED = "mangahinglish_reported_links_v1";
       const SERIES_CACHE_TTL_MS = 20 * 60 * 1000;
+      const SERIES_REVALIDATE_MS = 60 * 1000;
       const MAX_CACHED_SERIES = 12;
       const MAX_PAGINATION_SKIP_PAGES = 5;
       const SERIES_PAGE_SIZE = 24;
@@ -2743,13 +2744,18 @@ l.parentNode.insertBefore(s, l);
         return /\b(just now|today|now|\d+m\s+ago|\d+h\s+ago|1d\s+ago)\b/i.test(String(dateVal || ""));
       }
 
+      function parseOptionalNonNegativeNumber(val) {
+        if (val === null || val === undefined || typeof val === "boolean") return null;
+        if (typeof val === "string" && val.trim() === "") return null;
+        const num = Number(val);
+        return Number.isFinite(num) && num >= 0 ? num : null;
+      }
+
       function mapSeriesDoc(docId, data) {
         const safeData = data && typeof data === "object" ? data : {};
         const id = String(safeData.id || docId || "").trim();
         const coverUrl = sanitizeImageUrl(safeData.coverUrl);
         const bannerUrl = sanitizeImageUrl(safeData.bannerUrl);
-        const rawCount = Number(safeData.chapterCount);
-        const rawLatest = Number(safeData.latestChapterNo);
         const publishAtMs = timestampToMs(safeData.publishAt);
         return {
           id,
@@ -2767,8 +2773,8 @@ l.parentNode.insertBefore(s, l);
           isFeatured: Boolean(safeData.isFeatured),
           isDraft: Boolean(safeData.isDraft),
           publishAtMs,
-          chapterCount: Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : null,
-          latestChapterNo: Number.isFinite(rawLatest) && rawLatest >= 0 ? rawLatest : null,
+          chapterCount: parseOptionalNonNegativeNumber(safeData.chapterCount),
+          latestChapterNo: parseOptionalNonNegativeNumber(safeData.latestChapterNo),
           updatedAtMs: timestampToMs(safeData.updatedAt) || timestampToMs(safeData.updatedAtMs) || timestampToMs(safeData.createdAt),
           createdAtMs: timestampToMs(safeData.createdAt)
         };
@@ -2785,6 +2791,16 @@ l.parentNode.insertBefore(s, l);
         const ts = Number(savedAtMs || 0);
         if (!ts || !Number.isFinite(ts)) return false;
         return nowMs - ts >= 0 && nowMs - ts < ttlMs;
+      }
+
+      function shouldTrustCachedChapters(entry, seriesUpdatedMs, ttlMs, catalogForceRefreshed = false, nowMs = Date.now()) {
+        if (!entry || !Array.isArray(entry.chapters)) return false;
+        // Never trust an empty cached chapter list so newly uploaded chapters appear immediately.
+        if (entry.chapters.length === 0) return false;
+        const targetUpdatedMs = Number(seriesUpdatedMs || 0);
+        if (Number(entry.updatedAtMs || 0) !== targetUpdatedMs) return false;
+        if (targetUpdatedMs === 0 && catalogForceRefreshed) return false;
+        return isCacheFresh(entry.savedAt, ttlMs, nowMs);
       }
 
       function findResumeChapter(chapters, lastReadNo, readMap = {}, seriesId = "") {
@@ -3002,6 +3018,8 @@ l.parentNode.insertBefore(s, l);
         deepLinkedSeriesMap: {},
         rawSeriesDocsFetched: 0,
         catalogForceRefreshed: false,
+        lastSeriesFetchAtMs: 0,
+        seriesBackgroundRefreshing: false,
         seriesLoading: isConfigReady && !initError,
         seriesLoadingMore: false,
         hasMoreSeries: false,
@@ -3382,13 +3400,35 @@ l.parentNode.insertBefore(s, l);
         if (!isPlainObject(appState.chaptersCacheMeta)) {
           appState.chaptersCacheMeta = {};
         }
-        appState.chaptersCacheMeta[seriesId] = {
-          updatedAtMs: Number(updatedAtMs || 0),
-          savedAt: Date.now(),
-          chapters
-        };
-        pruneChaptersCacheMeta(MAX_CACHED_SERIES);
+        // Do not persist empty chapter arrays so freshly uploaded chapters are never masked by stale cache.
+        if (Array.isArray(chapters) && chapters.length > 0) {
+          appState.chaptersCacheMeta[seriesId] = {
+            updatedAtMs: Number(updatedAtMs || 0),
+            savedAt: Date.now(),
+            chapters
+          };
+          pruneChaptersCacheMeta(MAX_CACHED_SERIES);
+        } else {
+          delete appState.chaptersCacheMeta[seriesId];
+        }
         saveJsonStorage(STORAGE_KEY_CHAPTERS_CACHE, appState.chaptersCacheMeta);
+      }
+
+      function syncSeriesCountersFromChapters(seriesId, chapters, hasMore = false) {
+        if (hasMore || !Array.isArray(chapters)) return;
+        const series = findSeriesById(seriesId);
+        if (!series) return;
+        const nextCount = chapters.length;
+        const nextLatest = chapters.reduce((max, ch) => {
+          const n = Number(ch && ch.chapterNo);
+          return Number.isFinite(n) && (max === null || n > max) ? n : max;
+        }, null);
+        if (series.chapterCount === nextCount && series.latestChapterNo === nextLatest) return;
+        series.chapterCount = nextCount;
+        series.latestChapterNo = nextLatest;
+        if (appState.seriesList.length > 0) {
+          persistSeriesCache(appState.seriesList, appState.hasMoreSeries, appState.rawSeriesDocsFetched);
+        }
       }
 
       function clearAllReadingHistory() {
@@ -3438,18 +3478,28 @@ l.parentNode.insertBefore(s, l);
 
       async function fetchAllSeries(options = {}) {
         const forceRefresh = Boolean(options && options.forceRefresh);
+        const silent = Boolean(options && options.silent);
         const cached = loadJsonStorage(STORAGE_KEY_SERIES_CACHE, null);
+
+        if (silent && appState.seriesBackgroundRefreshing) return;
 
         if (forceRefresh) {
           appState.catalogForceRefreshed = true;
           appState.chaptersCache = {};
           appState.chaptersLoadedUpdatedAtMs = {};
+          appState.chaptersCacheMeta = {};
+          try {
+            localStorage.removeItem(STORAGE_KEY_CHAPTERS_CACHE);
+          } catch {
+            // Ignore storage errors
+          }
         }
 
-        if (!forceRefresh && cached && Array.isArray(cached.items) && cached.items.length > 0 && isCacheFresh(cached.savedAt, SERIES_CACHE_TTL_MS)) {
+        if (!forceRefresh && !silent && cached && Array.isArray(cached.items) && cached.items.length > 0 && isCacheFresh(cached.savedAt, SERIES_CACHE_TTL_MS)) {
           appState.seriesList = cached.items;
           appState.hasMoreSeries = Boolean(cached.hasMore);
           appState.rawSeriesDocsFetched = Number(cached.rawFetchedCount || cached.items.length);
+          appState.lastSeriesFetchAtMs = Number(cached.savedAt || 0);
           appState.seriesLoading = false;
           appState.seriesError = null;
           if (appState.view === "detail" && appState.activeSeriesId) {
@@ -3457,10 +3507,16 @@ l.parentNode.insertBefore(s, l);
           } else {
             renderHomeViews();
           }
+          const hasZeroChapterSeries = cached.items.some((s) => !s || !Number(s.chapterCount));
+          const needsBackgroundRevalidate =
+            hasZeroChapterSeries || !isCacheFresh(cached.savedAt, SERIES_REVALIDATE_MS);
+          if (db && needsBackgroundRevalidate) {
+            fetchAllSeries({ silent: true });
+          }
           return;
         }
 
-        if (!forceRefresh && USE_STATIC_CATALOG_SNAPSHOT) {
+        if (!forceRefresh && !silent && USE_STATIC_CATALOG_SNAPSHOT) {
           try {
             const resp = await fetch(STATIC_CATALOG_URL, { cache: "no-cache" });
             if (resp.ok) {
@@ -3473,6 +3529,7 @@ l.parentNode.insertBefore(s, l);
                 appState.seriesList = items;
                 appState.hasMoreSeries = false;
                 appState.rawSeriesDocsFetched = items.length;
+                appState.lastSeriesFetchAtMs = Date.now();
                 appState.seriesLoading = false;
                 appState.seriesError = null;
                 if (items.length > 0) {
@@ -3483,8 +3540,8 @@ l.parentNode.insertBefore(s, l);
                 return;
               }
             }
-          } catch {
-            // Fall through smoothly to Firestore
+          } catch (snapErr) {
+            console.error("Static catalog snapshot load failed, falling back to Firestore:", snapErr);
           }
         }
 
@@ -3494,10 +3551,14 @@ l.parentNode.insertBefore(s, l);
           return;
         }
 
-        appState.seriesLoading = true;
-        appState.seriesError = null;
-        if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = true;
-        renderHomeViews();
+        if (silent) {
+          appState.seriesBackgroundRefreshing = true;
+        } else {
+          appState.seriesLoading = true;
+          appState.seriesError = null;
+          if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = true;
+          renderHomeViews();
+        }
 
         try {
           const items = [];
@@ -3517,7 +3578,8 @@ l.parentNode.insertBefore(s, l);
                   limit(SERIES_PAGE_SIZE)
                 );
                 snapshot = await getDocs(q);
-              } catch {
+              } catch (orderErr) {
+                console.error("Firestore ordered series query failed, falling back to unordered query:", orderErr);
                 orderedQuery = false;
                 const fallbackQ = query(collection(db, "series"), limit(SERIES_PAGE_SIZE));
                 snapshot = await getDocs(fallbackQ);
@@ -3554,7 +3616,8 @@ l.parentNode.insertBefore(s, l);
           appState.hasMoreSeries = hasMore;
           appState.rawSeriesDocsFetched = rawFetched;
           appState.seriesList = items;
-          appState.heroIndex = 0;
+          appState.lastSeriesFetchAtMs = Date.now();
+          if (!silent) appState.heroIndex = 0;
           appState.seriesError = null;
           if (items.length > 0) {
             persistSeriesCache(items, appState.hasMoreSeries, rawFetched);
@@ -3562,20 +3625,31 @@ l.parentNode.insertBefore(s, l);
           if (forceRefresh) showReaderToast("Catalog refreshed.");
         } catch (err) {
           console.error("Firestore series load error:", err);
-          if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
-            appState.seriesList = cached.items;
-            appState.hasMoreSeries = Boolean(cached.hasMore);
-            appState.rawSeriesDocsFetched = Number(cached.rawFetchedCount || cached.items.length);
-            appState.seriesError = null;
-            showReaderToast("Showing saved offline catalog.");
-          } else {
-            appState.seriesError = "Could not load series from Firestore. Please check your connection or security rules.";
+          if (!silent) {
+            if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+              appState.seriesList = cached.items;
+              appState.hasMoreSeries = Boolean(cached.hasMore);
+              appState.rawSeriesDocsFetched = Number(cached.rawFetchedCount || cached.items.length);
+              appState.seriesError = null;
+              showReaderToast("Showing saved offline catalog.");
+            } else {
+              appState.seriesError = "Could not load series from Firestore. Please check your connection or security rules.";
+            }
           }
         } finally {
-          appState.seriesLoading = false;
-          if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = false;
+          if (silent) {
+            appState.seriesBackgroundRefreshing = false;
+          } else {
+            appState.seriesLoading = false;
+            if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = false;
+          }
           if (appState.view === "detail" && appState.activeSeriesId) {
-            renderDetailView();
+            const activeSeries = findSeriesById(appState.activeSeriesId);
+            if (activeSeries && appState.chaptersLoadedUpdatedAtMs[activeSeries.id] !== Number(activeSeries.updatedAtMs || 0)) {
+              fetchChaptersForSeries(activeSeries.id);
+            } else {
+              renderDetailView();
+            }
           } else {
             renderHomeViews();
           }
@@ -3654,22 +3728,30 @@ l.parentNode.insertBefore(s, l);
         }
       }
 
-      async function ensureSeriesById(seriesId) {
+      async function ensureSeriesById(seriesId, options = {}) {
+        const forceRefresh = Boolean(options && options.forceRefresh);
         if (!seriesId || String(seriesId).includes("/")) return null;
         const existing = findSeriesById(seriesId);
-        if (existing) return existing;
-        if (!db) return null;
+        if (existing && !forceRefresh) return existing;
+        if (!db) return existing || null;
 
         try {
           const snap = await getDoc(doc(db, "series", seriesId));
           if (!snap.exists()) return null;
           const mapped = mapSeriesDoc(snap.id, snap.data());
           if (!isSeriesPublished(mapped)) return null;
-          appState.deepLinkedSeriesMap[mapped.id] = mapped;
+          const listIdx = appState.seriesList.findIndex((s) => s.id === mapped.id);
+          if (listIdx !== -1) {
+            appState.seriesList[listIdx] = mapped;
+            appState.seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+            persistSeriesCache(appState.seriesList, appState.hasMoreSeries, appState.rawSeriesDocsFetched);
+          } else {
+            appState.deepLinkedSeriesMap[mapped.id] = mapped;
+          }
           return mapped;
         } catch (err) {
           console.error("Firestore single series load error:", err);
-          return null;
+          return existing || null;
         }
       }
 
@@ -3702,29 +3784,32 @@ l.parentNode.insertBefore(s, l);
         const series = findSeriesById(seriesId);
         const seriesUpdatedMs = series ? Number(series.updatedAtMs || 0) : 0;
         const memUpdatedMs = appState.chaptersLoadedUpdatedAtMs[seriesId];
+        const memChapters = appState.chaptersCache[seriesId];
 
         if (
           !forceRefresh &&
-          Array.isArray(appState.chaptersCache[seriesId]) &&
-          (memUpdatedMs === undefined || memUpdatedMs === seriesUpdatedMs)
+          Array.isArray(memChapters) &&
+          memChapters.length > 0 &&
+          memUpdatedMs === seriesUpdatedMs
         ) {
           delete appState.chaptersErrorBySeries[seriesId];
           if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
-          return appState.chaptersCache[seriesId];
+          return memChapters;
         }
 
         const persisted = appState.chaptersCacheMeta && appState.chaptersCacheMeta[seriesId];
-        const canTrustPersisted =
+        if (
           !forceRefresh &&
-          persisted &&
-          Array.isArray(persisted.chapters) &&
-          Number(persisted.updatedAtMs || 0) === seriesUpdatedMs &&
-          !(seriesUpdatedMs === 0 && appState.catalogForceRefreshed) &&
-          isCacheFresh(persisted.savedAt, SERIES_CACHE_TTL_MS * 3);
-
-        if (canTrustPersisted) {
+          shouldTrustCachedChapters(
+            persisted,
+            seriesUpdatedMs,
+            SERIES_CACHE_TTL_MS * 3,
+            appState.catalogForceRefreshed
+          )
+        ) {
           appState.chaptersCache[seriesId] = persisted.chapters;
           appState.chaptersLoadedUpdatedAtMs[seriesId] = seriesUpdatedMs;
+          syncSeriesCountersFromChapters(seriesId, persisted.chapters, false);
           delete appState.chaptersErrorBySeries[seriesId];
           if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
           return persisted.chapters;
@@ -3744,16 +3829,27 @@ l.parentNode.insertBefore(s, l);
           try {
             const q = query(colRef, orderBy("chapterNo", "desc"), limit(CHAPTER_QUERY_LIMIT));
             snapshot = await getDocs(q);
-          } catch {
+          } catch (orderErr) {
+            console.error(`Firestore ordered chapters query failed for "${seriesId}", falling back to unordered query:`, orderErr);
             orderedQuery = false;
             const fallbackQ = query(colRef, limit(CHAPTER_QUERY_LIMIT));
             snapshot = await getDocs(fallbackQ);
           }
 
+          if (orderedQuery && snapshot.empty && series && Number(series.chapterCount || 0) > 0) {
+            console.warn(`Ordered chapters query returned 0 docs for "${seriesId}" despite chapterCount=${series.chapterCount}; retrying unordered query.`);
+            orderedQuery = false;
+            snapshot = await getDocs(query(colRef, limit(CHAPTER_QUERY_LIMIT)));
+          }
+
           const chapters = [];
           snapshot.forEach((docSnap) => {
             const mapped = mapChapterDoc(docSnap.id, docSnap.data());
-            if (mapped) chapters.push(mapped);
+            if (mapped) {
+              chapters.push(mapped);
+            } else {
+              console.warn(`Skipped invalid chapter doc "${docSnap.id}" in series "${seriesId}" (missing numeric chapterNo).`, docSnap.data());
+            }
           });
           chapters.sort((a, b) => b.chapterNo - a.chapterNo);
 
@@ -3762,11 +3858,12 @@ l.parentNode.insertBefore(s, l);
           appState.hasMoreChaptersBySeries[seriesId] = orderedQuery && docsArr.length === CHAPTER_QUERY_LIMIT;
 
           persistChapterCacheEntry(seriesId, seriesUpdatedMs, chapters);
+          syncSeriesCountersFromChapters(seriesId, chapters, appState.hasMoreChaptersBySeries[seriesId]);
           delete appState.chaptersErrorBySeries[seriesId];
           if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
           return chapters;
         } catch (err) {
-          console.error("Firestore chapters load error:", err);
+          console.error(`Firestore chapters load error (${seriesId}):`, err);
           appState.chaptersErrorBySeries[seriesId] = "Could not load chapters from Firestore. Please try again.";
           if (appState.activeSeriesId === seriesId) {
             appState.chaptersError = appState.chaptersErrorBySeries[seriesId];
@@ -4839,12 +4936,18 @@ l.parentNode.insertBefore(s, l);
 
         renderDetailView();
 
-        const loadedSeries = await ensureSeriesById(seriesId);
+        const cachedSeries = findSeriesById(seriesId);
+        const shouldRefreshSeriesDoc =
+          Boolean(cachedSeries) &&
+          (!Number(cachedSeries.chapterCount) ||
+            cachedSeries.latestChapterNo === null ||
+            !(appState.chaptersCache[seriesId] && appState.chaptersCache[seriesId].length > 0));
+        const loadedSeries = await ensureSeriesById(seriesId, { forceRefresh: shouldRefreshSeriesDoc });
         if (appState.view !== "detail" || appState.activeSeriesId !== seriesId) return;
         renderDetailView();
 
         if (!loadedSeries) return;
-        await fetchChaptersForSeries(seriesId);
+        await fetchChaptersForSeries(seriesId, shouldRefreshSeriesDoc);
       }
 
       function syncRouteFromHash() {
@@ -4961,11 +5064,19 @@ l.parentNode.insertBefore(s, l);
       }
 
       function handleVisibilityChange() {
-        if (!els.adGateModal.classList.contains("open") || appState.modalRemainingMs <= 0) return;
-        if (document.visibilityState !== "visible") {
-          pauseAdGate();
-        } else if (appState.modalPaused) {
-          startAdGateInterval();
+        if (els.adGateModal.classList.contains("open") && appState.modalRemainingMs > 0) {
+          if (document.visibilityState !== "visible") {
+            pauseAdGate();
+          } else if (appState.modalPaused) {
+            startAdGateInterval();
+          }
+          return;
+        }
+        if (document.visibilityState === "visible" && db) {
+          const isStale = !isCacheFresh(appState.lastSeriesFetchAtMs, SERIES_REVALIDATE_MS);
+          if (isStale) {
+            fetchAllSeries({ silent: true });
+          }
         }
       }
 

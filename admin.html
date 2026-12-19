@@ -2582,6 +2582,13 @@
         return 0;
       }
 
+      function parseOptionalNonNegativeNumber(val) {
+        if (val === null || val === undefined || typeof val === "boolean") return null;
+        if (typeof val === "string" && val.trim() === "") return null;
+        const num = Number(val);
+        return Number.isFinite(num) && num >= 0 ? num : null;
+      }
+
       function todayIsoDate() {
         const now = new Date();
         const y = now.getFullYear();
@@ -3260,8 +3267,6 @@
 
       function mapSeriesRecord(docSnap) {
         const d = docSnap.data() || {};
-        const rawCount = Number(d.chapterCount);
-        const rawLatest = Number(d.latestChapterNo);
         const publishAtMs = timestampToMs(d.publishAt);
         return {
           id: docSnap.id,
@@ -3278,8 +3283,8 @@
           isDraft: Boolean(d.isDraft),
           publishAt: publishAtMs ? new Date(publishAtMs).toISOString() : null,
           publishAtMs,
-          chapterCount: Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : null,
-          latestChapterNo: Number.isFinite(rawLatest) && rawLatest >= 0 ? rawLatest : null,
+          chapterCount: parseOptionalNonNegativeNumber(d.chapterCount),
+          latestChapterNo: parseOptionalNonNegativeNumber(d.latestChapterNo),
           author: String(d.author || "").trim(),
           views: Number.isFinite(Number(d.views)) && Number(d.views) >= 0 ? Number(d.views) : 0,
           updatedAtMs: timestampToMs(d.updatedAt) || timestampToMs(d.createdAt),
