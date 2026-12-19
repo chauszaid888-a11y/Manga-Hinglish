@@ -2393,20 +2393,7 @@ l.parentNode.insertBefore(s, l);
         <section id="detailTopAdSection" class="inline-ad-section view-hidden" aria-label="Sponsored banner">
           <div class="ad-frame">
             <span class="ad-label">Sponsored</span>
-            <div class="ad-slot-300x250" id="detailTopAdSlot">
-              <script>
-(function(zmqvvj){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = zmqvvj || {};
-s.src = "\/\/massivesalad.com\/boXnVgsid.GLlq0uYHWgcW\/eeImg9\/u\/Z-UZlukgPMTscW3ENeT\/MOyOMxT\/M\/tLNXzWcQ1oMkzOIwx\/NYwf";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-            </div>
+            <div class="ad-slot-300x250" id="detailTopAdSlot" data-ad-zone="zmqvvj"></div>
           </div>
         </section>
 
@@ -2416,20 +2403,7 @@ l.parentNode.insertBefore(s, l);
         <section id="detailBottomAdSection" class="home-ad-section view-hidden" aria-label="Sponsored banner">
           <div class="ad-frame">
             <span class="ad-label">Sponsored</span>
-            <div class="ad-slot-300x250" id="detailBottomAdSlot">
-              <script>
-(function(aju){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = aju || {};
-s.src = "\/\/massivesalad.com\/bUX\/V.sddVGZlW0\/YbW-cI\/KeTmU9muSZiUJl\/kpPdTIc\/3oNGTVIR3fMczMcOttNMzBc\/1fMTjRcB0uM\/QS";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-            </div>
+            <div class="ad-slot-300x250" id="detailBottomAdSlot" data-ad-zone="aju"></div>
           </div>
         </section>
       </section>
@@ -2477,20 +2451,7 @@ l.parentNode.insertBefore(s, l);
 
         <div class="modal-ad-wrap">
           <span class="ad-label">Sponsored</span>
-          <div class="ad-slot-300x250 modal-ad-slot" id="modalAdSlot">
-            <script>
-(function(aju){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = aju || {};
-s.src = "\/\/massivesalad.com\/bUX\/V.sddVGZlW0\/YbW-cI\/KeTmU9muSZiUJl\/kpPdTIc\/3oNGTVIR3fMczMcOttNMzBc\/1fMTjRcB0uM\/QS";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-          </div>
+          <div class="ad-slot-300x250 modal-ad-slot" id="modalAdSlot" data-ad-zone="aju"></div>
         </div>
 
         <div class="countdown-panel">
@@ -3060,6 +3021,9 @@ l.parentNode.insertBefore(s, l);
         modalPaused: false,
         modalSecondsLeft: 6,
         pendingChapter: null,
+        detailAdRafId: null,
+        modalAdRafId: null,
+        modalAdOpenSeq: 0,
         lastFocusedEl: null,
         toastTimerId: null
       };
@@ -3203,8 +3167,11 @@ l.parentNode.insertBefore(s, l);
         detailView: document.getElementById("detailView"),
         detailHeroContainer: document.getElementById("detailHeroContainer"),
         detailTopAdSection: document.getElementById("detailTopAdSection"),
+        detailTopAdSlot: document.getElementById("detailTopAdSlot"),
         detailChaptersContainer: document.getElementById("detailChaptersContainer"),
         detailBottomAdSection: document.getElementById("detailBottomAdSection"),
+        detailBottomAdSlot: document.getElementById("detailBottomAdSlot"),
+        modalAdSlot: document.getElementById("modalAdSlot"),
         heroContainer: document.getElementById("heroContainer"),
         filtersNav: document.getElementById("filtersNav"),
         statusRail: document.getElementById("statusRail"),
@@ -3312,6 +3279,105 @@ l.parentNode.insertBefore(s, l);
           containerEl.appendChild(newScript);
         }
       };
+
+      // Dynamic HilltopAds zones for views/modals that start hidden on initial page load
+      const DYNAMIC_AD_ZONES = {
+        detailTopAdSlot: {
+          key: "zmqvvj",
+          src: "//massivesalad.com/boXnVgsid.GLlq0uYHWgcW/eeImg9/u/Z-UZlukgPMTscW3ENeT/MOyOMxT/M/tLNXzWcQ1oMkzOIwx/NYwf"
+        },
+        detailBottomAdSlot: {
+          key: "aju",
+          src: "//massivesalad.com/bUX/V.sddVGZlW0/YbW-cI/KeTmU9muSZiUJl/kpPdTIc/3oNGTVIR3fMczMcOttNMzBc/1fMTjRcB0uM/QS"
+        },
+        modalAdSlot: {
+          key: "aju",
+          src: "//massivesalad.com/bUX/V.sddVGZlW0/YbW-cI/KeTmU9muSZiUJl/kpPdTIc/3oNGTVIR3fMczMcOttNMzBc/1fMTjRcB0uM/QS"
+        }
+      };
+
+      function mountDynamicHilltopAd(slotEl, zoneConfig, sessionKey) {
+        if (!slotEl || !zoneConfig || !zoneConfig.src) return;
+        if (slotEl.dataset.adMounted === "true" && slotEl.dataset.adSessionKey === sessionKey) return;
+        slotEl.innerHTML = "";
+        slotEl.dataset.adMounted = "true";
+        slotEl.dataset.adSessionKey = sessionKey;
+        const s = document.createElement("script");
+        s.settings = {};
+        s.src = zoneConfig.src;
+        s.async = true;
+        s.referrerPolicy = "no-referrer-when-downgrade";
+        s.dataset.adZone = zoneConfig.key;
+        slotEl.appendChild(s);
+      }
+
+      function resetDynamicHilltopAd(slotEl) {
+        if (!slotEl) return;
+        slotEl.innerHTML = "";
+        delete slotEl.dataset.adMounted;
+        delete slotEl.dataset.adSessionKey;
+      }
+
+      function cancelDetailAdSchedule() {
+        if (appState.detailAdRafId !== null) {
+          window.cancelAnimationFrame(appState.detailAdRafId);
+          appState.detailAdRafId = null;
+        }
+      }
+
+      function resetDetailAds() {
+        cancelDetailAdSchedule();
+        resetDynamicHilltopAd(els.detailTopAdSlot);
+        resetDynamicHilltopAd(els.detailBottomAdSlot);
+      }
+
+      function scheduleDetailAds(seriesId) {
+        if (!seriesId) return;
+        const topReady =
+          els.detailTopAdSlot &&
+          els.detailTopAdSlot.dataset.adMounted === "true" &&
+          els.detailTopAdSlot.dataset.adSessionKey === seriesId;
+        const bottomReady =
+          els.detailBottomAdSlot &&
+          els.detailBottomAdSlot.dataset.adMounted === "true" &&
+          els.detailBottomAdSlot.dataset.adSessionKey === seriesId;
+        if (topReady && bottomReady) return;
+
+        cancelDetailAdSchedule();
+        appState.detailAdRafId = window.requestAnimationFrame(() => {
+          appState.detailAdRafId = null;
+          if (appState.view !== "detail" || appState.activeSeriesId !== seriesId) return;
+          if (els.detailView.classList.contains("view-hidden")) return;
+          if (els.detailTopAdSection && !els.detailTopAdSection.classList.contains("view-hidden")) {
+            mountDynamicHilltopAd(els.detailTopAdSlot, DYNAMIC_AD_ZONES.detailTopAdSlot, seriesId);
+          }
+          if (els.detailBottomAdSection && !els.detailBottomAdSection.classList.contains("view-hidden")) {
+            mountDynamicHilltopAd(els.detailBottomAdSlot, DYNAMIC_AD_ZONES.detailBottomAdSlot, seriesId);
+          }
+        });
+      }
+
+      function cancelModalAdSchedule() {
+        if (appState.modalAdRafId !== null) {
+          window.cancelAnimationFrame(appState.modalAdRafId);
+          appState.modalAdRafId = null;
+        }
+      }
+
+      function resetModalAd() {
+        cancelModalAdSchedule();
+        resetDynamicHilltopAd(els.modalAdSlot);
+      }
+
+      function scheduleModalAd(sessionKey) {
+        if (!sessionKey) return;
+        resetModalAd();
+        appState.modalAdRafId = window.requestAnimationFrame(() => {
+          appState.modalAdRafId = null;
+          if (!els.adGateModal.classList.contains("open") || !appState.pendingChapter) return;
+          mountDynamicHilltopAd(els.modalAdSlot, DYNAMIC_AD_ZONES.modalAdSlot, sessionKey);
+        });
+      }
 
       // Global safe image retry (1 backoff attempt with transient cache-bypass when safe) + SVG fallback
       const preloadedHeroUrls = new Set();
@@ -4597,6 +4663,7 @@ l.parentNode.insertBefore(s, l);
         if (!series) {
           if (els.detailTopAdSection) els.detailTopAdSection.classList.add("view-hidden");
           if (els.detailBottomAdSection) els.detailBottomAdSection.classList.add("view-hidden");
+          resetDetailAds();
           if (els.detailChaptersContainer) els.detailChaptersContainer.innerHTML = "";
 
           if (appState.seriesLoading) {
@@ -4637,6 +4704,7 @@ l.parentNode.insertBefore(s, l);
 
         if (els.detailTopAdSection) els.detailTopAdSection.classList.remove("view-hidden");
         if (els.detailBottomAdSection) els.detailBottomAdSection.classList.remove("view-hidden");
+        scheduleDetailAds(series.id);
 
         const chapters = appState.chaptersCache[series.id] || [];
         const isLoadingChapters = appState.chaptersLoadingId === series.id;
@@ -4913,6 +4981,7 @@ l.parentNode.insertBefore(s, l);
         appState.heroPaused = false;
         els.homeView.classList.remove("view-hidden");
         els.detailView.classList.add("view-hidden");
+        resetDetailAds();
         renderHomeViews();
         if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
           history.pushState(null, "", "#home");
@@ -5137,6 +5206,9 @@ l.parentNode.insertBefore(s, l);
         document.body.classList.add("modal-open");
         els.adGateCloseBtn.focus();
 
+        appState.modalAdOpenSeq += 1;
+        scheduleModalAd(`${series.id}::${chapter.chapterNo}::${appState.modalAdOpenSeq}`);
+
         if (safeTgUrl && !appState.modalPaused) {
           startAdGateInterval();
         }
@@ -5201,6 +5273,7 @@ l.parentNode.insertBefore(s, l);
         els.adGateModal.classList.remove("open");
         els.adGateModal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
+        resetModalAd();
         appState.pendingChapter = null;
 
         const returnTarget = appState.lastFocusedEl;
