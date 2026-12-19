@@ -51,8 +51,11 @@
 
     <!-- PASTE HILLTOPADS META VERIFICATION TAG HERE -->
 
+    <link rel="manifest" href="./manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
@@ -886,10 +889,18 @@
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-lg);
         overflow: hidden;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 340px;
         transition:
           transform 180ms var(--ease-out),
           border-color 180ms var(--ease-out),
           background-color 180ms var(--ease-out);
+      }
+
+      @media (min-width: 1024px) {
+        .series-card {
+          contain-intrinsic-size: auto 490px;
+        }
       }
 
       .series-card:hover {
@@ -1006,12 +1017,16 @@
         font-size: 0.74rem;
         color: var(--text-muted);
         white-space: nowrap;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .card-read-link {
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        flex-shrink: 0;
         font-family: var(--font-display);
         font-size: 0.78rem;
         font-weight: 700;
@@ -1248,9 +1263,11 @@
       }
 
       .ad-slot-300x250 {
-        width: 100%;
-        max-width: 300px;
+        width: min(300px, 100%);
+        height: 250px;
+        min-width: 0;
         min-height: 250px;
+        max-width: 100%;
         border-radius: 10px;
         border: 1px dashed rgba(255, 255, 255, 0.14);
         background: rgba(11, 13, 18, 0.72);
@@ -1262,6 +1279,13 @@
         padding: 16px;
         color: var(--text-muted);
         overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      @media (max-width: 360px) {
+        .ad-frame {
+          padding: 8px 6px;
+        }
       }
 
       .ad-slot-placeholder-title {
@@ -1275,6 +1299,254 @@
       .ad-slot-placeholder-sub {
         font-size: 0.75rem;
         color: var(--text-muted);
+      }
+
+      /* New performance, shelf, pagination, history & report controls */
+      .section-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mini-action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 30px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-elevated);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .mini-action-btn:hover:not(:disabled) {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+        background: var(--bg-elevated-soft);
+      }
+
+      .mini-action-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .mini-action-btn.is-danger:hover:not(:disabled) {
+        color: #fca5a5;
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .filter-clear-chip {
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      .shelves-section {
+        display: grid;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .shelf-block {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .shelf-rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(146px, 168px);
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+      }
+
+      .shelf-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: left;
+        cursor: pointer;
+        scroll-snap-align: start;
+        transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+      }
+
+      .shelf-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .shelf-thumb {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        background: var(--bg-obsidian);
+        overflow: hidden;
+      }
+
+      .shelf-card-body {
+        padding: 8px 10px 10px;
+      }
+
+      .shelf-card-title {
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .shelf-card-meta {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .card-ch-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f8fafc;
+        font-size: 0.68rem;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .continue-time {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .load-more-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 22px;
+      }
+
+      .modal-nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .modal-nav-btn {
+        flex: 1;
+        min-height: 36px;
+        padding: 0 10px;
+        border-radius: 9px;
+        border: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .modal-nav-btn:hover:not(:disabled) {
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .modal-nav-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .modal-report-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .modal-report-btn {
+        background: transparent;
+        border: 0;
+        color: var(--text-muted);
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+        text-decoration: underline;
+        text-decoration-color: rgba(148, 163, 184, 0.35);
+      }
+
+      .modal-report-btn:hover:not(:disabled) {
+        color: #fca5a5;
+      }
+
+      .modal-report-btn:disabled {
+        opacity: 0.7;
+        cursor: default;
+        text-decoration: none;
+      }
+
+      .cache-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        background: #171c29;
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        padding: 9px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        z-index: 1200;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms var(--ease-out);
+      }
+
+      .cache-toast.show {
+        opacity: 1;
+      }
+
+      .kbd-hint {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 5px;
+        border-radius: 5px;
+        border: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-muted);
+        font-size: 0.68rem;
+        font-weight: 700;
+        pointer-events: none;
+      }
+
+      @media (min-width: 768px) {
+        .kbd-hint {
+          display: inline-flex;
+        }
       }
 
       /* Series Detail View */
@@ -1524,6 +1796,8 @@
         background: var(--bg-obsidian);
         border: 1px solid var(--border-subtle);
         text-align: left;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 62px;
         transition:
           border-color 150ms var(--ease-out),
           background-color 150ms var(--ease-out),
@@ -1743,8 +2017,15 @@
         margin-bottom: 16px;
       }
 
+      @media (max-width: 360px) {
+        .modal-ad-wrap {
+          padding: 8px 4px;
+        }
+      }
+
       .modal-ad-slot {
-        width: 100%;
+        width: min(300px, 100%);
+        min-width: 0;
         min-height: 250px;
         overflow: hidden;
       }
@@ -2052,21 +2333,36 @@
           </div>
         </section>
 
-        <!-- Continue Reading Rail (shown when localStorage has reading history) -->
+        <!-- Continue Reading / History Rail (shown when localStorage has reading history) -->
         <section id="continueReadingSection" class="continue-section view-hidden" aria-labelledby="continueReadingHeading">
           <div class="section-header">
             <h2 id="continueReadingHeading" class="section-title">Continue Reading</h2>
+            <div class="section-header-actions">
+              <button type="button" class="mini-action-btn" data-action="view-history">All History</button>
+              <button type="button" class="mini-action-btn is-danger" data-action="clear-history">Clear History</button>
+            </div>
           </div>
           <div id="continueReadingRail" class="continue-rail"></div>
         </section>
+
+        <!-- Curated Shelves (powered by tags & status with zero extra reads) -->
+        <section id="curatedShelvesSection" class="shelves-section view-hidden" aria-label="Curated collections"></section>
 
         <!-- Latest Updates Grid -->
         <section class="catalog-section" aria-labelledby="catalogHeading">
           <div class="section-header">
             <h2 id="catalogHeading" class="section-title">Latest Updates</h2>
-            <span id="catalogCount" class="section-count tabular-nums" aria-live="polite"></span>
+            <div class="section-header-actions">
+              <span id="catalogCount" class="section-count tabular-nums" aria-live="polite"></span>
+              <button type="button" id="refreshCatalogBtn" class="mini-action-btn" data-action="refresh-catalog" aria-label="Refresh catalog from Firestore" title="Refresh catalog">
+                &#x21bb; Refresh
+              </button>
+            </div>
           </div>
           <div id="catalogGrid" class="catalog-grid"></div>
+          <div id="loadMoreWrap" class="load-more-wrap view-hidden">
+            <button type="button" id="loadMoreBtn" class="btn-secondary" data-action="load-more-series">Load More Series</button>
+          </div>
         </section>
 
         <!-- Home Bottom 300x250 Banner Ad Slot -->
@@ -2083,7 +2379,35 @@
       </section>
 
       <!-- SERIES DETAIL VIEW -->
-      <section id="detailView" class="view-hidden" aria-label="Series Details"></section>
+      <section id="detailView" class="view-hidden" aria-label="Series Details">
+        <div id="detailHeroContainer"></div>
+
+        <!-- Series Detail Top 300x250 Banner Ad Slot (persistent across chapter/bookmark updates) -->
+        <section id="detailTopAdSection" class="inline-ad-section view-hidden" aria-label="Sponsored banner">
+          <div class="ad-frame">
+            <span class="ad-label">Sponsored</span>
+            <div class="ad-slot-300x250" id="detailTopAdSlot">
+              <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+              <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+              <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+            </div>
+          </div>
+        </section>
+
+        <div id="detailChaptersContainer"></div>
+
+        <!-- Series Detail Bottom 300x250 Banner Ad Slot (persistent across chapter/bookmark updates) -->
+        <section id="detailBottomAdSection" class="home-ad-section view-hidden" aria-label="Sponsored banner">
+          <div class="ad-frame">
+            <span class="ad-label">Sponsored</span>
+            <div class="ad-slot-300x250" id="detailBottomAdSlot">
+              <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
+              <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
+              <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
+            </div>
+          </div>
+        </section>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -2164,6 +2488,11 @@
           Please wait 6s...
         </a>
 
+        <div class="modal-nav-row" aria-label="Chapter quick navigation">
+          <button type="button" id="adGatePrevBtn" class="modal-nav-btn" data-action="adgate-prev-chapter" disabled>&#8592; Prev Ch.</button>
+          <button type="button" id="adGateNextBtn" class="modal-nav-btn" data-action="adgate-next-chapter" disabled>Next Ch. &#8594;</button>
+        </div>
+
         <div class="modal-tg-note">
           <p>New here? Join the Telegram channel first so chapter links open smoothly.</p>
           <a
@@ -2176,8 +2505,16 @@
             Join Channel ↗
           </a>
         </div>
+
+        <div class="modal-report-row">
+          <button type="button" id="adGateReportBtn" class="modal-report-btn" data-action="report-broken-link">
+            Report broken link
+          </button>
+        </div>
       </div>
     </div>
+
+    <div id="readerToast" class="cache-toast" role="status" aria-live="polite"></div>
 
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -2187,9 +2524,12 @@
         doc,
         getDoc,
         getDocs,
+        addDoc,
         query,
         orderBy,
-        limit
+        limit,
+        startAfter,
+        serverTimestamp
       } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
       // =========================================================================
@@ -2208,6 +2548,9 @@
 
       const TELEGRAM_CHANNEL_URL = "https://t.me/+HhpJJKCYXOY5MWVl";
       const SITE_NAME = "Manga Hinglish";
+      // Set to true after exporting catalog.json from admin.html and placing it next to index.html on GitHub Pages
+      const USE_STATIC_CATALOG_SNAPSHOT = false;
+      const STATIC_CATALOG_URL = "./catalog.json";
 
       // =========================================================================
       // PURE DATA, VALIDATION & FORMATTING HELPERS
@@ -2216,12 +2559,19 @@
       const STORAGE_KEY_READ = "mangahinglish_read_chapters_v1";
       const STORAGE_KEY_LAST = "mangahinglish_last_read_v1";
       const STORAGE_KEY_BOOKMARKS = "mangahinglish_bookmarks_v1";
+      const STORAGE_KEY_SERIES_CACHE = "mangahinglish_series_cache_v1";
+      const STORAGE_KEY_CHAPTERS_CACHE = "mangahinglish_chapters_cache_v1";
+      const STORAGE_KEY_REPORTED = "mangahinglish_reported_links_v1";
+      const SERIES_CACHE_TTL_MS = 20 * 60 * 1000;
+      const MAX_CACHED_SERIES = 12;
+      const MAX_PAGINATION_SKIP_PAGES = 5;
+      const SERIES_PAGE_SIZE = 24;
       const STATUS_FILTERS = ["All", "Ongoing", "Completed", "Hiatus", "Dropped"];
-      const SERIES_QUERY_LIMIT = 100;
       const CHAPTER_QUERY_LIMIT = 500;
       const RING_CIRCUMFERENCE = 113.1;
       const AD_GATE_DURATION_MS = 6000;
       const HERO_AUTOPLAY_MS = 6500;
+      const SEARCH_DEBOUNCE_MS = 180;
 
       function isFirebaseConfigPlaceholder(config) {
         if (!config || typeof config !== "object") return true;
@@ -2354,6 +2704,9 @@
         const id = String(safeData.id || docId || "").trim();
         const coverUrl = sanitizeHttpUrl(safeData.coverUrl);
         const bannerUrl = sanitizeHttpUrl(safeData.bannerUrl);
+        const rawCount = Number(safeData.chapterCount);
+        const rawLatest = Number(safeData.latestChapterNo);
+        const publishAtMs = timestampToMs(safeData.publishAt);
         return {
           id,
           title: String(safeData.title || id || "Untitled Series").trim(),
@@ -2363,13 +2716,78 @@
           bannerUrl,
           status: normalizeStatus(safeData.status),
           genres: normalizeGenres(safeData.genre),
+          tags: normalizeGenres(safeData.tags),
           description: String(safeData.description || "").trim(),
           rating: safeData.rating !== undefined && safeData.rating !== null ? String(safeData.rating).trim() : "",
           views: safeData.views !== undefined && safeData.views !== null ? String(safeData.views).trim() : "",
           isFeatured: Boolean(safeData.isFeatured),
-          updatedAtMs: timestampToMs(safeData.updatedAt) || timestampToMs(safeData.createdAt),
+          isDraft: Boolean(safeData.isDraft),
+          publishAtMs,
+          chapterCount: Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : null,
+          latestChapterNo: Number.isFinite(rawLatest) && rawLatest >= 0 ? rawLatest : null,
+          updatedAtMs: timestampToMs(safeData.updatedAt) || timestampToMs(safeData.updatedAtMs) || timestampToMs(safeData.createdAt),
           createdAtMs: timestampToMs(safeData.createdAt)
         };
+      }
+
+      function isSeriesPublished(series, nowMs = Date.now()) {
+        if (!series || typeof series !== "object") return false;
+        if (series.isDraft) return false;
+        if (series.publishAtMs && series.publishAtMs > nowMs) return false;
+        return true;
+      }
+
+      function isCacheFresh(savedAtMs, ttlMs, nowMs = Date.now()) {
+        const ts = Number(savedAtMs || 0);
+        if (!ts || !Number.isFinite(ts)) return false;
+        return nowMs - ts >= 0 && nowMs - ts < ttlMs;
+      }
+
+      function findResumeChapter(chapters, lastReadNo, readMap = {}, seriesId = "") {
+        const asc = sortChapterList(chapters, "asc");
+        if (asc.length === 0) return null;
+        if (lastReadNo !== null && Number.isFinite(Number(lastReadNo))) {
+          const nextAfterLast = asc.find((ch) => ch.chapterNo > Number(lastReadNo));
+          if (nextAfterLast) return nextAfterLast;
+          const exactLast = asc.find((ch) => ch.chapterNo === Number(lastReadNo));
+          if (exactLast) return exactLast;
+        }
+        const firstUnread = asc.find((ch) => !(readMap && readMap[`${seriesId}::${ch.chapterNo}`]));
+        return firstUnread || asc[0];
+      }
+
+      function getAdjacentChapters(chapters, currentChapterNo) {
+        const asc = sortChapterList(chapters, "asc");
+        const idx = asc.findIndex((ch) => Number(ch.chapterNo) === Number(currentChapterNo));
+        if (idx === -1) return { prev: null, next: null };
+        return {
+          prev: idx > 0 ? asc[idx - 1] : null,
+          next: idx < asc.length - 1 ? asc[idx + 1] : null
+        };
+      }
+
+      function buildCuratedShelves(seriesList) {
+        const published = (seriesList || []).filter((s) => isSeriesPublished(s));
+        const shelves = [];
+        const trendingTagged = published.filter((s) =>
+          (s.tags || []).some((t) => /^(trending|recommended|hot)$/i.test(t))
+        );
+        const trendingAction = published.filter((s) =>
+          (s.genres || []).some((g) => g.toLowerCase() === "action")
+        );
+        const completedBinge = published.filter(
+          (s) => s.status === "Completed" || (s.tags || []).some((t) => /^binge$/i.test(t))
+        );
+
+        if (trendingTagged.length >= 2) {
+          shelves.push({ id: "trending-picks", title: "Staff Picks & Trending", items: trendingTagged.slice(0, 12) });
+        } else if (trendingAction.length >= 3) {
+          shelves.push({ id: "trending-action", title: "Trending Action", items: trendingAction.slice(0, 12) });
+        }
+        if (completedBinge.length >= 2) {
+          shelves.push({ id: "completed-binge", title: "Completed Binge Reads", items: completedBinge.slice(0, 12) });
+        }
+        return shelves;
       }
 
       function mapChapterDoc(docId, data) {
@@ -2400,15 +2818,17 @@
           }
         }
         genres.sort((a, b) => a.localeCompare(b));
-        return ["All", "Saved", ...genres];
+        return ["All", "Saved", "History", ...genres];
       }
 
-      function filterSeriesList(seriesList, queryText, activeGenre, activeStatus = "All", bookmarkedMap = {}) {
+      function filterSeriesList(seriesList, queryText, activeGenre, activeStatus = "All", bookmarkedMap = {}, lastReadMap = {}) {
         const q = String(queryText || "").trim().toLowerCase();
         const genre = String(activeGenre || "All");
         const statusFilter = String(activeStatus || "All");
 
         return (seriesList || []).filter((item) => {
+          if (!isSeriesPublished(item)) return false;
+
           const matchesStatus =
             statusFilter === "All" || item.status.toLowerCase() === statusFilter.toLowerCase();
           if (!matchesStatus) return false;
@@ -2417,8 +2837,10 @@
             genre === "All" ||
             (genre === "Saved"
               ? Boolean(bookmarkedMap && bookmarkedMap[item.id])
-              : Array.isArray(item.genres) &&
-                item.genres.some((g) => g.toLowerCase() === genre.toLowerCase()));
+              : genre === "History"
+                ? Boolean(lastReadMap && lastReadMap[item.id])
+                : Array.isArray(item.genres) &&
+                  item.genres.some((g) => g.toLowerCase() === genre.toLowerCase()));
           if (!matchesGenre) return false;
 
           if (!q) return true;
@@ -2428,7 +2850,8 @@
             item.altTitle,
             item.author,
             item.status,
-            ...(Array.isArray(item.genres) ? item.genres : [])
+            ...(Array.isArray(item.genres) ? item.genres : []),
+            ...(Array.isArray(item.tags) ? item.tags : [])
           ]
             .join(" ")
             .toLowerCase();
@@ -2467,7 +2890,9 @@
             ? { primary: "#38bdf8", secondary: "#0c4a6e", glow: "#7dd3fc" }
             : status === "hiatus"
               ? { primary: "#f59e0b", secondary: "#451a03", glow: "#fcd34d" }
-              : { primary: "#ef4444", secondary: "#450a0a", glow: "#f97316" };
+              : status === "dropped"
+                ? { primary: "#64748b", secondary: "#1e293b", glow: "#cbd5e1" }
+                : { primary: "#ef4444", secondary: "#450a0a", glow: "#f97316" };
         const width = isBanner ? 960 : 400;
         const height = isBanner ? 540 : 600;
         const safeTitle = escapeHtml((series && series.title) || SITE_NAME);
@@ -2530,20 +2955,35 @@
         view: "home",
         activeSeriesId: null,
         seriesList: [],
+        deepLinkedSeriesMap: {},
+        rawSeriesDocsFetched: 0,
+        catalogForceRefreshed: false,
         seriesLoading: isConfigReady && !initError,
+        seriesLoadingMore: false,
+        hasMoreSeries: false,
+        lastSeriesDocSnap: null,
         seriesError: !isConfigReady
           ? "config"
           : initError
             ? "Unable to initialize Firebase. Please verify your firebaseConfig values."
             : null,
         chaptersCache: {},
+        chaptersLoadedUpdatedAtMs: {},
+        chaptersCacheMeta: loadJsonStorage(STORAGE_KEY_CHAPTERS_CACHE, {}),
         chaptersLoadingId: null,
         chaptersError: null,
+        chaptersErrorBySeries: {},
+        chaptersLastDocBySeries: {},
+        hasMoreChaptersBySeries: {},
+        chaptersLoadingMoreId: null,
+        missingSeriesFetchTried: {},
         heroIndex: 0,
         heroTimerId: null,
         heroPaused: false,
         heroTouchStartX: null,
         searchQuery: "",
+        searchDebounceId: null,
+        chapterSearchDebounceId: null,
         activeGenre: "All",
         activeStatus: "All",
         chapterQuery: "",
@@ -2551,30 +2991,99 @@
         readMap: loadJsonStorage(STORAGE_KEY_READ, {}),
         lastReadMap: loadJsonStorage(STORAGE_KEY_LAST, {}),
         bookmarksMap: loadJsonStorage(STORAGE_KEY_BOOKMARKS, {}),
+        reportedMap: loadJsonStorage(STORAGE_KEY_REPORTED, {}),
         modalTimerId: null,
         modalRemainingMs: AD_GATE_DURATION_MS,
         modalLastTick: 0,
         modalPaused: false,
         modalSecondsLeft: 6,
         pendingChapter: null,
-        lastFocusedEl: null
+        lastFocusedEl: null,
+        toastTimerId: null
       };
+
+      function isPlainObject(val) {
+        return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+      }
 
       function loadJsonStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (isPlainObject(fallback) && !isPlainObject(parsed)) return fallback;
+          if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+          return parsed;
         } catch {
           return fallback;
         }
       }
 
+      function pruneChaptersCacheMeta(maxEntries = MAX_CACHED_SERIES) {
+        if (!isPlainObject(appState.chaptersCacheMeta)) {
+          appState.chaptersCacheMeta = {};
+          return;
+        }
+        const entries = Object.entries(appState.chaptersCacheMeta);
+        if (entries.length <= maxEntries) return;
+        entries.sort((a, b) => Number((b[1] && b[1].savedAt) || 0) - Number((a[1] && a[1].savedAt) || 0));
+        const next = {};
+        for (const [k, v] of entries.slice(0, maxEntries)) {
+          next[k] = v;
+        }
+        appState.chaptersCacheMeta = next;
+      }
+
       function saveJsonStorage(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
+          return true;
         } catch {
-          // Ignore storage quota errors in private browsing
+          // On quota exceeded, drop heavy chapter cache first so user state (bookmarks/history/read marks) persists
+          if (key !== STORAGE_KEY_CHAPTERS_CACHE) {
+            try {
+              localStorage.removeItem(STORAGE_KEY_CHAPTERS_CACHE);
+              appState.chaptersCacheMeta = {};
+              localStorage.setItem(key, JSON.stringify(value));
+              return true;
+            } catch {
+              return false;
+            }
+          }
+          try {
+            pruneChaptersCacheMeta(4);
+            localStorage.setItem(key, JSON.stringify(appState.chaptersCacheMeta));
+            return true;
+          } catch {
+            try {
+              localStorage.removeItem(STORAGE_KEY_CHAPTERS_CACHE);
+            } catch {
+              // Ignore private browsing errors
+            }
+            return false;
+          }
         }
+      }
+
+      function findSeriesById(seriesId) {
+        if (!seriesId) return null;
+        return (
+          appState.seriesList.find((s) => s.id === seriesId) ||
+          appState.deepLinkedSeriesMap[seriesId] ||
+          null
+        );
+      }
+
+      function getAllKnownSeries() {
+        const seen = new Set(appState.seriesList.map((s) => s.id));
+        const combined = [...appState.seriesList];
+        for (const s of Object.values(appState.deepLinkedSeriesMap)) {
+          if (s && s.id && !seen.has(s.id)) {
+            seen.add(s.id);
+            combined.push(s);
+          }
+        }
+        return combined;
       }
 
       function chapterReadKey(seriesId, chapterNo) {
@@ -2630,14 +3139,22 @@
         footerTelegramLink: document.getElementById("footerTelegramLink"),
         homeView: document.getElementById("homeView"),
         detailView: document.getElementById("detailView"),
+        detailHeroContainer: document.getElementById("detailHeroContainer"),
+        detailTopAdSection: document.getElementById("detailTopAdSection"),
+        detailChaptersContainer: document.getElementById("detailChaptersContainer"),
+        detailBottomAdSection: document.getElementById("detailBottomAdSection"),
         heroContainer: document.getElementById("heroContainer"),
         filtersNav: document.getElementById("filtersNav"),
         statusRail: document.getElementById("statusRail"),
         genreRail: document.getElementById("genreRail"),
         continueReadingSection: document.getElementById("continueReadingSection"),
         continueReadingRail: document.getElementById("continueReadingRail"),
+        curatedShelvesSection: document.getElementById("curatedShelvesSection"),
         catalogGrid: document.getElementById("catalogGrid"),
         catalogCount: document.getElementById("catalogCount"),
+        refreshCatalogBtn: document.getElementById("refreshCatalogBtn"),
+        loadMoreWrap: document.getElementById("loadMoreWrap"),
+        loadMoreBtn: document.getElementById("loadMoreBtn"),
         adGateModal: document.getElementById("adGateModal"),
         adGateCloseBtn: document.getElementById("adGateCloseBtn"),
         adGateSeriesTitle: document.getElementById("adGateSeriesTitle"),
@@ -2647,7 +3164,11 @@
         countdownRingFill: document.getElementById("countdownRingFill"),
         countdownProgressBar: document.getElementById("countdownProgressBar"),
         adGateActionBtn: document.getElementById("adGateActionBtn"),
-        modalTelegramJoinBtn: document.getElementById("modalTelegramJoinBtn")
+        adGatePrevBtn: document.getElementById("adGatePrevBtn"),
+        adGateNextBtn: document.getElementById("adGateNextBtn"),
+        adGateReportBtn: document.getElementById("adGateReportBtn"),
+        modalTelegramJoinBtn: document.getElementById("modalTelegramJoinBtn"),
+        readerToast: document.getElementById("readerToast")
       };
 
       const safeChannelUrl = sanitizeHttpUrl(TELEGRAM_CHANNEL_URL) || "#";
@@ -2655,13 +3176,114 @@
       els.footerTelegramLink.href = safeChannelUrl;
       els.modalTelegramJoinBtn.href = safeChannelUrl;
 
-      // Global safe image fallback handler (prevents inline JS injection via onerror attributes)
+      function showReaderToast(message) {
+        if (!els.readerToast) return;
+        els.readerToast.textContent = message;
+        els.readerToast.classList.add("show");
+        if (appState.toastTimerId) window.clearTimeout(appState.toastTimerId);
+        appState.toastTimerId = window.setTimeout(() => {
+          els.readerToast.classList.remove("show");
+        }, 2400);
+      }
+
+      // Lazy ad-slot mounting helper (prevents re-running ad scripts inside hidden views)
+      const adSlotCallbacks = new Map();
+      let adSlotObserver = null;
+      if (typeof IntersectionObserver === "function") {
+        adSlotObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const el = entry.target;
+              if (el.dataset.adMounted === "true") {
+                adSlotObserver.unobserve(el);
+                continue;
+              }
+              const cb = adSlotCallbacks.get(el.id);
+              if (typeof cb === "function") {
+                el.dataset.adMounted = "true";
+                cb(el);
+              }
+              adSlotObserver.unobserve(el);
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+      }
+
+      window.MangaHinglishRegisterAdSlot = function registerLazyAdSlot(slotId, mountFn) {
+        const el = document.getElementById(slotId);
+        if (!el || el.dataset.adMounted === "true") return;
+        adSlotCallbacks.set(slotId, mountFn);
+        if (adSlotObserver) {
+          adSlotObserver.observe(el);
+        } else {
+          el.dataset.adMounted = "true";
+          mountFn(el);
+        }
+      };
+
+      // Safely executes injected ad <script> tags inside an ad slot (innerHTML alone skips scripts)
+      window.MangaHinglishInjectAdScript = function injectAdScript(containerEl, scriptSrcOrHtml) {
+        if (!containerEl || !scriptSrcOrHtml) return;
+        const val = String(scriptSrcOrHtml).trim();
+        if (!val) return;
+        if (/^https?:\/\//i.test(val)) {
+          const s = document.createElement("script");
+          s.async = true;
+          s.src = val;
+          s.referrerPolicy = "no-referrer-when-downgrade";
+          containerEl.appendChild(s);
+          return;
+        }
+        const template = document.createElement("template");
+        template.innerHTML = val;
+        const scripts = Array.from(template.content.querySelectorAll("script"));
+        containerEl.innerHTML = "";
+        containerEl.appendChild(template.content.cloneNode(true));
+        for (const oldScript of scripts) {
+          const newScript = document.createElement("script");
+          for (const attr of oldScript.attributes) {
+            newScript.setAttribute(attr.name, attr.value);
+          }
+          if (!oldScript.src) newScript.textContent = oldScript.textContent;
+          containerEl.appendChild(newScript);
+        }
+      };
+
+      // Global safe image retry (1 backoff attempt with transient cache-bypass when safe) + SVG fallback
+      const preloadedHeroUrls = new Set();
       document.addEventListener(
         "error",
         (event) => {
           const target = event.target;
           if (!target || target.tagName !== "IMG") return;
+          const origSrc = target.getAttribute("data-orig-src") || target.getAttribute("src") || "";
+          const hasRetried = target.getAttribute("data-retried") === "1";
           const fallback = target.getAttribute("data-fallback-src");
+
+          if (!hasRetried && origSrc && /^https?:\/\//i.test(origSrc)) {
+            target.setAttribute("data-retried", "1");
+            target.setAttribute("data-orig-src", origSrc);
+            const hasSignedParams = /[?&](?:token|sig|signature|x-amz-|expires)=/i.test(origSrc);
+            let retrySrc = origSrc;
+            if (!hasSignedParams) {
+              try {
+                const u = new URL(origSrc);
+                u.searchParams.set("_mh_retry", "1");
+                retrySrc = u.href;
+              } catch {
+                retrySrc = origSrc;
+              }
+            }
+            window.setTimeout(() => {
+              if (document.contains(target) && target.getAttribute("data-retried") === "1") {
+                target.setAttribute("src", retrySrc);
+              }
+            }, 650);
+            return;
+          }
+
           if (fallback && target.getAttribute("src") !== fallback) {
             target.removeAttribute("data-fallback-src");
             target.setAttribute("src", fallback);
@@ -2671,28 +3293,157 @@
       );
 
       // =========================================================================
-      // POSTER HELPER (SAFE IMAGE WITH AUTOMATIC SVG FALLBACK)
+      // POSTER HELPER (SAFE IMAGE WITH RETRY & AUTOMATIC SVG FALLBACK)
       // =========================================================================
 
-      function renderPosterMarkup(series, isBanner, className, eager = false) {
+      function renderPosterMarkup(series, isBanner, className, eager = false, highPriority = false) {
         const fallbackUri = createPosterSvgDataUri(series, isBanner);
         const primarySrc = isBanner ? series.bannerUrl || series.coverUrl : series.coverUrl;
         const altText = isBanner ? `${series.title} featured banner` : `${series.title} cover poster`;
         const loadingAttr = eager ? "eager" : "lazy";
         const decodingAttr = eager ? "sync" : "async";
+        const priorityAttr = highPriority ? ` fetchpriority="high"` : "";
 
         if (!primarySrc) {
-          return `<img class="${className}" src="${fallbackUri}" alt="${escapeHtml(altText)}" loading="${loadingAttr}" decoding="${decodingAttr}" />`;
+          return `<img class="${className}" src="${fallbackUri}" alt="${escapeHtml(altText)}" loading="${loadingAttr}" decoding="${decodingAttr}"${priorityAttr} />`;
         }
 
-        return `<img class="${className}" src="${escapeHtml(primarySrc)}" data-fallback-src="${fallbackUri}" alt="${escapeHtml(altText)}" referrerpolicy="no-referrer" loading="${loadingAttr}" decoding="${decodingAttr}" />`;
+        return `<img class="${className}" src="${escapeHtml(primarySrc)}" data-orig-src="${escapeHtml(primarySrc)}" data-fallback-src="${fallbackUri}" alt="${escapeHtml(altText)}" referrerpolicy="no-referrer" loading="${loadingAttr}" decoding="${decodingAttr}"${priorityAttr} />`;
+      }
+
+      function preloadNextHeroSlideImage(featuredList, activeIndex) {
+        if (!Array.isArray(featuredList) || featuredList.length <= 1) return;
+        const nextSeries = featuredList[(activeIndex + 1) % featuredList.length];
+        if (!nextSeries) return;
+        const url = sanitizeHttpUrl(nextSeries.bannerUrl || nextSeries.coverUrl);
+        if (!url || preloadedHeroUrls.has(url)) return;
+        preloadedHeroUrls.add(url);
+        const img = new Image();
+        img.referrerPolicy = "no-referrer";
+        img.src = url;
+      }
+
+      function persistSeriesCache(items, hasMore, rawFetchedCount = items.length) {
+        saveJsonStorage(STORAGE_KEY_SERIES_CACHE, {
+          savedAt: Date.now(),
+          hasMore: Boolean(hasMore),
+          rawFetchedCount: Number(rawFetchedCount || items.length),
+          items
+        });
+      }
+
+      function persistChapterCacheEntry(seriesId, updatedAtMs, chapters) {
+        appState.chaptersCache[seriesId] = chapters;
+        appState.chaptersLoadedUpdatedAtMs[seriesId] = Number(updatedAtMs || 0);
+        if (!isPlainObject(appState.chaptersCacheMeta)) {
+          appState.chaptersCacheMeta = {};
+        }
+        appState.chaptersCacheMeta[seriesId] = {
+          updatedAtMs: Number(updatedAtMs || 0),
+          savedAt: Date.now(),
+          chapters
+        };
+        pruneChaptersCacheMeta(MAX_CACHED_SERIES);
+        saveJsonStorage(STORAGE_KEY_CHAPTERS_CACHE, appState.chaptersCacheMeta);
+      }
+
+      function clearAllReadingHistory() {
+        appState.lastReadMap = {};
+        appState.readMap = {};
+        saveJsonStorage(STORAGE_KEY_LAST, appState.lastReadMap);
+        saveJsonStorage(STORAGE_KEY_READ, appState.readMap);
+        if (appState.activeGenre === "History") {
+          appState.activeGenre = "All";
+        }
+        renderGenres();
+        renderCatalogGrid();
+        showReaderToast("Reading history cleared.");
+      }
+
+      function markAllSeriesChaptersRead(seriesId, markRead = true) {
+        const chapters = appState.chaptersCache[seriesId] || [];
+        if (chapters.length === 0) return;
+        for (const ch of chapters) {
+          const key = chapterReadKey(seriesId, ch.chapterNo);
+          if (markRead) appState.readMap[key] = true;
+          else delete appState.readMap[key];
+        }
+        if (markRead) {
+          const latest = sortChapterList(chapters, "desc")[0];
+          if (latest) {
+            appState.lastReadMap[seriesId] = {
+              chapterNo: latest.chapterNo,
+              title: latest.title || "",
+              tgUrl: sanitizeHttpUrl(latest.tgUrl),
+              ts: Date.now()
+            };
+          }
+        } else {
+          delete appState.lastReadMap[seriesId];
+        }
+        saveJsonStorage(STORAGE_KEY_LAST, appState.lastReadMap);
+        saveJsonStorage(STORAGE_KEY_READ, appState.readMap);
+        const series = findSeriesById(seriesId);
+        if (series && appState.view === "detail") renderDetailView();
+        showReaderToast(markRead ? "Marked all chapters read." : "Cleared read marks.");
       }
 
       // =========================================================================
-      // FIRESTORE DATA FETCHING
+      // FIRESTORE DATA FETCHING (TTL CACHE + OPTIONAL STATIC SNAPSHOT + PAGINATION)
       // =========================================================================
 
-      async function fetchAllSeries() {
+      async function fetchAllSeries(options = {}) {
+        const forceRefresh = Boolean(options && options.forceRefresh);
+        const cached = loadJsonStorage(STORAGE_KEY_SERIES_CACHE, null);
+
+        if (forceRefresh) {
+          appState.catalogForceRefreshed = true;
+          appState.chaptersCache = {};
+          appState.chaptersLoadedUpdatedAtMs = {};
+        }
+
+        if (!forceRefresh && cached && Array.isArray(cached.items) && cached.items.length > 0 && isCacheFresh(cached.savedAt, SERIES_CACHE_TTL_MS)) {
+          appState.seriesList = cached.items;
+          appState.hasMoreSeries = Boolean(cached.hasMore);
+          appState.rawSeriesDocsFetched = Number(cached.rawFetchedCount || cached.items.length);
+          appState.seriesLoading = false;
+          appState.seriesError = null;
+          if (appState.view === "detail" && appState.activeSeriesId) {
+            renderDetailView();
+          } else {
+            renderHomeViews();
+          }
+          return;
+        }
+
+        if (!forceRefresh && USE_STATIC_CATALOG_SNAPSHOT) {
+          try {
+            const resp = await fetch(STATIC_CATALOG_URL, { cache: "no-cache" });
+            if (resp.ok) {
+              const snapJson = await resp.json();
+              if (snapJson && Array.isArray(snapJson.series)) {
+                const items = snapJson.series
+                  .map((s) => mapSeriesDoc(s.id, s))
+                  .filter((s) => isSeriesPublished(s))
+                  .sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+                appState.seriesList = items;
+                appState.hasMoreSeries = false;
+                appState.rawSeriesDocsFetched = items.length;
+                appState.seriesLoading = false;
+                appState.seriesError = null;
+                if (items.length > 0) {
+                  persistSeriesCache(items, false, items.length);
+                }
+                if (appState.view === "detail" && appState.activeSeriesId) renderDetailView();
+                else renderHomeViews();
+                return;
+              }
+            }
+          } catch {
+            // Fall through smoothly to Firestore
+          }
+        }
+
         if (!db) {
           appState.seriesLoading = false;
           renderHomeViews();
@@ -2701,37 +3452,84 @@
 
         appState.seriesLoading = true;
         appState.seriesError = null;
+        if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = true;
         renderHomeViews();
 
         try {
-          let snapshot;
-          try {
-            const q = query(
-              collection(db, "series"),
-              orderBy("updatedAt", "desc"),
-              limit(SERIES_QUERY_LIMIT)
-            );
-            snapshot = await getDocs(q);
-          } catch (orderErr) {
-            // Fallback if documents are missing updatedAt or index is still building
-            const fallbackQ = query(collection(db, "series"), limit(SERIES_QUERY_LIMIT));
-            snapshot = await getDocs(fallbackQ);
+          const items = [];
+          const seenIds = new Set();
+          let orderedQuery = true;
+          let lastDoc = null;
+          let hasMore = false;
+          let rawFetched = 0;
+
+          for (let pageAttempt = 0; pageAttempt < MAX_PAGINATION_SKIP_PAGES; pageAttempt++) {
+            let snapshot;
+            if (pageAttempt === 0) {
+              try {
+                const q = query(
+                  collection(db, "series"),
+                  orderBy("updatedAt", "desc"),
+                  limit(SERIES_PAGE_SIZE)
+                );
+                snapshot = await getDocs(q);
+              } catch {
+                orderedQuery = false;
+                const fallbackQ = query(collection(db, "series"), limit(SERIES_PAGE_SIZE));
+                snapshot = await getDocs(fallbackQ);
+              }
+            } else {
+              const q = query(
+                collection(db, "series"),
+                orderBy("updatedAt", "desc"),
+                startAfter(lastDoc),
+                limit(SERIES_PAGE_SIZE)
+              );
+              snapshot = await getDocs(q);
+            }
+
+            const docsArr = snapshot.docs || [];
+            rawFetched += docsArr.length;
+            snapshot.forEach((docSnap) => {
+              if (seenIds.has(docSnap.id)) return;
+              seenIds.add(docSnap.id);
+              const mapped = mapSeriesDoc(docSnap.id, docSnap.data());
+              if (isSeriesPublished(mapped)) items.push(mapped);
+            });
+
+            lastDoc = orderedQuery && docsArr.length > 0 ? docsArr[docsArr.length - 1] : null;
+            hasMore = orderedQuery && docsArr.length === SERIES_PAGE_SIZE;
+
+            if (!orderedQuery || !hasMore || items.length >= SERIES_PAGE_SIZE) {
+              break;
+            }
           }
 
-          const items = [];
-          snapshot.forEach((docSnap) => {
-            items.push(mapSeriesDoc(docSnap.id, docSnap.data()));
-          });
           items.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
-
+          appState.lastSeriesDocSnap = lastDoc;
+          appState.hasMoreSeries = hasMore;
+          appState.rawSeriesDocsFetched = rawFetched;
           appState.seriesList = items;
           appState.heroIndex = 0;
           appState.seriesError = null;
+          if (items.length > 0) {
+            persistSeriesCache(items, appState.hasMoreSeries, rawFetched);
+          }
+          if (forceRefresh) showReaderToast("Catalog refreshed.");
         } catch (err) {
           console.error("Firestore series load error:", err);
-          appState.seriesError = "Could not load series from Firestore. Please check your connection or security rules.";
+          if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+            appState.seriesList = cached.items;
+            appState.hasMoreSeries = Boolean(cached.hasMore);
+            appState.rawSeriesDocsFetched = Number(cached.rawFetchedCount || cached.items.length);
+            appState.seriesError = null;
+            showReaderToast("Showing saved offline catalog.");
+          } else {
+            appState.seriesError = "Could not load series from Firestore. Please check your connection or security rules.";
+          }
         } finally {
           appState.seriesLoading = false;
+          if (els.refreshCatalogBtn) els.refreshCatalogBtn.disabled = false;
           if (appState.view === "detail" && appState.activeSeriesId) {
             renderDetailView();
           } else {
@@ -2740,8 +3538,81 @@
         }
       }
 
+      async function loadMoreSeries() {
+        if (!db || appState.seriesLoadingMore || !appState.hasMoreSeries) return;
+        appState.seriesLoadingMore = true;
+        if (els.loadMoreBtn) {
+          els.loadMoreBtn.disabled = true;
+          els.loadMoreBtn.textContent = "Loading...";
+        }
+
+        try {
+          const seen = new Set(appState.seriesList.map((s) => s.id));
+          let added = 0;
+          let lastDoc = appState.lastSeriesDocSnap;
+          let hasMore = appState.hasMoreSeries;
+          let rawFetched = Math.max(appState.rawSeriesDocsFetched || 0, appState.seriesList.length);
+
+          for (let pageAttempt = 0; pageAttempt < MAX_PAGINATION_SKIP_PAGES; pageAttempt++) {
+            const targetLimit = lastDoc ? SERIES_PAGE_SIZE : rawFetched + SERIES_PAGE_SIZE;
+            const q = lastDoc
+              ? query(
+                  collection(db, "series"),
+                  orderBy("updatedAt", "desc"),
+                  startAfter(lastDoc),
+                  limit(targetLimit)
+                )
+              : query(collection(db, "series"), orderBy("updatedAt", "desc"), limit(targetLimit));
+            const snapshot = await getDocs(q);
+            const docsArr = snapshot.docs || [];
+            rawFetched = lastDoc ? rawFetched + docsArr.length : docsArr.length;
+
+            snapshot.forEach((docSnap) => {
+              if (seen.has(docSnap.id)) return;
+              const mapped = mapSeriesDoc(docSnap.id, docSnap.data());
+              if (isSeriesPublished(mapped)) {
+                appState.seriesList.push(mapped);
+                seen.add(docSnap.id);
+                added += 1;
+              }
+            });
+
+            lastDoc = docsArr.length > 0 ? docsArr[docsArr.length - 1] : null;
+            hasMore = docsArr.length === targetLimit;
+            if (!hasMore || added >= SERIES_PAGE_SIZE) break;
+          }
+
+          appState.seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+          appState.lastSeriesDocSnap = lastDoc;
+          appState.hasMoreSeries = hasMore;
+          appState.rawSeriesDocsFetched = rawFetched;
+          if (appState.seriesList.length > 0) {
+            persistSeriesCache(appState.seriesList, appState.hasMoreSeries, rawFetched);
+          }
+          renderGenres();
+          renderCatalogGrid();
+          if (added === 0 && !appState.hasMoreSeries) {
+            showReaderToast("All series loaded.");
+          }
+        } catch (err) {
+          console.error("Load more series error:", err);
+          showReaderToast("Could not load more series.");
+        } finally {
+          appState.seriesLoadingMore = false;
+          if (els.loadMoreBtn) {
+            els.loadMoreBtn.disabled = false;
+            const isFiltering =
+              Boolean(appState.searchQuery.trim()) ||
+              appState.activeGenre !== "All" ||
+              appState.activeStatus !== "All";
+            els.loadMoreBtn.textContent = isFiltering ? "Load More to Search" : "Load More Series";
+          }
+        }
+      }
+
       async function ensureSeriesById(seriesId) {
-        const existing = appState.seriesList.find((s) => s.id === seriesId);
+        if (!seriesId || String(seriesId).includes("/")) return null;
+        const existing = findSeriesById(seriesId);
         if (existing) return existing;
         if (!db) return null;
 
@@ -2749,7 +3620,8 @@
           const snap = await getDoc(doc(db, "series", seriesId));
           if (!snap.exists()) return null;
           const mapped = mapSeriesDoc(snap.id, snap.data());
-          appState.seriesList.push(mapped);
+          if (!isSeriesPublished(mapped)) return null;
+          appState.deepLinkedSeriesMap[mapped.id] = mapped;
           return mapped;
         } catch (err) {
           console.error("Firestore single series load error:", err);
@@ -2757,18 +3629,66 @@
         }
       }
 
+      function fetchMissingSeriesForIds(ids) {
+        if (!db || !Array.isArray(ids) || ids.length === 0) return;
+        const missing = ids.filter(
+          (id) => id && !String(id).includes("/") && !findSeriesById(id) && !appState.missingSeriesFetchTried[id]
+        );
+        if (missing.length === 0) return;
+        const batch = missing.slice(0, 8);
+        batch.forEach((id) => {
+          appState.missingSeriesFetchTried[id] = true;
+        });
+        Promise.all(batch.map((id) => ensureSeriesById(id))).then((loaded) => {
+          if (loaded.some(Boolean) && appState.view === "home") {
+            renderContinueReading();
+            renderCatalogGrid();
+          }
+        });
+      }
+
       async function fetchChaptersForSeries(seriesId, forceRefresh = false) {
         if (!db) {
-          appState.chaptersError = "Firebase is not configured yet.";
+          appState.chaptersErrorBySeries[seriesId] = "Firebase is not configured yet.";
+          if (appState.activeSeriesId === seriesId) {
+            appState.chaptersError = appState.chaptersErrorBySeries[seriesId];
+          }
           return [];
         }
-        if (!forceRefresh && Array.isArray(appState.chaptersCache[seriesId])) {
-          appState.chaptersError = null;
+        const series = findSeriesById(seriesId);
+        const seriesUpdatedMs = series ? Number(series.updatedAtMs || 0) : 0;
+        const memUpdatedMs = appState.chaptersLoadedUpdatedAtMs[seriesId];
+
+        if (
+          !forceRefresh &&
+          Array.isArray(appState.chaptersCache[seriesId]) &&
+          (memUpdatedMs === undefined || memUpdatedMs === seriesUpdatedMs)
+        ) {
+          delete appState.chaptersErrorBySeries[seriesId];
+          if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
           return appState.chaptersCache[seriesId];
         }
 
+        const persisted = appState.chaptersCacheMeta && appState.chaptersCacheMeta[seriesId];
+        const canTrustPersisted =
+          !forceRefresh &&
+          persisted &&
+          Array.isArray(persisted.chapters) &&
+          Number(persisted.updatedAtMs || 0) === seriesUpdatedMs &&
+          !(seriesUpdatedMs === 0 && appState.catalogForceRefreshed) &&
+          isCacheFresh(persisted.savedAt, SERIES_CACHE_TTL_MS * 3);
+
+        if (canTrustPersisted) {
+          appState.chaptersCache[seriesId] = persisted.chapters;
+          appState.chaptersLoadedUpdatedAtMs[seriesId] = seriesUpdatedMs;
+          delete appState.chaptersErrorBySeries[seriesId];
+          if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
+          return persisted.chapters;
+        }
+
         appState.chaptersLoadingId = seriesId;
-        appState.chaptersError = null;
+        delete appState.chaptersErrorBySeries[seriesId];
+        if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
         if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
           renderDetailView();
         }
@@ -2776,10 +3696,12 @@
         try {
           const colRef = collection(db, "series", seriesId, "chapters");
           let snapshot;
+          let orderedQuery = true;
           try {
             const q = query(colRef, orderBy("chapterNo", "desc"), limit(CHAPTER_QUERY_LIMIT));
             snapshot = await getDocs(q);
-          } catch (orderErr) {
+          } catch {
+            orderedQuery = false;
             const fallbackQ = query(colRef, limit(CHAPTER_QUERY_LIMIT));
             snapshot = await getDocs(fallbackQ);
           }
@@ -2791,17 +3713,70 @@
           });
           chapters.sort((a, b) => b.chapterNo - a.chapterNo);
 
-          appState.chaptersCache[seriesId] = chapters;
-          appState.chaptersError = null;
+          const docsArr = snapshot.docs || [];
+          appState.chaptersLastDocBySeries[seriesId] = orderedQuery && docsArr.length > 0 ? docsArr[docsArr.length - 1] : null;
+          appState.hasMoreChaptersBySeries[seriesId] = orderedQuery && docsArr.length === CHAPTER_QUERY_LIMIT;
+
+          persistChapterCacheEntry(seriesId, seriesUpdatedMs, chapters);
+          delete appState.chaptersErrorBySeries[seriesId];
+          if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
           return chapters;
         } catch (err) {
           console.error("Firestore chapters load error:", err);
-          appState.chaptersError = "Could not load chapters from Firestore. Please try again.";
+          appState.chaptersErrorBySeries[seriesId] = "Could not load chapters from Firestore. Please try again.";
+          if (appState.activeSeriesId === seriesId) {
+            appState.chaptersError = appState.chaptersErrorBySeries[seriesId];
+          }
           return [];
         } finally {
           if (appState.chaptersLoadingId === seriesId) {
             appState.chaptersLoadingId = null;
           }
+          if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
+            renderDetailView();
+          }
+        }
+      }
+
+      async function loadMoreChaptersForSeries(seriesId) {
+        if (!db || !seriesId || appState.chaptersLoadingMoreId === seriesId) return;
+        const lastDoc = appState.chaptersLastDocBySeries[seriesId];
+        if (!lastDoc) return;
+        appState.chaptersLoadingMoreId = seriesId;
+        const btn = document.getElementById("loadMoreChaptersBtn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Loading older chapters...";
+        }
+        try {
+          const q = query(
+            collection(db, "series", seriesId, "chapters"),
+            orderBy("chapterNo", "desc"),
+            startAfter(lastDoc),
+            limit(CHAPTER_QUERY_LIMIT)
+          );
+          const snapshot = await getDocs(q);
+          const existing = [...(appState.chaptersCache[seriesId] || [])];
+          const seen = new Set(existing.map((c) => c.id));
+          snapshot.forEach((docSnap) => {
+            if (seen.has(docSnap.id)) return;
+            const mapped = mapChapterDoc(docSnap.id, docSnap.data());
+            if (mapped) {
+              existing.push(mapped);
+              seen.add(docSnap.id);
+            }
+          });
+          existing.sort((a, b) => b.chapterNo - a.chapterNo);
+          const docsArr = snapshot.docs || [];
+          appState.chaptersLastDocBySeries[seriesId] = docsArr.length > 0 ? docsArr[docsArr.length - 1] : null;
+          appState.hasMoreChaptersBySeries[seriesId] = docsArr.length === CHAPTER_QUERY_LIMIT;
+          const series = findSeriesById(seriesId);
+          persistChapterCacheEntry(seriesId, series ? series.updatedAtMs : 0, existing);
+        } catch (err) {
+          console.error("Load more chapters error:", err);
+          showReaderToast("Could not load older chapters.");
+        } finally {
+          appState.chaptersLoadingMoreId = null;
           if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
             renderDetailView();
           }
@@ -2863,6 +3838,7 @@
           dot.classList.toggle("active", active);
           dot.setAttribute("aria-selected", active ? "true" : "false");
         });
+        preloadNextHeroSlideImage(featured, safeIdx);
       }
 
       // =========================================================================
@@ -2879,6 +3855,7 @@
 
       function renderHero() {
         stopHeroAutoplay();
+        appState.heroPaused = false;
         updateHeroVisibility();
 
         if (appState.seriesLoading) {
@@ -2912,7 +3889,7 @@
                 aria-label="Slide ${idx + 1} of ${featuredList.length}: ${escapeHtml(series.title)}"
               >
                 <div class="hero-backdrop" aria-hidden="true">
-                  ${renderPosterMarkup(series, true, "", idx === 0)}
+                  ${renderPosterMarkup(series, true, "", idx === 0, idx === 0)}
                 </div>
                 <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -2921,7 +3898,7 @@
                     <span class="hero-featured-tag">Featured</span>
                     ${
                       series.rating
-                        ? `<span class="rating-badge tabular-nums" aria-label="Rating ${escapeHtml(series.rating)} out of 5">&#9733; ${escapeHtml(series.rating)}</span>`
+                        ? `<span class="rating-badge tabular-nums" aria-label="Rating ${escapeHtml(series.rating)} out of ${Number(series.rating) > 5 ? 10 : 5}">&#9733; ${escapeHtml(series.rating)}</span>`
                         : ""
                     }
                     <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
@@ -3049,6 +4026,7 @@
         }
 
         startHeroAutoplay();
+        preloadNextHeroSlideImage(featuredList, appState.heroIndex);
       }
 
       function renderStatusFilters() {
@@ -3074,22 +4052,30 @@
         if (!genres.includes(appState.activeGenre)) {
           appState.activeGenre = "All";
         }
-        els.genreRail.innerHTML = genres
-          .map((genre) => {
-            const isActive = appState.activeGenre === genre;
-            return `
-              <button
-                type="button"
-                class="genre-chip ${isActive ? "active" : ""}"
-                data-action="select-genre"
-                data-genre="${escapeHtml(genre)}"
-                aria-pressed="${isActive ? "true" : "false"}"
-              >
-                ${escapeHtml(genre)}
-              </button>
-            `;
-          })
-          .join("");
+        const hasActiveFilters =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
+        const clearChip = hasActiveFilters
+          ? `<button type="button" class="genre-chip filter-clear-chip" data-action="reset-filters" aria-label="Clear all filters">Clear &times;</button>`
+          : "";
+        els.genreRail.innerHTML =
+          genres
+            .map((genre) => {
+              const isActive = appState.activeGenre === genre;
+              return `
+                <button
+                  type="button"
+                  class="genre-chip ${isActive ? "active" : ""}"
+                  data-action="select-genre"
+                  data-genre="${escapeHtml(genre)}"
+                  aria-pressed="${isActive ? "true" : "false"}"
+                >
+                  ${escapeHtml(genre)}
+                </button>
+              `;
+            })
+            .join("") + clearChip;
       }
 
       function renderContinueReading() {
@@ -3097,9 +4083,13 @@
           Boolean(appState.searchQuery.trim()) ||
           appState.activeGenre !== "All" ||
           appState.activeStatus !== "All";
+        const historyIds = Object.keys(appState.lastReadMap || {});
+        if (!appState.seriesLoading && !appState.seriesError) {
+          fetchMissingSeriesForIds(historyIds);
+        }
         const entries = Object.entries(appState.lastReadMap || {})
           .map(([seriesId, rawVal]) => {
-            const series = appState.seriesList.find((s) => s.id === seriesId);
+            const series = findSeriesById(seriesId);
             if (!series || typeof rawVal !== "object" || rawVal === null) return null;
             const chapterNo = Number(rawVal.chapterNo ?? rawVal.num);
             if (!Number.isFinite(chapterNo)) return null;
@@ -3119,23 +4109,86 @@
 
         els.continueReadingSection.classList.remove("view-hidden");
         els.continueReadingRail.innerHTML = entries
-          .map(({ series, chapterNo }) => `
-            <button
-              type="button"
-              class="continue-card"
-              data-action="open-series"
-              data-series-id="${escapeHtml(series.id)}"
-              aria-label="Resume ${escapeHtml(series.title)} from Chapter ${chapterNo}"
-            >
-              <div class="continue-thumb">
-                ${renderPosterMarkup(series, false, "poster-media")}
+          .map(({ series, chapterNo, ts }) => {
+            const when = ts ? formatRelativeFromMs(ts) : "";
+            return `
+              <button
+                type="button"
+                class="continue-card"
+                data-action="open-series"
+                data-series-id="${escapeHtml(series.id)}"
+                aria-label="Resume ${escapeHtml(series.title)} from Chapter ${chapterNo}"
+              >
+                <div class="continue-thumb">
+                  ${renderPosterMarkup(series, false, "poster-media")}
+                </div>
+                <div class="continue-meta">
+                  <div class="continue-title">${escapeHtml(series.title)}</div>
+                  <div class="continue-resume tabular-nums">Last read: Ch. ${chapterNo} &#8594;</div>
+                  ${when ? `<div class="continue-time tabular-nums">${escapeHtml(when)}</div>` : ""}
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCuratedShelves() {
+        if (!els.curatedShelvesSection) return;
+        const isFiltering =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
+        const shelves = buildCuratedShelves(appState.seriesList);
+
+        if (isFiltering || appState.seriesLoading || appState.seriesError || shelves.length === 0) {
+          els.curatedShelvesSection.classList.add("view-hidden");
+          els.curatedShelvesSection.innerHTML = "";
+          return;
+        }
+
+        els.curatedShelvesSection.classList.remove("view-hidden");
+        els.curatedShelvesSection.innerHTML = shelves
+          .map(
+            (shelf) => `
+              <div class="shelf-block" data-shelf-id="${escapeHtml(shelf.id)}">
+                <div class="section-header">
+                  <h2 class="section-title">${escapeHtml(shelf.title)}</h2>
+                  <span class="section-count tabular-nums">${shelf.items.length}</span>
+                </div>
+                <div class="shelf-rail">
+                  ${shelf.items
+                    .map(
+                      (s) => `
+                        <button
+                          type="button"
+                          class="shelf-card"
+                          data-action="open-series"
+                          data-series-id="${escapeHtml(s.id)}"
+                        >
+                          <div class="shelf-thumb">
+                            ${renderPosterMarkup(s, false, "poster-media")}
+                          </div>
+                          <div class="shelf-card-body">
+                            <div class="shelf-card-title">${escapeHtml(s.title)}</div>
+                            <div class="shelf-card-meta tabular-nums">
+                              ${
+                                s.latestChapterNo !== null
+                                  ? `Ch. ${escapeHtml(s.latestChapterNo)}`
+                                  : s.chapterCount !== null
+                                    ? `${escapeHtml(s.chapterCount)} Ch.`
+                                    : escapeHtml(s.status)
+                              }
+                            </div>
+                          </div>
+                        </button>
+                      `
+                    )
+                    .join("")}
+                </div>
               </div>
-              <div class="continue-meta">
-                <div class="continue-title">${escapeHtml(series.title)}</div>
-                <div class="continue-resume tabular-nums">Last read: Ch. ${chapterNo} &#8594;</div>
-              </div>
-            </button>
-          `)
+            `
+          )
           .join("");
       }
 
@@ -3158,6 +4211,23 @@
       function renderCatalogGrid() {
         updateHeroVisibility();
         renderContinueReading();
+        renderCuratedShelves();
+
+        const isFiltering =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
+
+        if (els.loadMoreWrap) {
+          const hideLoadMore =
+            appState.seriesLoading ||
+            Boolean(appState.seriesError) ||
+            !appState.hasMoreSeries;
+          els.loadMoreWrap.classList.toggle("view-hidden", hideLoadMore);
+          if (els.loadMoreBtn && !appState.seriesLoadingMore) {
+            els.loadMoreBtn.textContent = isFiltering ? "Load More to Search" : "Load More Series";
+          }
+        }
 
         if (appState.seriesLoading) {
           els.catalogCount.textContent = "Loading...";
@@ -3191,7 +4261,29 @@
           return;
         }
 
-        if (appState.seriesList.length === 0) {
+        if (appState.activeGenre === "Saved") {
+          fetchMissingSeriesForIds(Object.keys(appState.bookmarksMap || {}));
+        } else if (appState.activeGenre === "History") {
+          fetchMissingSeriesForIds(Object.keys(appState.lastReadMap || {}));
+        }
+
+        const sourceSeries =
+          appState.activeGenre === "Saved" || appState.activeGenre === "History"
+            ? getAllKnownSeries()
+            : appState.seriesList;
+
+        if (sourceSeries.length === 0) {
+          if (appState.hasMoreSeries) {
+            els.catalogCount.textContent = "0 loaded";
+            els.catalogGrid.innerHTML = `
+              <div class="empty-state">
+                <h3>No published series on the first page</h3>
+                <p>More series exist in your catalog (earlier entries may be drafts or scheduled). Tap below to load the next batch.</p>
+                <button type="button" class="btn-secondary" data-action="load-more-series">Load More Series</button>
+              </div>
+            `;
+            return;
+          }
           els.catalogCount.textContent = "0 Series";
           els.catalogGrid.innerHTML = `
             <div class="empty-state">
@@ -3203,33 +4295,40 @@
         }
 
         const filtered = filterSeriesList(
-          appState.seriesList,
+          sourceSeries,
           appState.searchQuery,
           appState.activeGenre,
           appState.activeStatus,
-          appState.bookmarksMap
+          appState.bookmarksMap,
+          appState.lastReadMap
         );
 
         els.catalogCount.textContent =
-          filtered.length === appState.seriesList.length
+          filtered.length === sourceSeries.length
             ? `${filtered.length} Series`
-            : `${filtered.length} of ${appState.seriesList.length} Series`;
+            : `${filtered.length} of ${sourceSeries.length} Series`;
 
         if (filtered.length === 0) {
           const isSavedEmpty =
             appState.activeGenre === "Saved" &&
             appState.activeStatus === "All" &&
             !appState.searchQuery.trim();
+          const isHistoryEmpty =
+            appState.activeGenre === "History" &&
+            appState.activeStatus === "All" &&
+            !appState.searchQuery.trim();
           els.catalogGrid.innerHTML = `
             <div class="empty-state">
-              <h3>${isSavedEmpty ? "No saved series yet" : "No matching series found"}</h3>
+              <h3>${isSavedEmpty ? "No saved series yet" : isHistoryEmpty ? "No reading history yet" : "No matching series found"}</h3>
               <p>${
                 isSavedEmpty
                   ? "Open any series and tap Save to bookmark it here for quick reading."
-                  : "Try clearing your search query or switching back to all statuses and genres."
+                  : isHistoryEmpty
+                    ? "Chapters you open will appear here automatically so you can resume anytime."
+                    : "Try clearing your search query or switching back to all statuses and genres."
               }</p>
               <button type="button" class="btn-secondary" data-action="reset-filters">${
-                isSavedEmpty ? "Browse All Series" : "Reset Filters"
+                isSavedEmpty || isHistoryEmpty ? "Browse All Series" : "Reset Filters"
               }</button>
             </div>
           `;
@@ -3275,7 +4374,15 @@
                   </button>
 
                   <div class="card-footer-row">
-                    <span class="card-updated-text tabular-nums">${updatedText ? escapeHtml(updatedText) : escapeHtml(series.status)}</span>
+                    <span class="card-updated-text tabular-nums">${
+                      series.latestChapterNo !== null
+                        ? `Ch. ${escapeHtml(series.latestChapterNo)}${updatedText ? ` · ${escapeHtml(updatedText)}` : ""}`
+                        : series.chapterCount !== null
+                          ? `${escapeHtml(series.chapterCount)} Ch.${updatedText ? ` · ${escapeHtml(updatedText)}` : ""}`
+                          : updatedText
+                            ? escapeHtml(updatedText)
+                            : escapeHtml(series.status)
+                    }</span>
                     <button
                       type="button"
                       class="card-read-link"
@@ -3323,11 +4430,15 @@
 
       function renderDetailView() {
         const seriesId = appState.activeSeriesId;
-        const series = appState.seriesList.find((s) => s.id === seriesId);
+        const series = findSeriesById(seriesId);
 
         if (!series) {
+          if (els.detailTopAdSection) els.detailTopAdSection.classList.add("view-hidden");
+          if (els.detailBottomAdSection) els.detailBottomAdSection.classList.add("view-hidden");
+          if (els.detailChaptersContainer) els.detailChaptersContainer.innerHTML = "";
+
           if (appState.seriesLoading) {
-            els.detailView.innerHTML = `
+            els.detailHeroContainer.innerHTML = `
               <button type="button" class="back-btn" data-action="go-home">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -3346,7 +4457,7 @@
             return;
           }
 
-          els.detailView.innerHTML = `
+          els.detailHeroContainer.innerHTML = `
             <button type="button" class="back-btn" data-action="go-home">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -3362,18 +4473,24 @@
           return;
         }
 
+        if (els.detailTopAdSection) els.detailTopAdSection.classList.remove("view-hidden");
+        if (els.detailBottomAdSection) els.detailBottomAdSection.classList.remove("view-hidden");
+
         const chapters = appState.chaptersCache[series.id] || [];
         const isLoadingChapters = appState.chaptersLoadingId === series.id;
+        const hasMoreChapters = Boolean(appState.hasMoreChaptersBySeries[series.id]);
         const ascChapters = sortChapterList(chapters, "asc");
         const descChapters = sortChapterList(chapters, "desc");
         const firstCh = ascChapters[0] || null;
         const latestCh = descChapters[0] || null;
         const lastReadNo = getLastReadChapterNo(series.id);
+        const resumeCh = findResumeChapter(chapters, lastReadNo, appState.readMap, series.id);
+        const allRead = chapters.length > 0 && chapters.every((ch) => isChapterRead(series.id, ch.chapterNo));
         const bookmarked = isSeriesBookmarked(series.id);
         const statusClass = getStatusBadgeClass(series.status);
         const updatedText = formatRelativeFromMs(series.updatedAtMs);
 
-        els.detailView.innerHTML = `
+        els.detailHeroContainer.innerHTML = `
           <button type="button" class="back-btn" data-action="go-home">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -3383,7 +4500,7 @@
 
           <div class="detail-hero">
             <div class="detail-poster">
-              ${renderPosterMarkup(series, false, "poster-media", true)}
+              ${renderPosterMarkup(series, false, "poster-media", true, true)}
             </div>
 
             <div class="detail-info">
@@ -3394,9 +4511,10 @@
                 <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
                 ${series.rating ? `<span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>` : ""}
                 ${series.author ? `<span>Author: <strong>${escapeHtml(series.author)}</strong></span>` : ""}
+                ${series.chapterCount !== null ? `<span class="tabular-nums"><strong>${escapeHtml(series.chapterCount)}</strong> Chapters</span>` : ""}
                 ${series.views ? `<span class="tabular-nums">${escapeHtml(series.views)} Views</span>` : ""}
                 ${updatedText ? `<span class="tabular-nums">Updated ${escapeHtml(updatedText)}</span>` : ""}
-                ${lastReadNo !== null ? `<span class="tabular-nums">Last read: Ch. ${escapeHtml(lastReadNo)}</span>` : ""}
+                ${lastReadNo !== null ? `<span id="detailLastReadStat" class="tabular-nums">Last read: Ch. ${escapeHtml(lastReadNo)}</span>` : `<span id="detailLastReadStat" class="tabular-nums" style="display:none;"></span>`}
               </div>
 
               ${
@@ -3411,14 +4529,21 @@
                 ${
                   firstCh
                     ? `<button type="button" class="btn-secondary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-no="${firstCh.chapterNo}">
-                        First Chapter (Ch. ${firstCh.chapterNo})
+                        First Ch. (${firstCh.chapterNo})
+                      </button>`
+                    : ""
+                }
+                ${
+                  resumeCh && (!firstCh || resumeCh.chapterNo !== firstCh.chapterNo)
+                    ? `<button type="button" id="detailResumeBtn" class="btn-secondary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-no="${resumeCh.chapterNo}">
+                        Resume Ch. ${resumeCh.chapterNo}
                       </button>`
                     : ""
                 }
                 ${
                   latestCh
                     ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-no="${latestCh.chapterNo}">
-                        Latest Chapter (Ch. ${latestCh.chapterNo})
+                        Latest Ch. (${latestCh.chapterNo})
                       </button>`
                     : ""
                 }
@@ -3453,19 +4578,9 @@
               </div>
             </div>
           </div>
+        `;
 
-          <!-- Series Detail Top 300x250 Banner Ad Slot -->
-          <section class="inline-ad-section" aria-label="Sponsored banner">
-            <div class="ad-frame">
-              <span class="ad-label">Sponsored</span>
-              <div class="ad-slot-300x250" id="detailTopAdSlot">
-                <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
-                <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
-                <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
-              </div>
-            </div>
-          </section>
-
+        els.detailChaptersContainer.innerHTML = `
           <section class="chapters-panel" aria-labelledby="chaptersListHeading">
             <div class="chapters-toolbar">
               <div class="chapters-heading-wrap">
@@ -3495,22 +4610,24 @@
                   </svg>
                   <span>${appState.chapterSort === "desc" ? "Newest First" : "Oldest First"}</span>
                 </button>
+                ${
+                  chapters.length > 0
+                    ? `<button type="button" id="detailMarkAllBtn" class="mini-action-btn" data-action="toggle-mark-all-read" data-series-id="${escapeHtml(series.id)}" data-mark="${allRead ? "clear" : "all"}">
+                        ${allRead ? "Clear Read" : "Mark All Read"}
+                      </button>`
+                    : ""
+                }
               </div>
             </div>
 
             <div id="chapterListContainer" class="chapter-list"></div>
-          </section>
-
-          <!-- Series Detail Bottom 300x250 Banner Ad Slot -->
-          <section class="home-ad-section" aria-label="Sponsored banner">
-            <div class="ad-frame">
-              <span class="ad-label">Sponsored</span>
-              <div class="ad-slot-300x250" id="detailBottomAdSlot">
-                <!-- PASTE HILLTOPADS 300x250 BANNER SCRIPT HERE -->
-                <span class="ad-slot-placeholder-title">300 × 250 Banner Slot</span>
-                <span class="ad-slot-placeholder-sub">HilltopAds banner script goes here</span>
-              </div>
-            </div>
+            ${
+              hasMoreChapters && !isLoadingChapters
+                ? `<div class="load-more-wrap">
+                     <button type="button" id="loadMoreChaptersBtn" class="btn-secondary" data-action="load-more-chapters" data-series-id="${escapeHtml(series.id)}">Load Older Chapters</button>
+                   </div>`
+                : ""
+            }
           </section>
         `;
 
@@ -3519,8 +4636,14 @@
         const chapterSearchEl = document.getElementById("chapterSearchInput");
         if (chapterSearchEl) {
           chapterSearchEl.addEventListener("input", (event) => {
-            appState.chapterQuery = event.target.value;
-            renderChapterRows(series, false);
+            const val = event.target.value;
+            if (appState.chapterSearchDebounceId) {
+              window.clearTimeout(appState.chapterSearchDebounceId);
+            }
+            appState.chapterSearchDebounceId = window.setTimeout(() => {
+              appState.chapterQuery = val;
+              renderChapterRows(series, false);
+            }, 120);
           });
         }
       }
@@ -3538,12 +4661,13 @@
           return;
         }
 
-        if (appState.chaptersError) {
+        const seriesErr = appState.chaptersErrorBySeries[series.id];
+        if (seriesErr) {
           if (countEl) countEl.textContent = "";
           container.innerHTML = `
             <div class="empty-state is-error">
               <h3>Could Not Load Chapters</h3>
-              <p>${escapeHtml(appState.chaptersError)}</p>
+              <p>${escapeHtml(seriesErr)}</p>
               <button type="button" class="btn-secondary" data-action="retry-chapters" data-series-id="${escapeHtml(series.id)}">Retry</button>
             </div>
           `;
@@ -3564,16 +4688,17 @@
 
         const latestCh = sortChapterList(chapters, "desc")[0] || null;
         const filtered = filterChapterList(chapters, appState.chapterQuery, appState.chapterSort);
+        const hasMoreCh = Boolean(appState.hasMoreChaptersBySeries[series.id]);
 
         if (countEl) {
-          countEl.textContent = `${filtered.length} of ${chapters.length}`;
+          countEl.textContent = `${filtered.length} of ${chapters.length}${hasMoreCh ? "+" : ""}`;
         }
 
         if (filtered.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
               <h3>No chapters match "${escapeHtml(appState.chapterQuery)}"</h3>
-              <p>Clear the chapter filter to view all ${chapters.length} chapters.</p>
+              <p>Clear the chapter filter to view all ${chapters.length} loaded chapters.</p>
             </div>
           `;
           return;
@@ -3623,6 +4748,7 @@
         appState.view = "home";
         appState.activeSeriesId = null;
         appState.chaptersError = null;
+        appState.heroPaused = false;
         els.homeView.classList.remove("view-hidden");
         els.detailView.classList.add("view-hidden");
         renderHomeViews();
@@ -3638,7 +4764,7 @@
         appState.activeSeriesId = seriesId;
         appState.chapterQuery = "";
         appState.chapterSort = "desc";
-        appState.chaptersError = null;
+        appState.chaptersError = appState.chaptersErrorBySeries[seriesId] || null;
         els.homeView.classList.add("view-hidden");
         els.detailView.classList.remove("view-hidden");
         if (pushHash && window.location.hash !== `#series/${encodeURIComponent(seriesId)}`) {
@@ -3648,10 +4774,11 @@
 
         renderDetailView();
 
-        await ensureSeriesById(seriesId);
+        const loadedSeries = await ensureSeriesById(seriesId);
         if (appState.view !== "detail" || appState.activeSeriesId !== seriesId) return;
         renderDetailView();
 
+        if (!loadedSeries) return;
         await fetchChaptersForSeries(seriesId);
       }
 
@@ -3661,8 +4788,14 @@
         }
         const hash = window.location.hash || "";
         if (hash.startsWith("#series/")) {
-          const id = decodeURIComponent(hash.slice("#series/".length)).trim();
-          if (id) {
+          let id = "";
+          try {
+            id = decodeURIComponent(hash.slice("#series/".length)).trim();
+          } catch {
+            navigateHome(true);
+            return;
+          }
+          if (id && !id.includes("/")) {
             navigateToSeries(id, false);
             return;
           }
@@ -3681,9 +4814,43 @@
         appState.pendingChapter.marked = true;
         markChapterAsRead(series.id, chapter);
         if (appState.view === "detail" && appState.activeSeriesId === series.id) {
-          renderDetailView();
-        } else if (appState.view === "home") {
-          renderCatalogGrid();
+          // Patch DOM in-place so focus return target, search input, scroll & detail ad slots stay intact
+          const matchingRow = els.detailChaptersContainer
+            ? els.detailChaptersContainer.querySelector(
+                `.chapter-row[data-chapter-no="${CSS.escape ? CSS.escape(String(chapter.chapterNo)) : chapter.chapterNo}"]`
+              )
+            : null;
+          if (matchingRow) {
+            matchingRow.classList.add("is-read");
+            const newPill = matchingRow.querySelector(".new-pill");
+            if (newPill) newPill.remove();
+            if (!matchingRow.querySelector(".tag-read")) {
+              const mainEl = matchingRow.querySelector(".chapter-row-main");
+              if (mainEl) {
+                const tag = document.createElement("span");
+                tag.className = "tag-read";
+                tag.textContent = "Read";
+                mainEl.appendChild(tag);
+              }
+            }
+          }
+          const lastReadEl = document.getElementById("detailLastReadStat");
+          if (lastReadEl) {
+            lastReadEl.textContent = `Last read: Ch. ${chapter.chapterNo}`;
+            lastReadEl.style.display = "";
+          }
+          const chapters = appState.chaptersCache[series.id] || [];
+          const resumeCh = findResumeChapter(chapters, chapter.chapterNo, appState.readMap, series.id);
+          const resumeBtn = document.getElementById("detailResumeBtn");
+          if (resumeBtn && resumeCh) {
+            resumeBtn.setAttribute("data-chapter-no", String(resumeCh.chapterNo));
+            resumeBtn.textContent = `Resume Ch. ${resumeCh.chapterNo}`;
+          }
+          const markAllBtn = document.getElementById("detailMarkAllBtn");
+          if (markAllBtn && chapters.length > 0 && chapters.every((ch) => isChapterRead(series.id, ch.chapterNo))) {
+            markAllBtn.setAttribute("data-mark", "clear");
+            markAllBtn.textContent = "Clear Read";
+          }
         }
       }
 
@@ -3738,7 +4905,7 @@
       }
 
       function openAdGate(seriesId, chapterNo, triggerEl = null) {
-        const series = appState.seriesList.find((s) => s.id === seriesId);
+        const series = findSeriesById(seriesId);
         if (!series) return;
         const chapters = appState.chaptersCache[series.id] || [];
         const chapter = chapters.find((c) => Number(c.chapterNo) === Number(chapterNo));
@@ -3756,6 +4923,24 @@
         els.adGateSeriesTitle.textContent = series.title;
         els.adGateChapterTitle.textContent = formatChapterLabel(chapter);
         els.adGateActionBtn.setAttribute("href", "#pending");
+
+        const adj = getAdjacentChapters(chapters, chapter.chapterNo);
+        if (els.adGatePrevBtn) {
+          els.adGatePrevBtn.disabled = !adj.prev;
+          els.adGatePrevBtn.setAttribute("data-target-ch", adj.prev ? String(adj.prev.chapterNo) : "");
+          els.adGatePrevBtn.textContent = adj.prev ? `← Ch. ${adj.prev.chapterNo}` : "← Prev Ch.";
+        }
+        if (els.adGateNextBtn) {
+          els.adGateNextBtn.disabled = !adj.next;
+          els.adGateNextBtn.setAttribute("data-target-ch", adj.next ? String(adj.next.chapterNo) : "");
+          els.adGateNextBtn.textContent = adj.next ? `Ch. ${adj.next.chapterNo} →` : "Next Ch. →";
+        }
+        if (els.adGateReportBtn) {
+          const rKey = `${series.id}::${chapter.chapterNo}`;
+          const alreadyReported = Boolean(appState.reportedMap && appState.reportedMap[rKey]);
+          els.adGateReportBtn.disabled = alreadyReported;
+          els.adGateReportBtn.textContent = alreadyReported ? "Reported — thank you" : "Report broken link";
+        }
 
         if (!safeTgUrl) {
           els.countdownNumber.textContent = "!";
@@ -3775,13 +4960,6 @@
         els.adGateModal.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
         els.adGateCloseBtn.focus();
-        if (typeof window.requestAnimationFrame === "function") {
-          window.requestAnimationFrame(() => {
-            if (els.adGateModal.classList.contains("open")) {
-              els.adGateCloseBtn.focus();
-            }
-          });
-        }
 
         if (safeTgUrl && !appState.modalPaused) {
           startAdGateInterval();
@@ -3895,10 +5073,14 @@
         if (buttonEl) {
           const labelSpan = buttonEl.querySelector("span");
           if (labelSpan) {
-            const orig = labelSpan.textContent;
+            if (!buttonEl.dataset.origLabel) {
+              buttonEl.dataset.origLabel = labelSpan.textContent || "Share";
+            }
+            if (buttonEl.__copyTimerId) window.clearTimeout(buttonEl.__copyTimerId);
             labelSpan.textContent = "Link Copied!";
-            window.setTimeout(() => {
-              labelSpan.textContent = orig;
+            buttonEl.__copyTimerId = window.setTimeout(() => {
+              labelSpan.textContent = buttonEl.dataset.origLabel || "Share";
+              buttonEl.__copyTimerId = null;
             }, 1800);
           }
         }
@@ -3918,22 +5100,64 @@
       });
 
       els.searchInput.addEventListener("input", (event) => {
-        appState.searchQuery = event.target.value;
-        els.clearSearchBtn.classList.toggle("visible", appState.searchQuery.length > 0);
-        if (appState.view !== "home") {
-          navigateHome();
-        } else {
-          renderCatalogGrid();
-        }
+        const nextVal = event.target.value;
+        els.clearSearchBtn.classList.toggle("visible", nextVal.length > 0);
+        if (appState.searchDebounceId) window.clearTimeout(appState.searchDebounceId);
+        appState.searchDebounceId = window.setTimeout(() => {
+          appState.searchQuery = nextVal;
+          if (appState.view !== "home") {
+            navigateHome();
+          } else {
+            renderGenres();
+            renderCatalogGrid();
+          }
+        }, SEARCH_DEBOUNCE_MS);
       });
 
       els.clearSearchBtn.addEventListener("click", () => {
+        if (appState.searchDebounceId) window.clearTimeout(appState.searchDebounceId);
         appState.searchQuery = "";
         els.searchInput.value = "";
         els.clearSearchBtn.classList.remove("visible");
         els.searchInput.focus();
+        renderGenres();
         renderCatalogGrid();
       });
+
+      async function submitBrokenLinkReport() {
+        if (!db || !appState.pendingChapter) return;
+        const { series, chapter, safeTgUrl } = appState.pendingChapter;
+        const rKey = `${series.id}::${chapter.chapterNo}`;
+        if (appState.reportedMap[rKey]) return;
+        if (els.adGateReportBtn) {
+          els.adGateReportBtn.disabled = true;
+          els.adGateReportBtn.textContent = "Reporting...";
+        }
+        try {
+          const cleanReportUrl = sanitizeHttpUrl(safeTgUrl).slice(0, 500);
+          await addDoc(collection(db, "reports"), {
+            seriesId: String(series.id || "").slice(0, 120),
+            seriesTitle: String(series.title || "").slice(0, 200),
+            chapterNo: Number(chapter.chapterNo),
+            chapterTitle: String(chapter.title || "").slice(0, 200),
+            tgUrl: cleanReportUrl,
+            reason: safeTgUrl ? "Broken or expired Telegram link" : "Invalid URL",
+            status: "open",
+            createdAt: serverTimestamp()
+          });
+          appState.reportedMap[rKey] = Date.now();
+          saveJsonStorage(STORAGE_KEY_REPORTED, appState.reportedMap);
+          if (els.adGateReportBtn) els.adGateReportBtn.textContent = "Reported — thank you";
+          showReaderToast("Thanks! Broken link reported.");
+        } catch (err) {
+          console.error("Report link error:", err);
+          if (els.adGateReportBtn) {
+            els.adGateReportBtn.disabled = false;
+            els.adGateReportBtn.textContent = "Report broken link";
+          }
+          showReaderToast("Could not submit report right now.");
+        }
+      }
 
       document.addEventListener("click", (event) => {
         const target = event.target.closest("[data-action]");
@@ -3949,6 +5173,14 @@
           if (seriesId && Number.isFinite(chapterNo)) {
             openAdGate(seriesId, chapterNo, target);
           }
+        } else if (action === "adgate-prev-chapter" || action === "adgate-next-chapter") {
+          if (!appState.pendingChapter) return;
+          const nextChNo = Number(target.getAttribute("data-target-ch"));
+          if (Number.isFinite(nextChNo)) {
+            openAdGate(appState.pendingChapter.series.id, nextChNo, appState.lastFocusedEl);
+          }
+        } else if (action === "report-broken-link") {
+          submitBrokenLinkReport();
         } else if (action === "select-genre") {
           appState.activeGenre = target.getAttribute("data-genre") || "All";
           renderGenres();
@@ -3956,8 +5188,29 @@
         } else if (action === "select-status") {
           appState.activeStatus = target.getAttribute("data-status") || "All";
           renderStatusFilters();
+          renderGenres();
           renderCatalogGrid();
+        } else if (action === "view-history") {
+          appState.activeGenre = "History";
+          appState.activeStatus = "All";
+          renderStatusFilters();
+          renderGenres();
+          renderCatalogGrid();
+        } else if (action === "clear-history") {
+          clearAllReadingHistory();
+        } else if (action === "toggle-mark-all-read") {
+          const seriesId = target.getAttribute("data-series-id");
+          const mark = target.getAttribute("data-mark") !== "clear";
+          if (seriesId) markAllSeriesChaptersRead(seriesId, mark);
+        } else if (action === "refresh-catalog") {
+          fetchAllSeries({ forceRefresh: true });
+        } else if (action === "load-more-series") {
+          loadMoreSeries();
+        } else if (action === "load-more-chapters") {
+          const seriesId = target.getAttribute("data-series-id");
+          if (seriesId) loadMoreChaptersForSeries(seriesId);
         } else if (action === "reset-filters") {
+          if (appState.searchDebounceId) window.clearTimeout(appState.searchDebounceId);
           appState.searchQuery = "";
           appState.activeGenre = "All";
           appState.activeStatus = "All";
@@ -3967,7 +5220,7 @@
           renderGenres();
           renderCatalogGrid();
         } else if (action === "retry-series") {
-          fetchAllSeries();
+          fetchAllSeries({ forceRefresh: true });
         } else if (action === "retry-chapters") {
           const seriesId = target.getAttribute("data-series-id");
           if (seriesId) fetchChaptersForSeries(seriesId, true);
@@ -3990,12 +5243,21 @@
           if (seriesId) {
             toggleSeriesBookmark(seriesId);
             if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
-              renderDetailView();
+              const btn = document.getElementById("detailBookmarkBtn");
+              if (btn) {
+                const bm = isSeriesBookmarked(seriesId);
+                btn.classList.toggle("is-bookmarked", bm);
+                btn.setAttribute("aria-pressed", bm ? "true" : "false");
+                const svg = btn.querySelector("svg");
+                if (svg) svg.setAttribute("fill", bm ? "currentColor" : "none");
+                const span = btn.querySelector("span");
+                if (span) span.textContent = bm ? "Saved" : "Save";
+              }
             }
           }
         } else if (action === "share-series") {
           const seriesId = target.getAttribute("data-series-id");
-          const series = appState.seriesList.find((s) => s.id === seriesId);
+          const series = findSeriesById(seriesId);
           if (series) shareSeriesLink(series, target);
         } else if (action === "toggle-chapter-sort") {
           appState.chapterSort = appState.chapterSort === "desc" ? "asc" : "desc";
@@ -4006,7 +5268,7 @@
               labelSpan.textContent = appState.chapterSort === "desc" ? "Newest First" : "Oldest First";
             }
           }
-          const series = appState.seriesList.find((s) => s.id === appState.activeSeriesId);
+          const series = findSeriesById(appState.activeSeriesId);
           if (series) renderChapterRows(series, false);
         }
       });
@@ -4037,29 +5299,42 @@
       document.addEventListener("visibilitychange", handleVisibilityChange);
 
       document.addEventListener("keydown", (event) => {
-        if (!els.adGateModal.classList.contains("open")) return;
+        if (els.adGateModal.classList.contains("open")) {
+          if (event.key === "Escape") {
+            closeAdGate();
+            return;
+          }
 
-        if (event.key === "Escape") {
-          closeAdGate();
+          if (event.key === "Tab") {
+            const focusables = getModalFocusableElements();
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const currentIdx = focusables.indexOf(document.activeElement);
+            if (currentIdx === -1) {
+              event.preventDefault();
+              (event.shiftKey ? last : first).focus();
+            } else if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
           return;
         }
 
-        if (event.key === "Tab") {
-          const focusables = getModalFocusableElements();
-          if (focusables.length === 0) return;
-          const first = focusables[0];
-          const last = focusables[focusables.length - 1];
-          const currentIdx = focusables.indexOf(document.activeElement);
-          if (currentIdx === -1) {
-            event.preventDefault();
-            (event.shiftKey ? last : first).focus();
-          } else if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
+        // Global search shortcuts: / or Ctrl/Cmd+K
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (document.activeElement && document.activeElement.isContentEditable);
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          els.searchInput.focus();
+          els.searchInput.select();
+        } else if (!isTyping && event.key === "/") {
+          event.preventDefault();
+          els.searchInput.focus();
         }
       });
 
