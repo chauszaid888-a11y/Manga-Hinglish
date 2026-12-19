@@ -2640,6 +2640,16 @@ l.parentNode.insertBefore(s, l);
         }
       }
 
+      function sanitizeImageUrl(rawUrl) {
+        const value = String(rawUrl ?? "").trim();
+        if (!value) return "";
+        // Allow only safe raster Base64 data URLs (never SVG/HTML data URLs)
+        if (/^data:image\/(?:webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/i.test(value)) {
+          return value;
+        }
+        return sanitizeHttpUrl(value);
+      }
+
       function normalizeGenres(rawGenre) {
         const list = Array.isArray(rawGenre)
           ? rawGenre
@@ -2736,8 +2746,8 @@ l.parentNode.insertBefore(s, l);
       function mapSeriesDoc(docId, data) {
         const safeData = data && typeof data === "object" ? data : {};
         const id = String(safeData.id || docId || "").trim();
-        const coverUrl = sanitizeHttpUrl(safeData.coverUrl);
-        const bannerUrl = sanitizeHttpUrl(safeData.bannerUrl);
+        const coverUrl = sanitizeImageUrl(safeData.coverUrl);
+        const bannerUrl = sanitizeImageUrl(safeData.bannerUrl);
         const rawCount = Number(safeData.chapterCount);
         const rawLatest = Number(safeData.latestChapterNo);
         const publishAtMs = timestampToMs(safeData.publishAt);
@@ -3349,7 +3359,7 @@ l.parentNode.insertBefore(s, l);
         if (!Array.isArray(featuredList) || featuredList.length <= 1) return;
         const nextSeries = featuredList[(activeIndex + 1) % featuredList.length];
         if (!nextSeries) return;
-        const url = sanitizeHttpUrl(nextSeries.bannerUrl || nextSeries.coverUrl);
+        const url = sanitizeImageUrl(nextSeries.bannerUrl || nextSeries.coverUrl);
         if (!url || preloadedHeroUrls.has(url)) return;
         preloadedHeroUrls.add(url);
         const img = new Image();
