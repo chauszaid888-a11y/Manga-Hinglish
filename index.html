@@ -6,20 +6,30 @@
     <title>Manga Hinglish — Dark-Mode Manhwa &amp; Manga Catalog</title>
     <meta
       name="description"
-      content="Dark-mode Manhwa &amp; Manga reading catalog with instant search, genre filtering, chapter tracking, and Telegram chapter links."
+      content="Read the latest manhwa and manga updates on Manga Hinglish. Dark-mode mobile-first catalog with featured picks, instant search, status and genre filters, and direct Telegram chapter links."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Manga Hinglish, manhwa, manga, hinglish manga, latest chapters, dark mode manga catalog, telegram manga"
     />
     <!-- UPDATE canonical, og:url, og:image, and twitter:image WITH YOUR GITHUB PAGES URL & PREVIEW BANNER -->
     <link rel="canonical" href="https://chauszaid888-a11y.github.io/" />
-    <meta property="og:site_name" content="PanelVerse" />
-    <meta property="og:title" content="PanelVerse — Dark-Mode Manhwa &amp; Manga Catalog" />
+    <meta property="og:site_name" content="Manga Hinglish" />
+    <meta property="og:title" content="Manga Hinglish — Dark-Mode Manhwa &amp; Manga Catalog" />
     <meta
       property="og:description"
-      content="Dark-mode Manhwa &amp; Manga reading catalog with instant search, genre filtering, chapter tracking, and Telegram chapter links."
+      content="Read the latest manhwa and manga updates on Manga Hinglish. Instant search, status and genre filters, and direct Telegram chapter links."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://chauszaid888-a11y.github.io/" />
     <meta property="og:image" content="https://chauszaid888-a11y.github.io/preview-banner.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Manga Hinglish — Dark-Mode Manhwa &amp; Manga Catalog" />
+    <meta
+      name="twitter:description"
+      content="Read the latest manhwa and manga updates on Manga Hinglish. Dark-mode mobile-first catalog with Telegram chapter links."
+    />
     <meta name="twitter:image" content="https://chauszaid888-a11y.github.io/preview-banner.jpg" />
     <meta name="theme-color" content="#0b0d12" />
     <link
@@ -27,6 +37,17 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ef4444'/%3E%3Cpath d='M7 7h8v18H7V7zm10 0h8v8h-8V7zm0 10h8v8h-8v-8z' fill='%23fff'/%3E%3C/svg%3E"
     />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Manga Hinglish",
+        "url": "https://chauszaid888-a11y.github.io/",
+        "description": "Dark-mode, mobile-first manhwa and manga catalog with instant search, genre filtering, and Telegram chapter links."
+      }
+    </script>
 
     <!-- PASTE HILLTOPADS META VERIFICATION TAG HERE -->
 
@@ -60,6 +81,8 @@
         --ongoing-text: #fca5a5;
         --completed-bg: rgba(56, 189, 248, 0.16);
         --completed-text: #7dd3fc;
+        --hiatus-bg: rgba(245, 158, 11, 0.16);
+        --hiatus-text: #fcd34d;
         --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
         --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
         --radius-sm: 8px;
@@ -345,7 +368,7 @@
         }
 
         .brand-wordmark {
-          font-size: 1.06rem;
+          font-size: 1.04rem;
         }
 
         .tg-nav-btn {
@@ -370,17 +393,30 @@
         display: none !important;
       }
 
-      /* Featured Hero Banner */
-      .hero-card {
+      /* Featured Hero Banner Slider */
+      .hero-slider {
         position: relative;
         overflow: hidden;
         border-radius: var(--radius-xl);
         border: 1px solid var(--border-subtle);
         background: var(--bg-elevated);
+        box-shadow: var(--shadow-card);
+      }
+
+      .hero-slides-track {
+        display: flex;
+        transition: transform 420ms var(--ease-out);
+        will-change: transform;
+      }
+
+      .hero-card {
+        position: relative;
+        flex: 0 0 100%;
+        width: 100%;
+        overflow: hidden;
         min-height: 360px;
         display: grid;
         align-items: end;
-        box-shadow: var(--shadow-card);
       }
 
       @media (min-width: 768px) {
@@ -399,8 +435,7 @@
         overflow: hidden;
       }
 
-      .hero-backdrop img,
-      .hero-backdrop svg {
+      .hero-backdrop img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -420,13 +455,21 @@
       .hero-content {
         position: relative;
         z-index: 2;
-        padding: 24px 20px;
+        padding: 24px 20px 44px;
         max-width: 680px;
       }
 
       @media (min-width: 768px) {
         .hero-content {
-          padding: 40px 44px;
+          padding: 40px 44px 48px;
+        }
+
+        .hero-slider.has-controls .hero-content {
+          padding-left: 68px;
+        }
+
+        .hero-slider.has-controls .hero-poster-wrap {
+          padding-right: 68px;
         }
       }
 
@@ -450,6 +493,72 @@
         font-weight: 700;
         letter-spacing: 0.03em;
         text-transform: uppercase;
+      }
+
+      .hero-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(11, 13, 18, 0.72);
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+      }
+
+      .hero-nav-btn:hover {
+        background: rgba(239, 68, 68, 0.85);
+        border-color: transparent;
+      }
+
+      .hero-nav-prev {
+        left: 12px;
+      }
+
+      .hero-nav-next {
+        right: 12px;
+      }
+
+      @media (max-width: 767px) {
+        .hero-nav-btn {
+          display: none;
+        }
+      }
+
+      .hero-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.3);
+        transition: width 200ms var(--ease-out), background-color 200ms var(--ease-out);
+      }
+
+      .hero-dot.active {
+        width: 24px;
+        background: var(--accent-gradient);
+      }
+
+      .hero-dot:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.6);
       }
 
       .rating-badge {
@@ -485,6 +594,18 @@
         background: var(--completed-bg);
         color: var(--completed-text);
         border: 1px solid rgba(56, 189, 248, 0.28);
+      }
+
+      .status-badge.hiatus {
+        background: var(--hiatus-bg);
+        color: var(--hiatus-text);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .status-badge.dropped {
+        background: rgba(148, 163, 184, 0.16);
+        color: #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.28);
       }
 
       .hero-title {
@@ -560,7 +681,7 @@
         display: none;
         position: relative;
         z-index: 2;
-        padding-right: 44px;
+        padding-right: 56px;
       }
 
       @media (min-width: 900px) {
@@ -625,9 +746,12 @@
         border-color: rgba(255, 255, 255, 0.24);
       }
 
-      /* Genre Filter Bar */
-      .genre-section {
-        margin-top: 24px;
+      /* Filter Bars (Status + Genre) */
+      .filters-stack {
+        margin-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
       .genre-rail {
@@ -635,7 +759,7 @@
         align-items: center;
         gap: 8px;
         overflow-x: auto;
-        padding-bottom: 6px;
+        padding-bottom: 4px;
         padding-right: 20px;
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -645,6 +769,14 @@
         .genre-rail {
           -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
           mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+        }
+
+        .status-rail {
+          flex-wrap: wrap;
+          overflow-x: visible;
+          padding-right: 0;
+          -webkit-mask-image: none;
+          mask-image: none;
         }
       }
 
@@ -656,14 +788,14 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 42px;
+        min-height: 40px;
         padding: 0 16px;
         border-radius: 999px;
         background: var(--bg-elevated);
         border: 1px solid var(--border-subtle);
         color: var(--text-secondary);
         font-family: var(--font-display);
-        font-size: 0.875rem;
+        font-size: 0.85rem;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
@@ -685,6 +817,20 @@
         border-color: transparent;
         color: #ffffff;
         box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
+      }
+
+      .status-chip {
+        min-height: 36px;
+        padding: 0 13px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+      }
+
+      .status-chip.active {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        color: #fca5a5;
+        box-shadow: none;
       }
 
       /* Latest Updates Catalog Grid */
@@ -846,87 +992,102 @@
         text-overflow: ellipsis;
       }
 
-      .card-chapters {
+      .card-footer-row {
         margin-top: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        padding-top: 4px;
-      }
-
-      .chapter-chip-btn {
+        padding-top: 6px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        width: 100%;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border-subtle);
-        font-size: 0.78rem;
-        transition:
-          background-color 150ms var(--ease-out),
-          border-color 150ms var(--ease-out),
-          color 150ms var(--ease-out);
+        border-top: 1px solid var(--border-subtle);
       }
 
-      .chapter-chip-btn:hover {
-        background: rgba(239, 68, 68, 0.12);
-        border-color: var(--accent-border);
-      }
-
-      .chapter-chip-btn.is-read {
-        opacity: 0.62;
+      .card-updated-text {
+        font-size: 0.74rem;
         color: var(--text-muted);
+        white-space: nowrap;
       }
 
-      .chapter-chip-left {
+      .card-read-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        min-width: 0;
-      }
-
-      .chapter-chip-label {
-        font-weight: 600;
-        color: var(--text-primary);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .chapter-chip-btn.is-read .chapter-chip-label {
-        color: var(--text-secondary);
-      }
-
-      .chapter-chip-date {
-        font-size: 0.72rem;
-        color: var(--text-muted);
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .read-pill {
-        font-size: 0.68rem;
+        gap: 4px;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
         font-weight: 700;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-
-      .new-pill {
-        padding: 1px 5px;
-        border-radius: 4px;
-        background: var(--accent-soft);
-        border: 1px solid var(--accent-border);
         color: #fca5a5;
-        font-size: 0.64rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 32px;
+        transition: color 150ms var(--ease-out);
+      }
+
+      .card-read-link:hover {
+        color: #ffffff;
+      }
+
+      /* Skeleton Loading Shimmer */
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      .skeleton {
+        background: linear-gradient(90deg, #161b28 25%, #20273a 50%, #161b28 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s ease-in-out infinite;
+        border-radius: 8px;
+      }
+
+      .skeleton-hero {
+        height: 360px;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+      }
+
+      @media (min-width: 768px) {
+        .skeleton-hero {
+          height: 410px;
+        }
+      }
+
+      .skeleton-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .skeleton-poster {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 0;
+      }
+
+      .skeleton-body {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .skeleton-line {
+        height: 14px;
+      }
+
+      .skeleton-line.short {
+        width: 60%;
+        height: 11px;
+      }
+
+      .skeleton-row {
+        height: 56px;
+        border-radius: 12px;
       }
 
       /* Continue Reading Horizontal Rail */
@@ -1001,26 +1162,39 @@
         white-space: nowrap;
       }
 
-      /* Empty State */
+      /* Empty / Error / Config State */
       .empty-state {
         grid-column: 1 / -1;
-        padding: 48px 20px;
+        padding: 44px 20px;
         text-align: center;
         background: var(--bg-elevated);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-lg);
       }
 
+      .empty-state.is-error {
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+
       .empty-state h3 {
         margin: 0 0 8px;
         font-family: var(--font-display);
-        font-size: 1.1rem;
+        font-size: 1.12rem;
       }
 
       .empty-state p {
-        margin: 0 0 18px;
+        margin: 0 auto 18px;
+        max-width: 520px;
         color: var(--text-secondary);
         font-size: 0.9rem;
+      }
+
+      .empty-state code {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fca5a5;
+        font-size: 0.85em;
       }
 
       /* Ad Slot Container (Home, Grid, Detail & Modal) */
@@ -1207,6 +1381,7 @@
         font-size: 0.95rem;
         line-height: 1.65;
         max-width: 70ch;
+        white-space: pre-line;
       }
 
       .detail-actions {
@@ -1413,6 +1588,19 @@
         letter-spacing: 0.03em;
       }
 
+      .new-pill {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-border);
+        color: #fca5a5;
+        font-size: 0.64rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        flex-shrink: 0;
+      }
+
       .chapter-row-meta {
         display: inline-flex;
         align-items: center;
@@ -1439,7 +1627,7 @@
         color: #fca5a5;
       }
 
-      /* 5-Second Ad Gate Modal */
+      /* 6-Second Ad Gate Modal */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -1595,7 +1783,7 @@
 
       .countdown-ring-fill {
         fill: none;
-        stroke: url(#pvRingGradient);
+        stroke: url(#mhRingGradient);
         stroke-width: 4;
         stroke-linecap: round;
         stroke-dasharray: 113.1;
@@ -1783,7 +1971,7 @@
     <!-- Shared SVG gradient definition for countdown ring -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="pvRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="mhRingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#ef4444" />
           <stop offset="100%" stop-color="#f97316" />
         </linearGradient>
@@ -1793,17 +1981,17 @@
     <!-- Sticky Top Navbar -->
     <header class="navbar">
       <div class="container navbar-inner">
-        <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="PanelVerse Home">
+        <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="Manga Hinglish Home">
           <span class="brand-mark" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
               <path d="M4 4h7v16H4V4zm9 0h7v7h-7V4zm0 9h7v7h-7v-7z" fill="#ffffff" />
             </svg>
           </span>
-          <span class="brand-wordmark">Panel<span>Verse</span></span>
+          <span class="brand-wordmark">Manga<span>Hinglish</span></span>
         </button>
 
         <div class="nav-search-wrap">
-          <label for="searchInput" class="sr-only">Search manhwa or manga by title, author, or genre</label>
+          <label for="searchInput" class="sr-only">Search manhwa or manga by title, genre, or status</label>
           <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
             <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -1812,7 +2000,7 @@
             id="searchInput"
             class="search-input"
             type="search"
-            placeholder="Search title, author, or genre..."
+            placeholder="Search series title or genre..."
             autocomplete="off"
           />
           <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">
@@ -1843,12 +2031,13 @@
     <main class="container">
       <!-- HOME VIEW -->
       <section id="homeView" aria-label="Catalog Home">
-        <!-- Featured Hero Banner -->
+        <!-- Featured Hero Banner Slider -->
         <div id="heroContainer"></div>
 
-        <!-- Genre Filter Chips -->
-        <nav class="genre-section" aria-label="Genre filters">
-          <div id="genreRail" class="genre-rail"></div>
+        <!-- Status & Genre Filter Chips -->
+        <nav id="filtersNav" class="filters-stack" aria-label="Series filters">
+          <div id="statusRail" class="genre-rail status-rail" aria-label="Status filters"></div>
+          <div id="genreRail" class="genre-rail" aria-label="Genre filters"></div>
         </nav>
 
         <!-- Home Top 300x250 Banner Ad Slot -->
@@ -1875,7 +2064,7 @@
         <section class="catalog-section" aria-labelledby="catalogHeading">
           <div class="section-header">
             <h2 id="catalogHeading" class="section-title">Latest Updates</h2>
-            <span id="catalogCount" class="section-count tabular-nums"></span>
+            <span id="catalogCount" class="section-count tabular-nums" aria-live="polite"></span>
           </div>
           <div id="catalogGrid" class="catalog-grid"></div>
         </section>
@@ -1901,7 +2090,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand-row">
-          <span class="brand-wordmark">Panel<span>Verse</span></span>
+          <span class="brand-wordmark">Manga<span>Hinglish</span></span>
           <a
             id="footerTelegramLink"
             class="footer-tg-link"
@@ -1913,7 +2102,7 @@
           </a>
         </div>
         <p class="footer-disclaimer">
-          DMCA &amp; Info Notice: PanelVerse acts solely as a chapter index and catalog. No comic panels, images, or
+          DMCA &amp; Info Notice: Manga Hinglish acts solely as a chapter index and catalog. No comic panels, images, or
           media files are hosted directly on this site; all external links open official community Telegram posts.
         </p>
       </div>
@@ -1990,163 +2179,57 @@
       </div>
     </div>
 
-    <script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        query,
+        orderBy,
+        limit
+      } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
       // =========================================================================
-      // PANELVERSE CONTENT MANAGER (PRIVATE DEVELOPER-ONLY WORKFLOW)
-      // -------------------------------------------------------------------------
-      // How to add a new series or chapter in 30 seconds on GitHub:
-      // 1. Update TELEGRAM_CHANNEL_URL below with your real Telegram channel URL.
-      // 2. To add a new chapter: push or unshift a new object into that series'
-      //    `chapters` array: { num: 10, title: "Chapter Name", date: "Today", tgUrl: "https://t.me/YOUR_CHANNEL/10" }
-      // 3. To add a new series: copy one object inside SERIES_DATA and change
-      //    `id`, `title`, `author`, `genres`, `synopsis`, `coverUrl`, and `chapters`.
-      //    Leave `coverUrl` / `bannerUrl` empty ("") to use automatic bespoke SVG art.
+      // SINGLE SOURCE OF TRUTH — PASTE YOUR FIREBASE CONFIG ONCE HERE
+      // (Use the exact same Firebase project as your private admin.html)
       // =========================================================================
+      const firebaseConfig = {
+        apiKey: "AIzaSyCW-p9LPzkM8DqsOUT6uxUph2pou3bMt8Y",
+        authDomain: "manga-hinglish.firebaseapp.com",
+        projectId: "manga-hinglish",
+        storageBucket: "manga-hinglish.firebasestorage.app",
+        messagingSenderId: "82655349641",
+        appId: "1:82655349641:web:5d949f3fecdc0df7c06f58",
+        measurementId: "G-PF23HQRKFD"
+      };
 
       const TELEGRAM_CHANNEL_URL = "https://t.me/+HhpJJKCYXOY5MWVl";
-
-      const GENRES = ["All", "Saved", "Action", "Romance", "Drama", "Fantasy", "Mature", "Mystery"];
-
-      const SERIES_DATA = [
-        {
-          id: "ashen-sovereign",
-          title: "Ashen Sovereign",
-          altTitle: "잿빛 군주",
-          author: "Kaelen Yoon",
-          status: "Ongoing",
-          rating: "4.9",
-          views: "482K",
-          genres: ["Action", "Fantasy", "Drama"],
-          coverUrl: "",
-          bannerUrl: "",
-          synopsis:
-            "After the Seventh Citadel collapses into ember-choked ruins, disgraced swordsman Rayen Calder inherits a fractured crown that remembers every duel fought by its past bearers. Hunted by the High Conclave, he must unite rival border clans before the winter eclipse seals the realm.",
-          featured: true,
-          theme: {
-            primary: "#ef4444",
-            secondary: "#7f1d1d",
-            glow: "#f97316",
-            motif: "blade"
-          },
-          // Replace each `tgUrl` below with your real Telegram chapter post link (e.g., https://t.me/c/123456789/12)
-          chapters: [
-            { num: 9, title: "Throne of Cinders", date: "2h ago", tgUrl: "https://t.me/YOUR_CHANNEL/109" /* Paste Ch. 9 Telegram post link */ },
-            { num: 8, title: "Oath Under Iron Rain", date: "3d ago", tgUrl: "https://t.me/YOUR_CHANNEL/108" /* Paste Ch. 8 Telegram post link */ },
-            { num: 7, title: "The Red Bastion", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/107" /* Paste Ch. 7 Telegram post link */ },
-            { num: 6, title: "Ashes of the Northern Gate", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/106" /* Paste Ch. 6 Telegram post link */ },
-            { num: 5, title: "Echoes in Obsidian", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/105" /* Paste Ch. 5 Telegram post link */ },
-            { num: 4, title: "A Pact Sealed in Frost", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/104" /* Paste Ch. 4 Telegram post link */ },
-            { num: 3, title: "Steel and Ember", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/103" /* Paste Ch. 3 Telegram post link */ },
-            { num: 2, title: "The Shattered Banner", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/102" /* Paste Ch. 2 Telegram post link */ },
-            { num: 1, title: "Fall of the Seventh Spire", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/101" /* Paste Ch. 1 Telegram post link */ }
-          ]
-        },
-        {
-          id: "velvet-and-thorns",
-          title: "Velvet & Thorns",
-          altTitle: "벨벳과 가시",
-          author: "Sora Takahashi",
-          status: "Ongoing",
-          rating: "4.8",
-          views: "315K",
-          genres: ["Romance", "Drama", "Mature"],
-          coverUrl: "",
-          bannerUrl: "",
-          synopsis:
-            "Inside a prestigious botanical conservatory masking old-money rivalries, archivist Claire Vance enters a calculated engagement with cold-eyed heir Julian Arden. What starts as a fragile contract to protect her family's estate turns into a maze of whispered loyalties and unspoken devotion.",
-          featured: false,
-          theme: {
-            primary: "#f43f5e",
-            secondary: "#4c0519",
-            glow: "#fb7185",
-            motif: "rose"
-          },
-          // Replace each `tgUrl` below with your real Telegram chapter post link
-          chapters: [
-            { num: 8, title: "Midnight Conservatory", date: "5h ago", tgUrl: "https://t.me/YOUR_CHANNEL/208" /* Paste Ch. 8 Telegram post link */ },
-            { num: 7, title: "Glasshouse Promises", date: "4d ago", tgUrl: "https://t.me/YOUR_CHANNEL/207" /* Paste Ch. 7 Telegram post link */ },
-            { num: 6, title: "The Crimson Ribbon", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/206" /* Paste Ch. 6 Telegram post link */ },
-            { num: 5, title: "Letters Never Sent", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/205" /* Paste Ch. 5 Telegram post link */ },
-            { num: 4, title: "Winter Waltz", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/204" /* Paste Ch. 4 Telegram post link */ },
-            { num: 3, title: "A Fragile Truce", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/203" /* Paste Ch. 3 Telegram post link */ },
-            { num: 2, title: "The Heir's Ledger", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/202" /* Paste Ch. 2 Telegram post link */ },
-            { num: 1, title: "Thorns at Dusk", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/201" /* Paste Ch. 1 Telegram post link */ }
-          ]
-        },
-        {
-          id: "glass-meridian",
-          title: "Glass Meridian",
-          altTitle: "유리 자오선",
-          author: "Min-jun Park",
-          status: "Ongoing",
-          rating: "4.7",
-          views: "198K",
-          genres: ["Mystery", "Drama", "Action"],
-          coverUrl: "",
-          bannerUrl: "",
-          synopsis:
-            "When an entire express train vanishes between coastal stations in heavy fog, forensic cartographer Seo-yeon Han uncovers a subterranean rail network erased from every civic blueprint. Every clue drags her closer to a syndicate rewriting the city's memory.",
-          featured: false,
-          theme: {
-            primary: "#38bdf8",
-            secondary: "#0c4a6e",
-            glow: "#f97316",
-            motif: "prism"
-          },
-          // Replace each `tgUrl` below with your real Telegram chapter post link
-          chapters: [
-            { num: 7, title: "Platform Zero", date: "1d ago", tgUrl: "https://t.me/YOUR_CHANNEL/307" /* Paste Ch. 7 Telegram post link */ },
-            { num: 6, title: "The Missing Blueprint", date: "6d ago", tgUrl: "https://t.me/YOUR_CHANNEL/306" /* Paste Ch. 6 Telegram post link */ },
-            { num: 5, title: "Signal in the Fog", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/305" /* Paste Ch. 5 Telegram post link */ },
-            { num: 4, title: "Subway 14", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/304" /* Paste Ch. 4 Telegram post link */ },
-            { num: 3, title: "Broken Compass", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/303" /* Paste Ch. 3 Telegram post link */ },
-            { num: 2, title: "Static on Line Three", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/302" /* Paste Ch. 2 Telegram post link */ },
-            { num: 1, title: "The 11:42 Departure", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/301" /* Paste Ch. 1 Telegram post link */ }
-          ]
-        },
-        {
-          id: "starlight-atelier",
-          title: "Starlight Atelier",
-          altTitle: "별빛 아틀리에",
-          author: "Hana Nishimura",
-          status: "Completed",
-          rating: "4.9",
-          views: "640K",
-          genres: ["Romance", "Fantasy", "Mystery"],
-          coverUrl: "",
-          bannerUrl: "",
-          synopsis:
-            "In a lantern-lit clockwork capital where celestial glassmakers trap constellations inside pocket astrolabes, apprentice artisan Mira signs on with an enigmatic master craftsman. Together they decode a century-old sky chart before the final comet passes.",
-          featured: false,
-          theme: {
-            primary: "#f97316",
-            secondary: "#431407",
-            glow: "#fbbf24",
-            motif: "astrolabe"
-          },
-          // Replace each `tgUrl` below with your real Telegram chapter post link
-          chapters: [
-            { num: 10, title: "Final Constellation (End)", date: "2d ago", tgUrl: "https://t.me/YOUR_CHANNEL/410" /* Paste Ch. 10 Telegram post link */ },
-            { num: 9, title: "Comet Over Belltower", date: "1w ago", tgUrl: "https://t.me/YOUR_CHANNEL/409" /* Paste Ch. 9 Telegram post link */ },
-            { num: 8, title: "Lanterns on the Canal", date: "2w ago", tgUrl: "https://t.me/YOUR_CHANNEL/408" /* Paste Ch. 8 Telegram post link */ },
-            { num: 7, title: "The Clockmaker's Secret", date: "3w ago", tgUrl: "https://t.me/YOUR_CHANNEL/407" /* Paste Ch. 7 Telegram post link */ },
-            { num: 6, title: "Silver Filigree", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/406" /* Paste Ch. 6 Telegram post link */ },
-            { num: 5, title: "Eclipse in the Workshop", date: "1m ago", tgUrl: "https://t.me/YOUR_CHANNEL/405" /* Paste Ch. 5 Telegram post link */ },
-            { num: 4, title: "Borrowed Starlight", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/404" /* Paste Ch. 4 Telegram post link */ },
-            { num: 3, title: "The Brass Astrolabe", date: "2m ago", tgUrl: "https://t.me/YOUR_CHANNEL/403" /* Paste Ch. 3 Telegram post link */ },
-            { num: 2, title: "Apprentice's Oath", date: "3m ago", tgUrl: "https://t.me/YOUR_CHANNEL/402" /* Paste Ch. 2 Telegram post link */ },
-            { num: 1, title: "Doorway of Glass", date: "3m ago", tgUrl: "https://t.me/YOUR_CHANNEL/401" /* Paste Ch. 1 Telegram post link */ }
-          ]
-        }
-      ];
+      const SITE_NAME = "Manga Hinglish";
 
       // =========================================================================
-      // PURE CATALOG & STATE HELPERS
+      // PURE DATA, VALIDATION & FORMATTING HELPERS
       // =========================================================================
 
-      const STORAGE_KEY_READ = "panelverse_read_chapters_v1";
-      const STORAGE_KEY_LAST = "panelverse_last_read_v1";
-      const STORAGE_KEY_BOOKMARKS = "panelverse_bookmarks_v1";
+      const STORAGE_KEY_READ = "mangahinglish_read_chapters_v1";
+      const STORAGE_KEY_LAST = "mangahinglish_last_read_v1";
+      const STORAGE_KEY_BOOKMARKS = "mangahinglish_bookmarks_v1";
+      const STATUS_FILTERS = ["All", "Ongoing", "Completed", "Hiatus", "Dropped"];
+      const SERIES_QUERY_LIMIT = 100;
+      const CHAPTER_QUERY_LIMIT = 500;
+      const RING_CIRCUMFERENCE = 113.1;
+      const AD_GATE_DURATION_MS = 6000;
+      const HERO_AUTOPLAY_MS = 6500;
+
+      function isFirebaseConfigPlaceholder(config) {
+        if (!config || typeof config !== "object") return true;
+        const apiKey = String(config.apiKey || "").trim();
+        const projectId = String(config.projectId || "").trim();
+        if (!apiKey || !projectId) return true;
+        return /^YOUR_/i.test(apiKey) || /^YOUR_/i.test(projectId);
+      }
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -2157,23 +2240,187 @@
           .replace(/'/g, "&#39;");
       }
 
-      function isRecentChapter(dateStr) {
-        return /\b(today|now|\d+h\s+ago|1d\s+ago)\b/i.test(String(dateStr || ""));
+      function sanitizeHttpUrl(rawUrl) {
+        const value = String(rawUrl ?? "").trim();
+        if (!value) return "";
+        // Reject markdown links like [url](url), whitespace, quotes, or brackets
+        if (/[\s<>"'`\[\]]/.test(value) || value.includes("](")) return "";
+        try {
+          const parsed = new URL(value);
+          if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+            return "";
+          }
+          return parsed.href;
+        } catch {
+          return "";
+        }
       }
 
-      function filterSeriesList(seriesList, query, activeGenre, bookmarkedMap = {}) {
-        const q = String(query || "").trim().toLowerCase();
-        const genre = String(activeGenre || "All");
+      function normalizeGenres(rawGenre) {
+        const list = Array.isArray(rawGenre)
+          ? rawGenre
+          : typeof rawGenre === "string"
+            ? rawGenre.split(",")
+            : [];
+        const seen = new Set();
+        const result = [];
+        for (const entry of list) {
+          const clean = String(entry ?? "").trim();
+          if (!clean) continue;
+          const key = clean.toLowerCase();
+          if (seen.has(key)) continue;
+          seen.add(key);
+          result.push(clean);
+        }
+        return result;
+      }
 
-        return seriesList.filter((item) => {
+      function normalizeStatus(rawStatus) {
+        const clean = String(rawStatus ?? "").trim().toLowerCase();
+        if (clean === "completed") return "Completed";
+        if (clean === "hiatus") return "Hiatus";
+        if (clean === "dropped") return "Dropped";
+        return "Ongoing";
+      }
+
+      function getStatusBadgeClass(status) {
+        const lower = String(status || "").toLowerCase();
+        if (lower === "completed") return "completed";
+        if (lower === "hiatus") return "hiatus";
+        if (lower === "dropped") return "dropped";
+        return "ongoing";
+      }
+
+      function timestampToMs(val) {
+        if (!val) return 0;
+        if (typeof val === "number" && Number.isFinite(val)) return val;
+        if (typeof val === "object") {
+          if (typeof val.toMillis === "function") return val.toMillis();
+          if (typeof val.toDate === "function") return val.toDate().getTime();
+          if (typeof val.seconds === "number") return val.seconds * 1000;
+        }
+        if (typeof val === "string") {
+          const parsed = Date.parse(val);
+          return Number.isNaN(parsed) ? 0 : parsed;
+        }
+        return 0;
+      }
+
+      function formatDisplayDate(val) {
+        if (!val) return "";
+        if (typeof val === "string") {
+          const trimmed = val.trim();
+          if (!trimmed) return "";
+          const ms = Date.parse(trimmed);
+          if (Number.isNaN(ms)) return trimmed;
+          return formatRelativeFromMs(ms);
+        }
+        const ms = timestampToMs(val);
+        return ms > 0 ? formatRelativeFromMs(ms) : "";
+      }
+
+      function formatRelativeFromMs(ms) {
+        if (!ms) return "";
+        const diffMs = Date.now() - ms;
+        if (diffMs < 0) {
+          return new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        }
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return "Just now";
+        if (mins < 60) return `${mins}m ago`;
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return `${hours}h ago`;
+        const days = Math.floor(hours / 24);
+        if (days === 1) return "1d ago";
+        if (days < 7) return `${days}d ago`;
+        const sameYear = new Date(ms).getFullYear() === new Date().getFullYear();
+        return new Date(ms).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          ...(sameYear ? {} : { year: "numeric" })
+        });
+      }
+
+      function isRecentChapter(dateVal) {
+        const ms = timestampToMs(dateVal);
+        if (ms > 0) {
+          return Date.now() - ms <= 48 * 60 * 60 * 1000;
+        }
+        return /\b(just now|today|now|\d+m\s+ago|\d+h\s+ago|1d\s+ago)\b/i.test(String(dateVal || ""));
+      }
+
+      function mapSeriesDoc(docId, data) {
+        const safeData = data && typeof data === "object" ? data : {};
+        const id = String(safeData.id || docId || "").trim();
+        const coverUrl = sanitizeHttpUrl(safeData.coverUrl);
+        const bannerUrl = sanitizeHttpUrl(safeData.bannerUrl);
+        return {
+          id,
+          title: String(safeData.title || id || "Untitled Series").trim(),
+          altTitle: String(safeData.altTitle || "").trim(),
+          author: String(safeData.author || "").trim(),
+          coverUrl,
+          bannerUrl,
+          status: normalizeStatus(safeData.status),
+          genres: normalizeGenres(safeData.genre),
+          description: String(safeData.description || "").trim(),
+          rating: safeData.rating !== undefined && safeData.rating !== null ? String(safeData.rating).trim() : "",
+          views: safeData.views !== undefined && safeData.views !== null ? String(safeData.views).trim() : "",
+          isFeatured: Boolean(safeData.isFeatured),
+          updatedAtMs: timestampToMs(safeData.updatedAt) || timestampToMs(safeData.createdAt),
+          createdAtMs: timestampToMs(safeData.createdAt)
+        };
+      }
+
+      function mapChapterDoc(docId, data) {
+        const safeData = data && typeof data === "object" ? data : {};
+        const chapterNo = Number(safeData.chapterNo);
+        if (!Number.isFinite(chapterNo)) return null;
+        const rawDate = safeData.uploadDate ?? safeData.createdAt ?? "";
+        return {
+          id: String(docId || chapterNo),
+          chapterNo,
+          title: String(safeData.title || "").trim(),
+          tgUrl: sanitizeHttpUrl(safeData.tgUrl),
+          uploadDateRaw: rawDate,
+          uploadDateText: formatDisplayDate(rawDate),
+          createdAtMs: timestampToMs(safeData.createdAt) || timestampToMs(rawDate)
+        };
+      }
+
+      function extractUniqueGenres(seriesList) {
+        const seen = new Set();
+        const genres = [];
+        for (const item of seriesList || []) {
+          for (const g of item.genres || []) {
+            const key = g.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            genres.push(g);
+          }
+        }
+        genres.sort((a, b) => a.localeCompare(b));
+        return ["All", "Saved", ...genres];
+      }
+
+      function filterSeriesList(seriesList, queryText, activeGenre, activeStatus = "All", bookmarkedMap = {}) {
+        const q = String(queryText || "").trim().toLowerCase();
+        const genre = String(activeGenre || "All");
+        const statusFilter = String(activeStatus || "All");
+
+        return (seriesList || []).filter((item) => {
+          const matchesStatus =
+            statusFilter === "All" || item.status.toLowerCase() === statusFilter.toLowerCase();
+          if (!matchesStatus) return false;
+
           const matchesGenre =
             genre === "All" ||
             (genre === "Saved"
               ? Boolean(bookmarkedMap && bookmarkedMap[item.id])
               : Array.isArray(item.genres) &&
                 item.genres.some((g) => g.toLowerCase() === genre.toLowerCase()));
-
           if (!matchesGenre) return false;
+
           if (!q) return true;
 
           const haystack = [
@@ -2192,107 +2439,87 @@
 
       function sortChapterList(chapters, order) {
         const copy = [...(chapters || [])];
-        copy.sort((a, b) => (order === "asc" ? a.num - b.num : b.num - a.num));
+        copy.sort((a, b) => (order === "asc" ? a.chapterNo - b.chapterNo : b.chapterNo - a.chapterNo));
         return copy;
       }
 
-      function filterChapterList(chapters, query, order) {
-        const q = String(query || "").trim().toLowerCase();
+      function filterChapterList(chapters, queryText, order) {
+        const q = String(queryText || "").trim().toLowerCase();
         const sorted = sortChapterList(chapters, order);
         if (!q) return sorted;
 
         return sorted.filter((ch) => {
-          const numText = String(ch.num);
-          const fullLabel = `chapter ${ch.num} ch. ${ch.num} ${ch.title || ""}`.toLowerCase();
+          const numText = String(ch.chapterNo);
+          const fullLabel = `chapter ${ch.chapterNo} ch. ${ch.chapterNo} ${ch.title || ""}`.toLowerCase();
           return numText.includes(q) || fullLabel.includes(q);
         });
       }
 
-      function getLatestChapter(series) {
-        const sorted = sortChapterList(series.chapters, "desc");
-        return sorted[0] || null;
-      }
-
-      function getFirstChapter(series) {
-        const sorted = sortChapterList(series.chapters, "asc");
-        return sorted[0] || null;
+      function formatChapterLabel(chapter) {
+        if (!chapter) return "";
+        return chapter.title ? `Chapter ${chapter.chapterNo} — ${chapter.title}` : `Chapter ${chapter.chapterNo}`;
       }
 
       function createPosterSvgDataUri(series, isBanner) {
-        const theme = series.theme || {
-          primary: "#ef4444",
-          secondary: "#3f0d12",
-          glow: "#f97316",
-          motif: "blade"
-        };
+        const status = series && series.status ? series.status.toLowerCase() : "ongoing";
+        const palette =
+          status === "completed"
+            ? { primary: "#38bdf8", secondary: "#0c4a6e", glow: "#7dd3fc" }
+            : status === "hiatus"
+              ? { primary: "#f59e0b", secondary: "#451a03", glow: "#fcd34d" }
+              : { primary: "#ef4444", secondary: "#450a0a", glow: "#f97316" };
         const width = isBanner ? 960 : 400;
         const height = isBanner ? 540 : 600;
-        const safeTitle = escapeHtml(series.title);
-        const safeAuthor = escapeHtml(series.author);
-
-        let motifSvg = "";
-        if (theme.motif === "blade") {
-          motifSvg = `
-            <circle cx="${width * 0.65}" cy="${height * 0.36}" r="${height * 0.22}" fill="${theme.primary}" opacity="0.18"/>
-            <circle cx="${width * 0.65}" cy="${height * 0.36}" r="${height * 0.16}" fill="none" stroke="${theme.glow}" stroke-width="2" opacity="0.65"/>
-            <path d="M${width * 0.52} ${height * 0.14} L${width * 0.57} ${height * 0.68} L${width * 0.5} ${height * 0.78} L${width * 0.45} ${height * 0.68} Z" fill="#f1f5f9" opacity="0.88"/>
-            <path d="M${width * 0.38} ${height * 0.67} L${width * 0.64} ${height * 0.67}" stroke="${theme.glow}" stroke-width="5" stroke-linecap="round"/>
-            <path d="M0 ${height * 0.72} L${width * 0.35} ${height * 0.56} L${width * 0.62} ${height * 0.75} L${width} ${height * 0.52} L${width} ${height} L0 ${height} Z" fill="#0b0d12" opacity="0.85"/>
-          `;
-        } else if (theme.motif === "rose") {
-          motifSvg = `
-            <path d="M${width * 0.25} ${height * 0.18} Q${width * 0.5} ${height * 0.04} ${width * 0.75} ${height * 0.18} L${width * 0.75} ${height * 0.85} L${width * 0.25} ${height * 0.85} Z" fill="none" stroke="${theme.primary}" stroke-width="2" opacity="0.45"/>
-            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.15}" fill="${theme.primary}" opacity="0.22"/>
-            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.09}" fill="none" stroke="${theme.glow}" stroke-width="2.5" opacity="0.8"/>
-            <path d="M${width * 0.5} ${height * 0.28} C${width * 0.66} ${height * 0.35}, ${width * 0.62} ${height * 0.56}, ${width * 0.5} ${height * 0.76} C${width * 0.38} ${height * 0.56}, ${width * 0.34} ${height * 0.35}, ${width * 0.5} ${height * 0.28} Z" fill="${theme.primary}" opacity="0.35"/>
-          `;
-        } else if (theme.motif === "prism") {
-          motifSvg = `
-            <polygon points="${width * 0.5},${height * 0.16} ${width * 0.78},${height * 0.58} ${width * 0.22},${height * 0.58}" fill="none" stroke="${theme.primary}" stroke-width="2.5" opacity="0.75"/>
-            <polygon points="${width * 0.5},${height * 0.24} ${width * 0.7},${height * 0.54} ${width * 0.3},${height * 0.54}" fill="${theme.primary}" opacity="0.18"/>
-            <line x1="0" y1="${height * 0.72}" x2="${width}" y2="${height * 0.46}" stroke="${theme.glow}" stroke-width="2" opacity="0.55"/>
-            <line x1="0" y1="${height * 0.78}" x2="${width}" y2="${height * 0.52}" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>
-          `;
-        } else {
-          motifSvg = `
-            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.22}" fill="none" stroke="${theme.primary}" stroke-width="2" opacity="0.65"/>
-            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.16}" fill="none" stroke="${theme.glow}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.75"/>
-            <circle cx="${width * 0.5}" cy="${height * 0.42}" r="${height * 0.06}" fill="${theme.glow}" opacity="0.85"/>
-            <circle cx="${width * 0.3}" cy="${height * 0.22}" r="3" fill="#f1f5f9" opacity="0.7"/>
-            <circle cx="${width * 0.74}" cy="${height * 0.26}" r="2.5" fill="#f1f5f9" opacity="0.7"/>
-            <circle cx="${width * 0.68}" cy="${height * 0.66}" r="3.5" fill="${theme.glow}" opacity="0.8"/>
-          `;
-        }
+        const safeTitle = escapeHtml((series && series.title) || SITE_NAME);
+        const safeStatus = escapeHtml((series && series.status) || "Catalog");
 
         const svg = `
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">
             <defs>
               <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#131722"/>
-                <stop offset="55%" stop-color="${theme.secondary}"/>
+                <stop offset="55%" stop-color="${palette.secondary}"/>
                 <stop offset="100%" stop-color="#0b0d12"/>
               </linearGradient>
-              <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-                <stop offset="0%" stop-color="${theme.primary}" stop-opacity="0.32"/>
+              <radialGradient id="glow" cx="55%" cy="38%" r="55%">
+                <stop offset="0%" stop-color="${palette.primary}" stop-opacity="0.32"/>
                 <stop offset="100%" stop-color="#0b0d12" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <rect width="${width}" height="${height}" fill="url(#bg)"/>
             <rect width="${width}" height="${height}" fill="url(#glow)"/>
             <rect x="14" y="14" width="${width - 28}" height="${height - 28}" rx="10" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-            <line x1="0" y1="${height * 0.64}" x2="${width}" y2="${height * 0.54}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            ${motifSvg}
+            <circle cx="${width * 0.52}" cy="${height * 0.4}" r="${height * 0.2}" fill="${palette.primary}" opacity="0.14"/>
+            <circle cx="${width * 0.52}" cy="${height * 0.4}" r="${height * 0.14}" fill="none" stroke="${palette.glow}" stroke-width="1.8" opacity="0.5"/>
+            <path d="M0 ${height * 0.72} L${width * 0.36} ${height * 0.56} L${width * 0.64} ${height * 0.74} L${width} ${height * 0.52} L${width} ${height} L0 ${height} Z" fill="#0b0d12" opacity="0.72"/>
             ${
               isBanner
                 ? ""
-                : `<rect x="0" y="${height - 96}" width="${width}" height="96" fill="rgba(11,13,18,0.65)"/>
-                   <text x="24" y="${height - 50}" fill="#f1f5f9" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="23" font-weight="800" opacity="0.96">${safeTitle}</text>
-                   <text x="24" y="${height - 24}" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">${safeAuthor}</text>`
+                : `<rect x="0" y="${height - 96}" width="${width}" height="96" fill="rgba(11,13,18,0.68)"/>
+                   <text x="24" y="${height - 50}" fill="#f1f5f9" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800">${safeTitle}</text>
+                   <text x="24" y="${height - 24}" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" font-weight="600">${safeStatus}</text>`
             }
           </svg>
         `.trim();
 
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+
+      // =========================================================================
+      // FIREBASE INITIALIZATION
+      // =========================================================================
+
+      const isConfigReady = !isFirebaseConfigPlaceholder(firebaseConfig);
+      let db = null;
+      let initError = null;
+
+      if (isConfigReady) {
+        try {
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+        } catch (err) {
+          initError = err;
+        }
       }
 
       // =========================================================================
@@ -2302,15 +2529,30 @@
       const appState = {
         view: "home",
         activeSeriesId: null,
+        seriesList: [],
+        seriesLoading: isConfigReady && !initError,
+        seriesError: !isConfigReady
+          ? "config"
+          : initError
+            ? "Unable to initialize Firebase. Please verify your firebaseConfig values."
+            : null,
+        chaptersCache: {},
+        chaptersLoadingId: null,
+        chaptersError: null,
+        heroIndex: 0,
+        heroTimerId: null,
+        heroPaused: false,
+        heroTouchStartX: null,
         searchQuery: "",
         activeGenre: "All",
+        activeStatus: "All",
         chapterQuery: "",
         chapterSort: "desc",
         readMap: loadJsonStorage(STORAGE_KEY_READ, {}),
         lastReadMap: loadJsonStorage(STORAGE_KEY_LAST, {}),
         bookmarksMap: loadJsonStorage(STORAGE_KEY_BOOKMARKS, {}),
         modalTimerId: null,
-        modalRemainingMs: 6000,
+        modalRemainingMs: AD_GATE_DURATION_MS,
         modalLastTick: 0,
         modalPaused: false,
         modalSecondsLeft: 6,
@@ -2335,25 +2577,31 @@
         }
       }
 
-      function chapterReadKey(seriesId, chapterNum) {
-        return `${seriesId}::${chapterNum}`;
+      function chapterReadKey(seriesId, chapterNo) {
+        return `${seriesId}::${chapterNo}`;
       }
 
-      function isChapterRead(seriesId, chapterNum) {
-        return Boolean(appState.readMap[chapterReadKey(seriesId, chapterNum)]);
+      function isChapterRead(seriesId, chapterNo) {
+        return Boolean(appState.readMap[chapterReadKey(seriesId, chapterNo)]);
       }
 
-      function markChapterAsRead(seriesId, chapterNum) {
-        appState.readMap[chapterReadKey(seriesId, chapterNum)] = true;
-        appState.lastReadMap[seriesId] = { num: chapterNum, ts: Date.now() };
+      function markChapterAsRead(seriesId, chapter) {
+        if (!chapter) return;
+        appState.readMap[chapterReadKey(seriesId, chapter.chapterNo)] = true;
+        appState.lastReadMap[seriesId] = {
+          chapterNo: chapter.chapterNo,
+          title: chapter.title || "",
+          tgUrl: sanitizeHttpUrl(chapter.tgUrl),
+          ts: Date.now()
+        };
         saveJsonStorage(STORAGE_KEY_READ, appState.readMap);
         saveJsonStorage(STORAGE_KEY_LAST, appState.lastReadMap);
       }
 
-      function getLastReadChapterNum(seriesId) {
+      function getLastReadChapterNo(seriesId) {
         const entry = appState.lastReadMap[seriesId];
         if (!entry) return null;
-        return typeof entry === "object" ? entry.num : entry;
+        return typeof entry === "object" ? entry.chapterNo ?? entry.num ?? null : entry;
       }
 
       function isSeriesBookmarked(seriesId) {
@@ -2383,6 +2631,8 @@
         homeView: document.getElementById("homeView"),
         detailView: document.getElementById("detailView"),
         heroContainer: document.getElementById("heroContainer"),
+        filtersNav: document.getElementById("filtersNav"),
+        statusRail: document.getElementById("statusRail"),
         genreRail: document.getElementById("genreRail"),
         continueReadingSection: document.getElementById("continueReadingSection"),
         continueReadingRail: document.getElementById("continueReadingRail"),
@@ -2400,26 +2650,219 @@
         modalTelegramJoinBtn: document.getElementById("modalTelegramJoinBtn")
       };
 
-      // Sync Telegram links
-      els.navTelegramLink.href = TELEGRAM_CHANNEL_URL;
-      els.footerTelegramLink.href = TELEGRAM_CHANNEL_URL;
-      els.modalTelegramJoinBtn.href = TELEGRAM_CHANNEL_URL;
+      const safeChannelUrl = sanitizeHttpUrl(TELEGRAM_CHANNEL_URL) || "#";
+      els.navTelegramLink.href = safeChannelUrl;
+      els.footerTelegramLink.href = safeChannelUrl;
+      els.modalTelegramJoinBtn.href = safeChannelUrl;
+
+      // Global safe image fallback handler (prevents inline JS injection via onerror attributes)
+      document.addEventListener(
+        "error",
+        (event) => {
+          const target = event.target;
+          if (!target || target.tagName !== "IMG") return;
+          const fallback = target.getAttribute("data-fallback-src");
+          if (fallback && target.getAttribute("src") !== fallback) {
+            target.removeAttribute("data-fallback-src");
+            target.setAttribute("src", fallback);
+          }
+        },
+        true
+      );
 
       // =========================================================================
-      // POSTER HELPER (REAL IMAGE WITH AUTOMATIC SVG FALLBACK)
+      // POSTER HELPER (SAFE IMAGE WITH AUTOMATIC SVG FALLBACK)
       // =========================================================================
 
       function renderPosterMarkup(series, isBanner, className, eager = false) {
         const fallbackUri = createPosterSvgDataUri(series, isBanner);
         const primarySrc = isBanner ? series.bannerUrl || series.coverUrl : series.coverUrl;
-        const altText = isBanner ? `${series.title} featured backdrop` : `${series.title} cover poster`;
+        const altText = isBanner ? `${series.title} featured banner` : `${series.title} cover poster`;
         const loadingAttr = eager ? "eager" : "lazy";
+        const decodingAttr = eager ? "sync" : "async";
 
         if (!primarySrc) {
-          return `<img class="${className}" src="${fallbackUri}" alt="${escapeHtml(altText)}" loading="${loadingAttr}" />`;
+          return `<img class="${className}" src="${fallbackUri}" alt="${escapeHtml(altText)}" loading="${loadingAttr}" decoding="${decodingAttr}" />`;
         }
 
-        return `<img class="${className}" src="${escapeHtml(primarySrc)}" alt="${escapeHtml(altText)}" referrerpolicy="no-referrer" loading="${loadingAttr}" onerror="this.onerror=null;this.src='${fallbackUri}'" />`;
+        return `<img class="${className}" src="${escapeHtml(primarySrc)}" data-fallback-src="${fallbackUri}" alt="${escapeHtml(altText)}" referrerpolicy="no-referrer" loading="${loadingAttr}" decoding="${decodingAttr}" />`;
+      }
+
+      // =========================================================================
+      // FIRESTORE DATA FETCHING
+      // =========================================================================
+
+      async function fetchAllSeries() {
+        if (!db) {
+          appState.seriesLoading = false;
+          renderHomeViews();
+          return;
+        }
+
+        appState.seriesLoading = true;
+        appState.seriesError = null;
+        renderHomeViews();
+
+        try {
+          let snapshot;
+          try {
+            const q = query(
+              collection(db, "series"),
+              orderBy("updatedAt", "desc"),
+              limit(SERIES_QUERY_LIMIT)
+            );
+            snapshot = await getDocs(q);
+          } catch (orderErr) {
+            // Fallback if documents are missing updatedAt or index is still building
+            const fallbackQ = query(collection(db, "series"), limit(SERIES_QUERY_LIMIT));
+            snapshot = await getDocs(fallbackQ);
+          }
+
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push(mapSeriesDoc(docSnap.id, docSnap.data()));
+          });
+          items.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+
+          appState.seriesList = items;
+          appState.heroIndex = 0;
+          appState.seriesError = null;
+        } catch (err) {
+          console.error("Firestore series load error:", err);
+          appState.seriesError = "Could not load series from Firestore. Please check your connection or security rules.";
+        } finally {
+          appState.seriesLoading = false;
+          if (appState.view === "detail" && appState.activeSeriesId) {
+            renderDetailView();
+          } else {
+            renderHomeViews();
+          }
+        }
+      }
+
+      async function ensureSeriesById(seriesId) {
+        const existing = appState.seriesList.find((s) => s.id === seriesId);
+        if (existing) return existing;
+        if (!db) return null;
+
+        try {
+          const snap = await getDoc(doc(db, "series", seriesId));
+          if (!snap.exists()) return null;
+          const mapped = mapSeriesDoc(snap.id, snap.data());
+          appState.seriesList.push(mapped);
+          return mapped;
+        } catch (err) {
+          console.error("Firestore single series load error:", err);
+          return null;
+        }
+      }
+
+      async function fetchChaptersForSeries(seriesId, forceRefresh = false) {
+        if (!db) {
+          appState.chaptersError = "Firebase is not configured yet.";
+          return [];
+        }
+        if (!forceRefresh && Array.isArray(appState.chaptersCache[seriesId])) {
+          appState.chaptersError = null;
+          return appState.chaptersCache[seriesId];
+        }
+
+        appState.chaptersLoadingId = seriesId;
+        appState.chaptersError = null;
+        if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
+          renderDetailView();
+        }
+
+        try {
+          const colRef = collection(db, "series", seriesId, "chapters");
+          let snapshot;
+          try {
+            const q = query(colRef, orderBy("chapterNo", "desc"), limit(CHAPTER_QUERY_LIMIT));
+            snapshot = await getDocs(q);
+          } catch (orderErr) {
+            const fallbackQ = query(colRef, limit(CHAPTER_QUERY_LIMIT));
+            snapshot = await getDocs(fallbackQ);
+          }
+
+          const chapters = [];
+          snapshot.forEach((docSnap) => {
+            const mapped = mapChapterDoc(docSnap.id, docSnap.data());
+            if (mapped) chapters.push(mapped);
+          });
+          chapters.sort((a, b) => b.chapterNo - a.chapterNo);
+
+          appState.chaptersCache[seriesId] = chapters;
+          appState.chaptersError = null;
+          return chapters;
+        } catch (err) {
+          console.error("Firestore chapters load error:", err);
+          appState.chaptersError = "Could not load chapters from Firestore. Please try again.";
+          return [];
+        } finally {
+          if (appState.chaptersLoadingId === seriesId) {
+            appState.chaptersLoadingId = null;
+          }
+          if (appState.view === "detail" && appState.activeSeriesId === seriesId) {
+            renderDetailView();
+          }
+        }
+      }
+
+      // =========================================================================
+      // HERO SLIDER CONTROLS
+      // =========================================================================
+
+      function getFeaturedSeries() {
+        return appState.seriesList.filter((s) => s.isFeatured);
+      }
+
+      function stopHeroAutoplay() {
+        if (appState.heroTimerId !== null) {
+          window.clearInterval(appState.heroTimerId);
+          appState.heroTimerId = null;
+        }
+      }
+
+      function startHeroAutoplay() {
+        stopHeroAutoplay();
+        const featured = getFeaturedSeries();
+        if (featured.length <= 1 || appState.view !== "home") return;
+        const isFiltering =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
+        if (isFiltering) return;
+
+        appState.heroTimerId = window.setInterval(() => {
+          if (
+            appState.heroPaused ||
+            document.visibilityState !== "visible" ||
+            els.adGateModal.classList.contains("open") ||
+            els.heroContainer.classList.contains("view-hidden") ||
+            appState.view !== "home"
+          ) {
+            return;
+          }
+          setHeroSlide((appState.heroIndex + 1) % featured.length);
+        }, HERO_AUTOPLAY_MS);
+      }
+
+      function setHeroSlide(index) {
+        const featured = getFeaturedSeries();
+        if (featured.length === 0) return;
+        const safeIdx = ((index % featured.length) + featured.length) % featured.length;
+        appState.heroIndex = safeIdx;
+
+        const track = document.getElementById("heroSlidesTrack");
+        if (track) {
+          track.style.transform = `translateX(-${safeIdx * 100}%)`;
+        }
+        const dots = els.heroContainer.querySelectorAll(".hero-dot");
+        dots.forEach((dot, i) => {
+          const active = i === safeIdx;
+          dot.classList.toggle("active", active);
+          dot.setAttribute("aria-selected", active ? "true" : "false");
+        });
       }
 
       // =========================================================================
@@ -2427,112 +2870,248 @@
       // =========================================================================
 
       function updateHeroVisibility() {
-        const isFiltering = Boolean(appState.searchQuery.trim()) || appState.activeGenre !== "All";
+        const isFiltering =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
         els.heroContainer.classList.toggle("view-hidden", isFiltering);
       }
 
       function renderHero() {
+        stopHeroAutoplay();
         updateHeroVisibility();
-        const featuredSeries = SERIES_DATA.find((s) => s.featured) || SERIES_DATA[0];
-        if (!featuredSeries) {
+
+        if (appState.seriesLoading) {
+          els.heroContainer.innerHTML = `<div class="skeleton skeleton-hero" aria-label="Loading featured series"></div>`;
+          return;
+        }
+
+        if (appState.seriesError) {
           els.heroContainer.innerHTML = "";
           return;
         }
 
-        const latestCh = getLatestChapter(featuredSeries);
-        const statusClass = featuredSeries.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+        const featuredList = getFeaturedSeries();
+        if (featuredList.length === 0) {
+          els.heroContainer.innerHTML = "";
+          return;
+        }
 
+        if (appState.heroIndex >= featuredList.length) {
+          appState.heroIndex = 0;
+        }
+
+        const slidesHtml = featuredList
+          .map((series, idx) => {
+            const statusClass = getStatusBadgeClass(series.status);
+            const updatedLabel = formatRelativeFromMs(series.updatedAtMs);
+            return `
+              <article
+                class="hero-card"
+                aria-roledescription="slide"
+                aria-label="Slide ${idx + 1} of ${featuredList.length}: ${escapeHtml(series.title)}"
+              >
+                <div class="hero-backdrop" aria-hidden="true">
+                  ${renderPosterMarkup(series, true, "", idx === 0)}
+                </div>
+                <div class="hero-scrim" aria-hidden="true"></div>
+
+                <div class="hero-content">
+                  <div class="hero-kicker-row">
+                    <span class="hero-featured-tag">Featured</span>
+                    ${
+                      series.rating
+                        ? `<span class="rating-badge tabular-nums" aria-label="Rating ${escapeHtml(series.rating)} out of 5">&#9733; ${escapeHtml(series.rating)}</span>`
+                        : ""
+                    }
+                    <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
+                  </div>
+
+                  <h1 class="hero-title">${escapeHtml(series.title)}</h1>
+
+                  ${
+                    series.author || series.views || updatedLabel
+                      ? `<div class="hero-meta-line">
+                          ${series.author ? `<span>${escapeHtml(series.author)}</span>` : ""}
+                          ${series.author && updatedLabel ? `<span aria-hidden="true">&middot;</span>` : ""}
+                          ${updatedLabel ? `<span class="tabular-nums">Updated ${escapeHtml(updatedLabel)}</span>` : ""}
+                          ${series.views ? `<span aria-hidden="true">&middot;</span><span class="tabular-nums">${escapeHtml(series.views)} views</span>` : ""}
+                        </div>`
+                      : ""
+                  }
+
+                  ${
+                    series.genres.length > 0
+                      ? `<div class="hero-genres">${series.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}</div>`
+                      : ""
+                  }
+
+                  ${series.description ? `<p class="hero-synopsis">${escapeHtml(series.description)}</p>` : ""}
+
+                  <div class="hero-actions">
+                    <button
+                      type="button"
+                      class="btn-primary"
+                      data-action="open-series"
+                      data-series-id="${escapeHtml(series.id)}"
+                    >
+                      Read Now
+                    </button>
+                  </div>
+                </div>
+
+                <div class="hero-poster-wrap">
+                  <div class="hero-poster-frame">
+                    ${renderPosterMarkup(series, false, "poster-media", idx === 0)}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        const showControls = featuredList.length > 1;
         els.heroContainer.innerHTML = `
-          <article class="hero-card" aria-label="Featured Series: ${escapeHtml(featuredSeries.title)}">
-            <div class="hero-backdrop" aria-hidden="true">
-              ${renderPosterMarkup(featuredSeries, true, "", true)}
+          <div class="hero-slider ${showControls ? "has-controls" : ""}" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Featured Series">
+            <div class="hero-slides-track" id="heroSlidesTrack" style="transform: translateX(-${appState.heroIndex * 100}%)">
+              ${slidesHtml}
             </div>
-            <div class="hero-scrim" aria-hidden="true"></div>
-
-            <div class="hero-content">
-              <div class="hero-kicker-row">
-                <span class="hero-featured-tag">Featured</span>
-                <span class="rating-badge tabular-nums" aria-label="Rating ${escapeHtml(featuredSeries.rating)} out of 5">
-                  &#9733; ${escapeHtml(featuredSeries.rating)}
-                </span>
-                <span class="status-badge ${statusClass}">${escapeHtml(featuredSeries.status)}</span>
-              </div>
-
-              <h1 class="hero-title">${escapeHtml(featuredSeries.title)}</h1>
-
-              <div class="hero-meta-line">
-                <span>${escapeHtml(featuredSeries.author)}</span>
-                <span aria-hidden="true">&middot;</span>
-                <span class="tabular-nums">${escapeHtml(featuredSeries.views)} views</span>
-                ${
-                  latestCh
-                    ? `<span aria-hidden="true">&middot;</span><span class="tabular-nums">Ch. ${latestCh.num} (${escapeHtml(latestCh.date)})</span>`
-                    : ""
-                }
-              </div>
-
-              <div class="hero-genres">
-                ${featuredSeries.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
-              </div>
-
-              <p class="hero-synopsis">${escapeHtml(featuredSeries.synopsis)}</p>
-
-              <div class="hero-actions">
-                ${
-                  latestCh
-                    ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(featuredSeries.id)}" data-chapter-num="${latestCh.num}">
-                        Read Latest (Ch. ${latestCh.num})
-                      </button>`
-                    : ""
-                }
-                <button type="button" class="btn-secondary" data-action="open-series" data-series-id="${escapeHtml(featuredSeries.id)}">
-                  View All Chapters
-                </button>
-              </div>
-            </div>
-
-            <div class="hero-poster-wrap">
-              <div class="hero-poster-frame">
-                ${renderPosterMarkup(featuredSeries, false, "poster-media", true)}
-              </div>
-            </div>
-          </article>
+            ${
+              showControls
+                ? `
+                  <button type="button" class="hero-nav-btn hero-nav-prev" data-action="hero-prev" aria-label="Previous featured series">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hero-nav-btn hero-nav-next" data-action="hero-next" aria-label="Next featured series">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <div class="hero-dots" role="tablist" aria-label="Select featured slide">
+                    ${featuredList
+                      .map(
+                        (s, idx) => `
+                          <button
+                            type="button"
+                            role="tab"
+                            class="hero-dot ${idx === appState.heroIndex ? "active" : ""}"
+                            data-action="hero-dot"
+                            data-slide-index="${idx}"
+                            aria-selected="${idx === appState.heroIndex ? "true" : "false"}"
+                            aria-label="Show ${escapeHtml(s.title)}"
+                          ></button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                `
+                : ""
+            }
+          </div>
         `;
+
+        const sliderEl = document.getElementById("heroSlider");
+        if (sliderEl && showControls) {
+          sliderEl.addEventListener("mouseenter", () => {
+            appState.heroPaused = true;
+          });
+          sliderEl.addEventListener("mouseleave", () => {
+            appState.heroPaused = false;
+          });
+          sliderEl.addEventListener("focusin", () => {
+            appState.heroPaused = true;
+          });
+          sliderEl.addEventListener("focusout", () => {
+            appState.heroPaused = false;
+          });
+          sliderEl.addEventListener(
+            "touchstart",
+            (event) => {
+              appState.heroTouchStartX = event.touches[0].clientX;
+            },
+            { passive: true }
+          );
+          sliderEl.addEventListener(
+            "touchend",
+            (event) => {
+              if (appState.heroTouchStartX === null) return;
+              const deltaX = event.changedTouches[0].clientX - appState.heroTouchStartX;
+              appState.heroTouchStartX = null;
+              if (Math.abs(deltaX) > 48) {
+                setHeroSlide(appState.heroIndex + (deltaX < 0 ? 1 : -1));
+                startHeroAutoplay();
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        startHeroAutoplay();
       }
 
-      function renderGenres() {
-        els.genreRail.innerHTML = GENRES.map((genre) => {
-          const isActive = appState.activeGenre === genre;
+      function renderStatusFilters() {
+        els.statusRail.innerHTML = STATUS_FILTERS.map((status) => {
+          const isActive = appState.activeStatus === status;
+          const label = status === "All" ? "All Status" : status;
           return `
             <button
               type="button"
-              class="genre-chip ${isActive ? "active" : ""}"
-              data-action="select-genre"
-              data-genre="${escapeHtml(genre)}"
+              class="genre-chip status-chip ${isActive ? "active" : ""}"
+              data-action="select-status"
+              data-status="${escapeHtml(status)}"
               aria-pressed="${isActive ? "true" : "false"}"
             >
-              ${escapeHtml(genre)}
+              ${escapeHtml(label)}
             </button>
           `;
         }).join("");
       }
 
+      function renderGenres() {
+        const genres = extractUniqueGenres(appState.seriesList);
+        if (!genres.includes(appState.activeGenre)) {
+          appState.activeGenre = "All";
+        }
+        els.genreRail.innerHTML = genres
+          .map((genre) => {
+            const isActive = appState.activeGenre === genre;
+            return `
+              <button
+                type="button"
+                class="genre-chip ${isActive ? "active" : ""}"
+                data-action="select-genre"
+                data-genre="${escapeHtml(genre)}"
+                aria-pressed="${isActive ? "true" : "false"}"
+              >
+                ${escapeHtml(genre)}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
       function renderContinueReading() {
-        const isFiltering = Boolean(appState.searchQuery.trim()) || appState.activeGenre !== "All";
+        const isFiltering =
+          Boolean(appState.searchQuery.trim()) ||
+          appState.activeGenre !== "All" ||
+          appState.activeStatus !== "All";
         const entries = Object.entries(appState.lastReadMap || {})
           .map(([seriesId, rawVal]) => {
-            const series = SERIES_DATA.find((s) => s.id === seriesId);
-            if (!series) return null;
-            const num = typeof rawVal === "object" && rawVal !== null ? Number(rawVal.num) : Number(rawVal);
-            const ts = typeof rawVal === "object" && rawVal !== null ? Number(rawVal.ts || 0) : 0;
-            const chapter = series.chapters.find((c) => Number(c.num) === num);
-            if (!chapter) return null;
-            return { series, chapter, ts };
+            const series = appState.seriesList.find((s) => s.id === seriesId);
+            if (!series || typeof rawVal !== "object" || rawVal === null) return null;
+            const chapterNo = Number(rawVal.chapterNo ?? rawVal.num);
+            if (!Number.isFinite(chapterNo)) return null;
+            const tgUrl = sanitizeHttpUrl(rawVal.tgUrl);
+            const title = String(rawVal.title || "").trim();
+            const ts = Number(rawVal.ts || 0);
+            return { series, chapterNo, title, tgUrl, ts };
           })
           .filter(Boolean)
           .sort((a, b) => b.ts - a.ts);
 
-        if (isFiltering || entries.length === 0) {
+        if (isFiltering || entries.length === 0 || appState.seriesLoading || appState.seriesError) {
           els.continueReadingSection.classList.add("view-hidden");
           els.continueReadingRail.innerHTML = "";
           return;
@@ -2540,24 +3119,39 @@
 
         els.continueReadingSection.classList.remove("view-hidden");
         els.continueReadingRail.innerHTML = entries
-          .map(({ series, chapter }) => `
+          .map(({ series, chapterNo }) => `
             <button
               type="button"
               class="continue-card"
-              data-action="read-chapter"
+              data-action="open-series"
               data-series-id="${escapeHtml(series.id)}"
-              data-chapter-num="${chapter.num}"
-              aria-label="Resume ${escapeHtml(series.title)} Chapter ${chapter.num}"
+              aria-label="Resume ${escapeHtml(series.title)} from Chapter ${chapterNo}"
             >
               <div class="continue-thumb">
                 ${renderPosterMarkup(series, false, "poster-media")}
               </div>
               <div class="continue-meta">
                 <div class="continue-title">${escapeHtml(series.title)}</div>
-                <div class="continue-resume tabular-nums">Resume Ch. ${chapter.num} &#8594;</div>
+                <div class="continue-resume tabular-nums">Last read: Ch. ${chapterNo} &#8594;</div>
               </div>
             </button>
           `)
+          .join("");
+      }
+
+      function renderSkeletonCards(count = 8) {
+        return Array.from({ length: count })
+          .map(
+            () => `
+              <div class="skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-poster"></div>
+                <div class="skeleton-body">
+                  <div class="skeleton skeleton-line"></div>
+                  <div class="skeleton skeleton-line short"></div>
+                </div>
+              </div>
+            `
+          )
           .join("");
       }
 
@@ -2565,26 +3159,74 @@
         updateHeroVisibility();
         renderContinueReading();
 
+        if (appState.seriesLoading) {
+          els.catalogCount.textContent = "Loading...";
+          els.catalogGrid.innerHTML = renderSkeletonCards(8);
+          return;
+        }
+
+        if (appState.seriesError === "config") {
+          els.catalogCount.textContent = "";
+          els.catalogGrid.innerHTML = `
+            <div class="empty-state is-error">
+              <h3>Connect Your Firebase Project</h3>
+              <p>
+                Paste your Firebase project credentials into the <code>firebaseConfig</code> object at the top of the
+                module script in <code>index.html</code> to load live series and chapters from Firestore.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        if (appState.seriesError) {
+          els.catalogCount.textContent = "";
+          els.catalogGrid.innerHTML = `
+            <div class="empty-state is-error">
+              <h3>Unable to Load Catalog</h3>
+              <p>${escapeHtml(appState.seriesError)}</p>
+              <button type="button" class="btn-secondary" data-action="retry-series">Retry</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (appState.seriesList.length === 0) {
+          els.catalogCount.textContent = "0 Series";
+          els.catalogGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>No series published yet</h3>
+              <p>New manhwa and manga series will appear here automatically as soon as they are added to Firestore.</p>
+            </div>
+          `;
+          return;
+        }
+
         const filtered = filterSeriesList(
-          SERIES_DATA,
+          appState.seriesList,
           appState.searchQuery,
           appState.activeGenre,
+          appState.activeStatus,
           appState.bookmarksMap
         );
+
         els.catalogCount.textContent =
-          filtered.length === SERIES_DATA.length
+          filtered.length === appState.seriesList.length
             ? `${filtered.length} Series`
-            : `${filtered.length} of ${SERIES_DATA.length} Series`;
+            : `${filtered.length} of ${appState.seriesList.length} Series`;
 
         if (filtered.length === 0) {
-          const isSavedEmpty = appState.activeGenre === "Saved" && !appState.searchQuery.trim();
+          const isSavedEmpty =
+            appState.activeGenre === "Saved" &&
+            appState.activeStatus === "All" &&
+            !appState.searchQuery.trim();
           els.catalogGrid.innerHTML = `
             <div class="empty-state">
               <h3>${isSavedEmpty ? "No saved series yet" : "No matching series found"}</h3>
               <p>${
                 isSavedEmpty
                   ? "Open any series and tap Save to bookmark it here for quick reading."
-                  : "Try clearing your search query or switching back to all genres."
+                  : "Try clearing your search query or switching back to all statuses and genres."
               }</p>
               <button type="button" class="btn-secondary" data-action="reset-filters">${
                 isSavedEmpty ? "Browse All Series" : "Reset Filters"
@@ -2596,8 +3238,10 @@
 
         els.catalogGrid.innerHTML = filtered
           .map((series, index) => {
-            const topChapters = sortChapterList(series.chapters, "desc").slice(0, 2);
-            const statusClass = series.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+            const statusClass = getStatusBadgeClass(series.status);
+            const updatedText = formatRelativeFromMs(series.updatedAtMs);
+            const genreText = series.genres.slice(0, 2).join(" · ");
+
             const cardHtml = `
               <article class="series-card" data-series-id="${escapeHtml(series.id)}">
                 <button
@@ -2605,13 +3249,17 @@
                   class="card-cover-btn"
                   data-action="open-series"
                   data-series-id="${escapeHtml(series.id)}"
-                  aria-label="Open ${escapeHtml(series.title)} details"
+                  aria-label="Open ${escapeHtml(series.title)} chapters"
                 >
                   ${renderPosterMarkup(series, false, "poster-media")}
                   <div class="card-cover-overlay" aria-hidden="true"></div>
                   <div class="card-top-badges">
                     <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
-                    <span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>
+                    ${
+                      series.rating
+                        ? `<span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>`
+                        : ""
+                    }
                   </div>
                 </button>
 
@@ -2623,36 +3271,20 @@
                     data-series-id="${escapeHtml(series.id)}"
                   >
                     <h3 class="card-title">${escapeHtml(series.title)}</h3>
-                    <div class="card-submeta">${escapeHtml(series.genres.slice(0, 2).join(" · "))}</div>
+                    ${genreText ? `<div class="card-submeta">${escapeHtml(genreText)}</div>` : ""}
                   </button>
 
-                  <div class="card-chapters">
-                    ${topChapters
-                      .map((ch) => {
-                        const read = isChapterRead(series.id, ch.num);
-                        const isNew = !read && isRecentChapter(ch.date);
-                        return `
-                          <button
-                            type="button"
-                            class="chapter-chip-btn ${read ? "is-read" : ""}"
-                            data-action="read-chapter"
-                            data-series-id="${escapeHtml(series.id)}"
-                            data-chapter-num="${ch.num}"
-                            aria-label="Read ${escapeHtml(series.title)} Chapter ${ch.num}"
-                          >
-                            <span class="chapter-chip-left">
-                              <span class="chapter-chip-label tabular-nums">Ch. ${ch.num}</span>
-                              ${isNew ? `<span class="new-pill">NEW</span>` : ""}
-                            </span>
-                            ${
-                              read
-                                ? `<span class="read-pill">Read</span>`
-                                : `<span class="chapter-chip-date tabular-nums">${escapeHtml(ch.date)}</span>`
-                            }
-                          </button>
-                        `;
-                      })
-                      .join("")}
+                  <div class="card-footer-row">
+                    <span class="card-updated-text tabular-nums">${updatedText ? escapeHtml(updatedText) : escapeHtml(series.status)}</span>
+                    <button
+                      type="button"
+                      class="card-read-link"
+                      data-action="open-series"
+                      data-series-id="${escapeHtml(series.id)}"
+                      aria-label="Read ${escapeHtml(series.title)}"
+                    >
+                      Chapters &#8594;
+                    </button>
                   </div>
                 </div>
               </article>
@@ -2678,18 +3310,68 @@
           .join("");
       }
 
+      function renderHomeViews() {
+        const hideFilters = Boolean(appState.seriesError) && !appState.seriesLoading;
+        if (els.filtersNav) {
+          els.filtersNav.classList.toggle("view-hidden", hideFilters);
+        }
+        renderHero();
+        renderStatusFilters();
+        renderGenres();
+        renderCatalogGrid();
+      }
+
       function renderDetailView() {
-        const series = SERIES_DATA.find((s) => s.id === appState.activeSeriesId);
+        const seriesId = appState.activeSeriesId;
+        const series = appState.seriesList.find((s) => s.id === seriesId);
+
         if (!series) {
-          navigateHome();
+          if (appState.seriesLoading) {
+            els.detailView.innerHTML = `
+              <button type="button" class="back-btn" data-action="go-home">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Back to Home</span>
+              </button>
+              <div class="detail-hero">
+                <div class="skeleton detail-poster"></div>
+                <div class="detail-info" style="gap: 12px;">
+                  <div class="skeleton skeleton-line" style="height: 32px; width: 65%;"></div>
+                  <div class="skeleton skeleton-line" style="width: 40%;"></div>
+                  <div class="skeleton skeleton-line" style="height: 72px; width: 100%;"></div>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          els.detailView.innerHTML = `
+            <button type="button" class="back-btn" data-action="go-home">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Back to Home</span>
+            </button>
+            <div class="empty-state is-error">
+              <h3>Series Not Found</h3>
+              <p>${escapeHtml(appState.seriesError === "config" ? "Connect your Firebase configuration in index.html to load this series." : "This series may have been removed or the link is incorrect.")}</p>
+              <button type="button" class="btn-secondary" data-action="go-home">Browse Catalog</button>
+            </div>
+          `;
           return;
         }
 
-        const firstCh = getFirstChapter(series);
-        const latestCh = getLatestChapter(series);
-        const lastReadNum = getLastReadChapterNum(series.id);
+        const chapters = appState.chaptersCache[series.id] || [];
+        const isLoadingChapters = appState.chaptersLoadingId === series.id;
+        const ascChapters = sortChapterList(chapters, "asc");
+        const descChapters = sortChapterList(chapters, "desc");
+        const firstCh = ascChapters[0] || null;
+        const latestCh = descChapters[0] || null;
+        const lastReadNo = getLastReadChapterNo(series.id);
         const bookmarked = isSeriesBookmarked(series.id);
-        const statusClass = series.status.toLowerCase() === "completed" ? "completed" : "ongoing";
+        const statusClass = getStatusBadgeClass(series.status);
+        const updatedText = formatRelativeFromMs(series.updatedAtMs);
 
         els.detailView.innerHTML = `
           <button type="button" class="back-btn" data-action="go-home">
@@ -2706,39 +3388,37 @@
 
             <div class="detail-info">
               <h1 class="detail-title">${escapeHtml(series.title)}</h1>
-              <p class="detail-alt">${escapeHtml(series.altTitle)}</p>
+              ${series.altTitle ? `<p class="detail-alt">${escapeHtml(series.altTitle)}</p>` : ""}
 
               <div class="detail-stats">
                 <span class="status-badge ${statusClass}">${escapeHtml(series.status)}</span>
-                <span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>
-                <span>Author: <strong>${escapeHtml(series.author)}</strong></span>
-                <span aria-hidden="true">&middot;</span>
-                <span class="tabular-nums">${escapeHtml(series.views)} Views</span>
-                ${
-                  lastReadNum
-                    ? `<span aria-hidden="true">&middot;</span><span class="tabular-nums">Last read: Ch. ${lastReadNum}</span>`
-                    : ""
-                }
+                ${series.rating ? `<span class="rating-badge tabular-nums">&#9733; ${escapeHtml(series.rating)}</span>` : ""}
+                ${series.author ? `<span>Author: <strong>${escapeHtml(series.author)}</strong></span>` : ""}
+                ${series.views ? `<span class="tabular-nums">${escapeHtml(series.views)} Views</span>` : ""}
+                ${updatedText ? `<span class="tabular-nums">Updated ${escapeHtml(updatedText)}</span>` : ""}
+                ${lastReadNo !== null ? `<span class="tabular-nums">Last read: Ch. ${escapeHtml(lastReadNo)}</span>` : ""}
               </div>
 
-              <div class="detail-genres">
-                ${series.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
-              </div>
+              ${
+                series.genres.length > 0
+                  ? `<div class="detail-genres">${series.genres.map((g) => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}</div>`
+                  : ""
+              }
 
-              <p class="detail-synopsis">${escapeHtml(series.synopsis)}</p>
+              ${series.description ? `<p class="detail-synopsis">${escapeHtml(series.description)}</p>` : ""}
 
               <div class="detail-actions">
                 ${
                   firstCh
-                    ? `<button type="button" class="btn-secondary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-num="${firstCh.num}">
-                        First Chapter (Ch. ${firstCh.num})
+                    ? `<button type="button" class="btn-secondary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-no="${firstCh.chapterNo}">
+                        First Chapter (Ch. ${firstCh.chapterNo})
                       </button>`
                     : ""
                 }
                 ${
                   latestCh
-                    ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-num="${latestCh.num}">
-                        Latest Chapter (Ch. ${latestCh.num})
+                    ? `<button type="button" class="btn-primary" data-action="read-chapter" data-series-id="${escapeHtml(series.id)}" data-chapter-no="${latestCh.chapterNo}">
+                        Latest Chapter (Ch. ${latestCh.chapterNo})
                       </button>`
                     : ""
                 }
@@ -2790,7 +3470,7 @@
             <div class="chapters-toolbar">
               <div class="chapters-heading-wrap">
                 <h2 id="chaptersListHeading" class="section-title">Chapters</h2>
-                <span id="detailChapterCount" class="section-count tabular-nums"></span>
+                <span id="detailChapterCount" class="section-count tabular-nums" aria-live="polite"></span>
               </div>
 
               <div class="chapters-controls">
@@ -2834,34 +3514,66 @@
           </section>
         `;
 
-        renderChapterRows(series);
+        renderChapterRows(series, isLoadingChapters);
 
         const chapterSearchEl = document.getElementById("chapterSearchInput");
         if (chapterSearchEl) {
           chapterSearchEl.addEventListener("input", (event) => {
             appState.chapterQuery = event.target.value;
-            renderChapterRows(series);
+            renderChapterRows(series, false);
           });
         }
       }
 
-      function renderChapterRows(series) {
+      function renderChapterRows(series, isLoading) {
         const container = document.getElementById("chapterListContainer");
         const countEl = document.getElementById("detailChapterCount");
         if (!container) return;
 
-        const latestCh = getLatestChapter(series);
-        const filtered = filterChapterList(series.chapters, appState.chapterQuery, appState.chapterSort);
+        if (isLoading) {
+          if (countEl) countEl.textContent = "Loading...";
+          container.innerHTML = Array.from({ length: 4 })
+            .map(() => `<div class="skeleton skeleton-row" aria-hidden="true"></div>`)
+            .join("");
+          return;
+        }
+
+        if (appState.chaptersError) {
+          if (countEl) countEl.textContent = "";
+          container.innerHTML = `
+            <div class="empty-state is-error">
+              <h3>Could Not Load Chapters</h3>
+              <p>${escapeHtml(appState.chaptersError)}</p>
+              <button type="button" class="btn-secondary" data-action="retry-chapters" data-series-id="${escapeHtml(series.id)}">Retry</button>
+            </div>
+          `;
+          return;
+        }
+
+        const chapters = appState.chaptersCache[series.id] || [];
+        if (chapters.length === 0) {
+          if (countEl) countEl.textContent = "0 chapters";
+          container.innerHTML = `
+            <div class="empty-state">
+              <h3>No chapters uploaded yet</h3>
+              <p>Check back soon or join our Telegram channel for instant release notifications.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const latestCh = sortChapterList(chapters, "desc")[0] || null;
+        const filtered = filterChapterList(chapters, appState.chapterQuery, appState.chapterSort);
 
         if (countEl) {
-          countEl.textContent = `${filtered.length} of ${series.chapters.length}`;
+          countEl.textContent = `${filtered.length} of ${chapters.length}`;
         }
 
         if (filtered.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
               <h3>No chapters match "${escapeHtml(appState.chapterQuery)}"</h3>
-              <p>Clear the chapter filter to view all ${series.chapters.length} chapters.</p>
+              <p>Clear the chapter filter to view all ${chapters.length} chapters.</p>
             </div>
           `;
           return;
@@ -2869,9 +3581,10 @@
 
         container.innerHTML = filtered
           .map((ch) => {
-            const isLatest = latestCh && ch.num === latestCh.num;
-            const read = isChapterRead(series.id, ch.num);
-            const isNew = !isLatest && !read && isRecentChapter(ch.date);
+            const isLatest = latestCh && ch.chapterNo === latestCh.chapterNo;
+            const read = isChapterRead(series.id, ch.chapterNo);
+            const isNew = !isLatest && !read && isRecentChapter(ch.uploadDateRaw);
+            const label = formatChapterLabel(ch);
 
             return `
               <button
@@ -2879,16 +3592,17 @@
                 class="chapter-row ${isLatest ? "is-latest" : ""} ${read ? "is-read" : ""}"
                 data-action="read-chapter"
                 data-series-id="${escapeHtml(series.id)}"
-                data-chapter-num="${ch.num}"
+                data-chapter-no="${ch.chapterNo}"
+                aria-label="Read ${escapeHtml(series.title)} ${escapeHtml(label)}"
               >
                 <div class="chapter-row-main">
-                  <span class="chapter-row-title tabular-nums">Chapter ${ch.num} — ${escapeHtml(ch.title)}</span>
+                  <span class="chapter-row-title tabular-nums">${escapeHtml(label)}</span>
                   ${isLatest ? `<span class="tag-latest">Latest</span>` : ""}
                   ${isNew ? `<span class="new-pill">NEW</span>` : ""}
                   ${read ? `<span class="tag-read">Read</span>` : ""}
                 </div>
                 <div class="chapter-row-meta">
-                  <span class="tabular-nums">${escapeHtml(ch.date)}</span>
+                  ${ch.uploadDateText ? `<span class="tabular-nums">${escapeHtml(ch.uploadDateText)}</span>` : ""}
                   <span class="tg-mini-icon" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                       <path d="M7 17L17 7m0 0H8m9 0v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -2902,40 +3616,43 @@
       }
 
       // =========================================================================
-      // CLIENT-SIDE ROUTING
+      // CLIENT-SIDE ROUTING (#home & #series/<id>)
       // =========================================================================
 
       function navigateHome(pushHash = true) {
         appState.view = "home";
         appState.activeSeriesId = null;
+        appState.chaptersError = null;
         els.homeView.classList.remove("view-hidden");
         els.detailView.classList.add("view-hidden");
-        renderHero();
-        renderGenres();
-        renderCatalogGrid();
+        renderHomeViews();
         if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
           history.pushState(null, "", "#home");
         }
         window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      function navigateToSeries(seriesId, pushHash = true) {
-        const series = SERIES_DATA.find((s) => s.id === seriesId);
-        if (!series) {
-          navigateHome(pushHash);
-          return;
-        }
+      async function navigateToSeries(seriesId, pushHash = true) {
+        stopHeroAutoplay();
         appState.view = "detail";
-        appState.activeSeriesId = series.id;
+        appState.activeSeriesId = seriesId;
         appState.chapterQuery = "";
         appState.chapterSort = "desc";
+        appState.chaptersError = null;
         els.homeView.classList.add("view-hidden");
         els.detailView.classList.remove("view-hidden");
-        renderDetailView();
-        if (pushHash && window.location.hash !== `#series/${series.id}`) {
-          history.pushState(null, "", `#series/${series.id}`);
+        if (pushHash && window.location.hash !== `#series/${encodeURIComponent(seriesId)}`) {
+          history.pushState(null, "", `#series/${encodeURIComponent(seriesId)}`);
         }
         window.scrollTo({ top: 0, behavior: "instant" });
+
+        renderDetailView();
+
+        await ensureSeriesById(seriesId);
+        if (appState.view !== "detail" || appState.activeSeriesId !== seriesId) return;
+        renderDetailView();
+
+        await fetchChaptersForSeries(seriesId);
       }
 
       function syncRouteFromHash() {
@@ -2944,29 +3661,29 @@
         }
         const hash = window.location.hash || "";
         if (hash.startsWith("#series/")) {
-          const id = decodeURIComponent(hash.slice("#series/".length));
-          navigateToSeries(id, false);
-        } else {
-          navigateHome(false);
+          const id = decodeURIComponent(hash.slice("#series/".length)).trim();
+          if (id) {
+            navigateToSeries(id, false);
+            return;
+          }
         }
+        navigateHome(false);
       }
 
       // =========================================================================
       // 6-SECOND AD GATE MODAL (VISIBILITY-AWARE ACCUMULATOR & FOCUS TRAP)
       // =========================================================================
 
-      const RING_CIRCUMFERENCE = 113.1;
-      const AD_GATE_DURATION_MS = 6000;
-
       function completeAdGateChapterRead() {
         if (!appState.pendingChapter || appState.pendingChapter.marked) return;
         const { series, chapter } = appState.pendingChapter;
+        if (!sanitizeHttpUrl(chapter.tgUrl)) return;
         appState.pendingChapter.marked = true;
-        markChapterAsRead(series.id, chapter.num);
-        if (appState.view === "home") {
-          renderCatalogGrid();
-        } else if (appState.view === "detail" && appState.activeSeriesId === series.id) {
+        markChapterAsRead(series.id, chapter);
+        if (appState.view === "detail" && appState.activeSeriesId === series.id) {
           renderDetailView();
+        } else if (appState.view === "home") {
+          renderCatalogGrid();
         }
       }
 
@@ -3020,24 +3737,39 @@
         }
       }
 
-      function openAdGate(seriesId, chapterNum, triggerEl = null) {
-        const series = SERIES_DATA.find((s) => s.id === seriesId);
+      function openAdGate(seriesId, chapterNo, triggerEl = null) {
+        const series = appState.seriesList.find((s) => s.id === seriesId);
         if (!series) return;
-        const chapter = series.chapters.find((c) => Number(c.num) === Number(chapterNum));
+        const chapters = appState.chaptersCache[series.id] || [];
+        const chapter = chapters.find((c) => Number(c.chapterNo) === Number(chapterNo));
         if (!chapter) return;
 
         clearAdGateTimer();
+        const safeTgUrl = sanitizeHttpUrl(chapter.tgUrl);
+
         appState.lastFocusedEl = triggerEl || document.activeElement;
-        appState.pendingChapter = { series, chapter, marked: false };
+        appState.pendingChapter = { series, chapter, safeTgUrl, marked: false };
         appState.modalRemainingMs = AD_GATE_DURATION_MS;
         appState.modalSecondsLeft = 6;
         appState.modalPaused = document.visibilityState !== "visible";
 
         els.adGateSeriesTitle.textContent = series.title;
-        els.adGateChapterTitle.textContent = `Chapter ${chapter.num} — ${chapter.title}`;
+        els.adGateChapterTitle.textContent = formatChapterLabel(chapter);
         els.adGateActionBtn.setAttribute("href", "#pending");
 
-        updateCountdownUi(appState.modalRemainingMs, appState.modalPaused);
+        if (!safeTgUrl) {
+          els.countdownNumber.textContent = "!";
+          els.countdownRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+          els.countdownProgressBar.style.width = "0%";
+          els.countdownStatusText.textContent = "This chapter link is invalid or unavailable.";
+          els.adGateActionBtn.textContent = "Link Unavailable";
+          els.adGateActionBtn.classList.add("is-disabled");
+          els.adGateActionBtn.classList.remove("is-ready");
+          els.adGateActionBtn.setAttribute("aria-disabled", "true");
+          els.adGateActionBtn.setAttribute("tabindex", "-1");
+        } else {
+          updateCountdownUi(appState.modalRemainingMs, appState.modalPaused);
+        }
 
         els.adGateModal.classList.add("open");
         els.adGateModal.setAttribute("aria-hidden", "false");
@@ -3051,7 +3783,7 @@
           });
         }
 
-        if (!appState.modalPaused) {
+        if (safeTgUrl && !appState.modalPaused) {
           startAdGateInterval();
         }
       }
@@ -3079,7 +3811,17 @@
           els.adGateActionBtn.setAttribute("aria-disabled", "true");
           els.adGateActionBtn.setAttribute("tabindex", "-1");
         } else {
-          const unlockedUrl = appState.pendingChapter ? appState.pendingChapter.chapter.tgUrl : "#pending";
+          const unlockedUrl = appState.pendingChapter ? appState.pendingChapter.safeTgUrl : "";
+          if (!unlockedUrl) {
+            els.countdownStatusText.textContent = "This chapter link is invalid or unavailable.";
+            els.adGateActionBtn.textContent = "Link Unavailable";
+            els.adGateActionBtn.setAttribute("href", "#pending");
+            els.adGateActionBtn.classList.add("is-disabled");
+            els.adGateActionBtn.classList.remove("is-ready");
+            els.adGateActionBtn.setAttribute("aria-disabled", "true");
+            els.adGateActionBtn.setAttribute("tabindex", "-1");
+            return;
+          }
           els.countdownStatusText.textContent = "Your Telegram link is ready.";
           els.adGateActionBtn.textContent = "Open in Telegram ↗";
           els.adGateActionBtn.setAttribute("href", unlockedUrl);
@@ -3123,9 +3865,9 @@
       }
 
       async function shareSeriesLink(series, buttonEl) {
-        const shareUrl = `${window.location.origin}${window.location.pathname}#series/${series.id}`;
-        const shareTitle = `${series.title} — PanelVerse`;
-        const shareText = `Read ${series.title} by ${series.author} on PanelVerse`;
+        const shareUrl = `${window.location.origin}${window.location.pathname}#series/${encodeURIComponent(series.id)}`;
+        const shareTitle = `${series.title} — ${SITE_NAME}`;
+        const shareText = `Read ${series.title} on ${SITE_NAME}`;
 
         if (navigator.share) {
           try {
@@ -3169,6 +3911,7 @@
       els.brandHomeBtn.addEventListener("click", () => {
         appState.searchQuery = "";
         appState.activeGenre = "All";
+        appState.activeStatus = "All";
         els.searchInput.value = "";
         els.clearSearchBtn.classList.remove("visible");
         navigateHome();
@@ -3202,21 +3945,44 @@
           if (seriesId) navigateToSeries(seriesId);
         } else if (action === "read-chapter") {
           const seriesId = target.getAttribute("data-series-id");
-          const chapterNum = Number(target.getAttribute("data-chapter-num"));
-          if (seriesId && !Number.isNaN(chapterNum)) {
-            openAdGate(seriesId, chapterNum, target);
+          const chapterNo = Number(target.getAttribute("data-chapter-no"));
+          if (seriesId && Number.isFinite(chapterNo)) {
+            openAdGate(seriesId, chapterNo, target);
           }
         } else if (action === "select-genre") {
           appState.activeGenre = target.getAttribute("data-genre") || "All";
           renderGenres();
           renderCatalogGrid();
+        } else if (action === "select-status") {
+          appState.activeStatus = target.getAttribute("data-status") || "All";
+          renderStatusFilters();
+          renderCatalogGrid();
         } else if (action === "reset-filters") {
           appState.searchQuery = "";
           appState.activeGenre = "All";
+          appState.activeStatus = "All";
           els.searchInput.value = "";
           els.clearSearchBtn.classList.remove("visible");
+          renderStatusFilters();
           renderGenres();
           renderCatalogGrid();
+        } else if (action === "retry-series") {
+          fetchAllSeries();
+        } else if (action === "retry-chapters") {
+          const seriesId = target.getAttribute("data-series-id");
+          if (seriesId) fetchChaptersForSeries(seriesId, true);
+        } else if (action === "hero-prev") {
+          setHeroSlide(appState.heroIndex - 1);
+          startHeroAutoplay();
+        } else if (action === "hero-next") {
+          setHeroSlide(appState.heroIndex + 1);
+          startHeroAutoplay();
+        } else if (action === "hero-dot") {
+          const idx = Number(target.getAttribute("data-slide-index"));
+          if (Number.isFinite(idx)) {
+            setHeroSlide(idx);
+            startHeroAutoplay();
+          }
         } else if (action === "go-home") {
           navigateHome();
         } else if (action === "toggle-bookmark") {
@@ -3229,7 +3995,7 @@
           }
         } else if (action === "share-series") {
           const seriesId = target.getAttribute("data-series-id");
-          const series = SERIES_DATA.find((s) => s.id === seriesId);
+          const series = appState.seriesList.find((s) => s.id === seriesId);
           if (series) shareSeriesLink(series, target);
         } else if (action === "toggle-chapter-sort") {
           appState.chapterSort = appState.chapterSort === "desc" ? "asc" : "desc";
@@ -3240,8 +4006,8 @@
               labelSpan.textContent = appState.chapterSort === "desc" ? "Newest First" : "Oldest First";
             }
           }
-          const series = SERIES_DATA.find((s) => s.id === appState.activeSeriesId);
-          if (series) renderChapterRows(series);
+          const series = appState.seriesList.find((s) => s.id === appState.activeSeriesId);
+          if (series) renderChapterRows(series, false);
         }
       });
 
@@ -3254,10 +4020,13 @@
       });
 
       els.adGateActionBtn.addEventListener("click", (event) => {
+        const href = els.adGateActionBtn.getAttribute("href");
         if (
           appState.modalRemainingMs > 0 ||
           els.adGateActionBtn.classList.contains("is-disabled") ||
-          els.adGateActionBtn.getAttribute("href") === "#pending"
+          !href ||
+          href === "#pending" ||
+          !sanitizeHttpUrl(href)
         ) {
           event.preventDefault();
           return;
@@ -3299,6 +4068,9 @@
 
       // Initial Boot
       syncRouteFromHash();
+      if (isConfigReady && !initError) {
+        fetchAllSeries();
+      }
     </script>
   </body>
 </html>
