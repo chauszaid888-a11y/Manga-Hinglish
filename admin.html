@@ -1307,6 +1307,354 @@
           transform: translateY(0);
         }
       }
+
+      /* New Admin Upgrades: Badges, Inline Select, Banners, Previews, Reports & Health */
+      .tab-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        margin-left: 6px;
+        border-radius: 999px;
+        background: var(--accent-crimson);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 800;
+        line-height: 1;
+        vertical-align: middle;
+      }
+
+      .inline-status-select {
+        appearance: none;
+        -webkit-appearance: none;
+        min-width: 112px;
+        padding: 5px 24px 5px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-obsidian);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 7px center;
+        color: var(--text-primary);
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 140ms ease;
+      }
+
+      .inline-status-select:hover,
+      .inline-status-select:focus {
+        border-color: var(--accent-border);
+        outline: none;
+      }
+
+      .inline-status-select.ongoing {
+        color: var(--ongoing-text);
+        border-color: rgba(239, 68, 68, 0.35);
+      }
+
+      .inline-status-select.completed {
+        color: var(--completed-text);
+        border-color: rgba(56, 189, 248, 0.35);
+      }
+
+      .inline-status-select.hiatus {
+        color: var(--hiatus-text);
+        border-color: rgba(245, 158, 11, 0.35);
+      }
+
+      .inline-status-select.dropped {
+        color: var(--dropped-text);
+        border-color: rgba(148, 163, 184, 0.3);
+      }
+
+      .draft-pill,
+      .scheduled-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        vertical-align: middle;
+        margin-left: 5px;
+      }
+
+      .draft-pill {
+        background: rgba(245, 158, 11, 0.18);
+        border: 1px solid rgba(245, 158, 11, 0.42);
+        color: #fcd34d;
+      }
+
+      .scheduled-pill {
+        background: rgba(99, 102, 241, 0.18);
+        border: 1px solid rgba(99, 102, 241, 0.45);
+        color: #a5b4fc;
+      }
+
+      .alert-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 14px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+
+      .alert-banner.warning {
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.36);
+        color: #fde68a;
+      }
+
+      .alert-banner.info {
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        color: #bae6fd;
+      }
+
+      .alert-banner.success {
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success-text);
+      }
+
+      .bulk-update {
+        color: var(--completed-text);
+        font-weight: 700;
+      }
+
+      .series-publish-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      @media (min-width: 560px) {
+        .series-publish-grid {
+          grid-template-columns: 1fr 1fr;
+          align-items: stretch;
+        }
+      }
+
+      .reader-preview-wrap {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .reader-preview-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+
+      .reader-card-preview {
+        width: 176px;
+        max-width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #131722;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .reader-card-media {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        background: #0f131d;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        color: var(--text-muted);
+        font-size: 0.72rem;
+      }
+
+      .reader-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .reader-card-top {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .reader-card-badge {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: rgba(11, 13, 18, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.63rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #f1f5f9;
+      }
+
+      .reader-card-rating {
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: rgba(11, 13, 18, 0.85);
+        color: #fcd34d;
+        font-size: 0.65rem;
+        font-weight: 700;
+      }
+
+      .reader-card-body {
+        padding: 9px 10px 10px;
+      }
+
+      .reader-card-title {
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #f1f5f9;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .reader-card-meta {
+        margin-top: 4px;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .reader-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .reader-card-tag {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        font-size: 0.62rem;
+        color: #cbd5e1;
+      }
+
+      .modal-footer-split {
+        justify-content: space-between;
+      }
+
+      .modal-footer-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .health-list {
+        margin-top: 12px;
+        max-height: 260px;
+        overflow-y: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-obsidian);
+      }
+
+      .health-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 0.8rem;
+      }
+
+      .health-item:last-child {
+        border-bottom: 0;
+      }
+
+      .health-item-url {
+        display: block;
+        color: var(--text-muted);
+        font-size: 0.74rem;
+        word-break: break-all;
+      }
+
+      .report-status-open {
+        background: rgba(239, 68, 68, 0.16);
+        color: #fca5a5;
+      }
+
+      .report-status-resolved {
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
+      }
+
+      .backup-meta {
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+        padding: 8px 11px;
+        border-radius: 8px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+      }
+
+      .backup-meta.stale {
+        border-color: rgba(245, 158, 11, 0.42);
+        background: rgba(245, 158, 11, 0.1);
+        color: #fde68a;
+      }
+
+      .settings-span-full {
+        grid-column: 1 / -1;
+      }
+
+      .preview-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      @media (min-width: 600px) {
+        .preview-split {
+          grid-template-columns: 1fr 186px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .tabs-bar {
+          gap: 2px;
+        }
+        .tab-btn {
+          padding-inline: 10px;
+          font-size: 0.82rem;
+        }
+      }
     </style>
   </head>
 
@@ -1401,6 +1749,9 @@
             <button type="button" role="tab" class="tab-btn" data-tab="chapters" aria-selected="false">
               Chapters
             </button>
+            <button type="button" role="tab" class="tab-btn" data-tab="reports" aria-selected="false">
+              Reports <span id="reportsBadge" class="tab-badge view-hidden">0</span>
+            </button>
             <button type="button" role="tab" class="tab-btn" data-tab="settings" aria-selected="false">
               Settings
             </button>
@@ -1417,10 +1768,15 @@
               <p class="panel-sub">Live snapshot of your Firestore catalog (<code>series</code> &amp; <code>chapters</code>).</p>
             </div>
             <div class="panel-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="dashRefreshBtn">Refresh Data</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="dashRefreshBtn">Refresh Series</button>
               <button type="button" class="btn btn-primary" data-open-modal="add-series">+ Add New Series</button>
               <button type="button" class="btn btn-secondary" data-open-modal="add-chapter">+ Add New Chapter</button>
             </div>
+          </div>
+
+          <div id="dashBackupBanner" class="alert-banner warning view-hidden">
+            <span id="dashBackupBannerText"></span>
+            <button type="button" class="btn btn-secondary btn-sm" data-switch-tab="settings">Open Backups</button>
           </div>
 
           <div class="stats-grid">
@@ -1497,6 +1853,7 @@
               <p class="panel-sub">Manage chapters in <code>series/{seriesId}/chapters</code> with decimal &amp; bulk support.</p>
             </div>
             <div class="panel-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="loadAllChaptersBtn">Load All Chapters</button>
               <button type="button" class="btn btn-secondary" data-open-modal="bulk-chapters">Bulk Add Chapters</button>
               <button type="button" class="btn btn-primary" data-open-modal="add-chapter">+ Add New Chapter</button>
             </div>
@@ -1509,7 +1866,7 @@
                 id="chapterFilterSeriesInput"
                 class="input"
                 type="text"
-                placeholder="All Series (type to filter)..."
+                placeholder="Select a series (or load all)..."
                 autocomplete="off"
               />
               <div id="chapterFilterSeriesList" class="searchable-list view-hidden" role="listbox"></div>
@@ -1529,7 +1886,29 @@
             </button>
           </div>
 
+          <div id="chapterGapBanner" class="alert-banner warning view-hidden" role="status"></div>
+
           <div id="chaptersListContainer"></div>
+        </section>
+
+        <!-- TAB 4: BROKEN-LINK REPORTS QUEUE -->
+        <section id="tabReports" class="view-hidden" role="tabpanel" aria-label="Broken link reports">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Broken-Link Reports</h1>
+              <p class="panel-sub">Reader-submitted issues from the Ad Gate stored in <code>reports</code>.</p>
+            </div>
+            <div class="panel-actions">
+              <div id="reportsFilterRow" class="chip-row" aria-label="Filter reports by status">
+                <button type="button" class="chip active" data-report-filter="open">Open</button>
+                <button type="button" class="chip" data-report-filter="resolved">Resolved</button>
+                <button type="button" class="chip" data-report-filter="all">All</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="reportsRefreshBtn">Refresh Reports</button>
+            </div>
+          </div>
+
+          <div id="reportsListContainer"></div>
         </section>
 
         <!-- TAB 4: SETTINGS & BACKUPS -->
@@ -1544,9 +1923,10 @@
           <div class="settings-grid">
             <div class="surface-card">
               <h2 class="surface-title">Export JSON Backup</h2>
-              <p class="panel-sub" style="margin-bottom: 16px;">
+              <p class="panel-sub" style="margin-bottom: 12px;">
                 Download every series and all nested chapters from Firestore into one portable <code>.json</code> file.
               </p>
+              <div id="backupReminderBanner" class="backup-meta">Last backup: Checking...</div>
               <button type="button" id="exportBackupBtn" class="btn btn-primary">
                 Export Backup (.json)
               </button>
@@ -1555,12 +1935,63 @@
             <div class="surface-card">
               <h2 class="surface-title">Import / Restore Backup</h2>
               <p class="panel-sub" style="margin-bottom: 16px;">
-                Restore series and chapters from a previously exported JSON backup file (merged safely in batches).
+                Shows a dry-run diff (new vs updated series &amp; chapters) before merging into Firestore in batches.
               </p>
               <input id="importBackupInput" type="file" accept=".json,application/json" class="sr-only" />
               <button type="button" id="importBackupBtn" class="btn btn-secondary">
                 Choose JSON File to Restore
               </button>
+            </div>
+
+            <div class="surface-card">
+              <h2 class="surface-title">Static <code>catalog.json</code> Snapshot</h2>
+              <p class="panel-sub" style="margin-bottom: 16px;">
+                Export published series only (excludes drafts &amp; future-scheduled titles) to host beside <code>index.html</code> for near-zero Firestore reads.
+              </p>
+              <button type="button" id="exportCatalogSnapshotBtn" class="btn btn-secondary">
+                Export catalog.json
+              </button>
+            </div>
+
+            <div class="surface-card">
+              <h2 class="surface-title">SEO <code>sitemap.xml</code> Generator</h2>
+              <p class="panel-sub" style="margin-bottom: 8px;">
+                Generate a sitemap with your homepage and every published series deep link.
+              </p>
+              <p class="field-hint" style="margin-bottom: 12px;">
+                Note: Hash URLs (<code>#series/...</code>) are treated as page fragments by Google Search Console and are not indexed separately until you migrate to static pages or query routes.
+              </p>
+              <div class="field" style="margin-bottom: 12px;">
+                <label for="sitemapBaseUrlInput">Public Site Base URL</label>
+                <input
+                  id="sitemapBaseUrlInput"
+                  class="input"
+                  type="url"
+                  value="https://chauszaid888-a11y.github.io"
+                  placeholder="https://yoursite.github.io"
+                />
+              </div>
+              <button type="button" id="exportSitemapBtn" class="btn btn-secondary">
+                Download sitemap.xml
+              </button>
+            </div>
+
+            <div class="surface-card">
+              <h2 class="surface-title">Connected Project &amp; Counters</h2>
+              <p class="panel-sub" style="margin-bottom: 8px;">
+                Project ID: <strong style="color: var(--text-primary);">manga-hinglish</strong>
+              </p>
+              <p class="panel-sub" style="margin-bottom: 14px;">
+                Schema: <code>series/{id}</code>, <code>series/{id}/chapters/{docId}</code>, <code>reports</code>
+              </p>
+              <div class="panel-actions">
+                <button type="button" id="recalcCountsBtn" class="btn btn-secondary btn-sm">
+                  Recalculate Counts
+                </button>
+                <button type="button" id="settingsRefreshBtn" class="btn btn-ghost btn-sm">
+                  Full Sync from Firestore
+                </button>
+              </div>
             </div>
 
             <div class="surface-card">
@@ -1578,17 +2009,23 @@
               </div>
             </div>
 
-            <div class="surface-card">
-              <h2 class="surface-title">Connected Project</h2>
-              <p class="panel-sub" style="margin-bottom: 8px;">
-                Project ID: <strong style="color: var(--text-primary);">manga-hinglish</strong>
-              </p>
-              <p class="panel-sub" style="margin-bottom: 14px;">
-                Schema: <code>series/{id}</code> and <code>series/{id}/chapters/{docId}</code>
-              </p>
-              <button type="button" id="settingsRefreshBtn" class="btn btn-secondary btn-sm">
-                Sync Fresh Data from Firestore
-              </button>
+            <div class="surface-card settings-span-full">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+                <div>
+                  <h2 class="surface-title" style="margin: 0;">Cover &amp; Link Health Scanner</h2>
+                  <p class="panel-sub">Probes series cover &amp; banner URLs in your browser and flags missing/invalid Telegram links in loaded chapters.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <button type="button" id="healthScanBtn" class="btn btn-secondary btn-sm">
+                    Run Health Scan
+                  </button>
+                  <button type="button" id="healthScanCancelBtn" class="btn btn-ghost btn-sm view-hidden">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+              <div id="healthScanStatus" class="field-hint">Not scanned yet.</div>
+              <div id="healthScanResults" class="health-list view-hidden"></div>
             </div>
           </div>
         </section>
@@ -1645,6 +2082,15 @@
             <div id="presetGenresRow" class="preset-genres"></div>
           </div>
 
+          <div class="field">
+            <label for="seriesShelfTagInput">Shelf Tags (curated homepage rows: press Enter or comma)</label>
+            <div class="tag-editor" id="shelfTagEditor">
+              <div id="shelfTagsList" style="display: contents;"></div>
+              <input id="seriesShelfTagInput" class="tag-input" type="text" placeholder="e.g. trending, binge..." autocomplete="off" />
+            </div>
+            <div id="presetShelfTagsRow" class="preset-genres"></div>
+          </div>
+
           <div class="field-row field-row-2">
             <div class="field">
               <label for="seriesStatusSelect">Status</label>
@@ -1666,13 +2112,36 @@
             <textarea id="seriesDescriptionInput" class="textarea" placeholder="Write a short summary for readers..."></textarea>
           </div>
 
-          <label class="toggle-row" for="seriesFeaturedInput">
-            <input id="seriesFeaturedInput" type="checkbox" />
-            <span>
-              <strong style="display: block; font-size: 0.88rem;">Featured / Pinned in Hero Slider</strong>
-              <span class="field-hint">Displays this series at the top of the public Manga Hinglish homepage.</span>
-            </span>
-          </label>
+          <div class="series-publish-grid">
+            <label class="toggle-row" for="seriesFeaturedInput">
+              <input id="seriesFeaturedInput" type="checkbox" />
+              <span>
+                <strong style="display: block; font-size: 0.86rem;">Featured in Hero Slider</strong>
+                <span class="field-hint">Pinned at top of public homepage.</span>
+              </span>
+            </label>
+
+            <label class="toggle-row" for="seriesDraftInput">
+              <input id="seriesDraftInput" type="checkbox" />
+              <span>
+                <strong style="display: block; font-size: 0.86rem;">Save as Draft (Hidden)</strong>
+                <span class="field-hint">Hidden from public site until unchecked.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="preview-split">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="seriesPublishAtInput">Scheduled Publish Date/Time (Optional)</label>
+              <input id="seriesPublishAtInput" class="input" type="datetime-local" />
+              <span class="field-hint">Leave empty to publish immediately. Future dates stay hidden on the public catalog until that time.</span>
+            </div>
+
+            <div class="reader-preview-wrap" style="margin-top: 0;">
+              <div class="reader-preview-label">Reader Card Preview</div>
+              <div id="readerCardPreview" class="reader-card-preview"></div>
+            </div>
+          </div>
 
           <div id="seriesFormError" class="auth-error view-hidden" style="margin-top: 14px; margin-bottom: 0;"></div>
 
@@ -1744,9 +2213,12 @@
 
           <div id="chapterFormError" class="auth-error view-hidden" style="margin-bottom: 0;"></div>
 
-          <div class="modal-footer">
+          <div class="modal-footer modal-footer-split">
             <button type="button" class="btn btn-secondary" data-close-modal="chapterModal">Cancel</button>
-            <button type="submit" id="chapterSaveBtn" class="btn btn-primary">Save Chapter</button>
+            <div class="modal-footer-group">
+              <button type="button" id="chapterSaveNextBtn" class="btn btn-secondary">Save &amp; Add Next</button>
+              <button type="submit" id="chapterSaveBtn" class="btn btn-primary">Save Chapter</button>
+            </div>
           </div>
         </form>
       </div>
@@ -1781,16 +2253,29 @@
             </div>
           </div>
 
-          <div class="field">
+          <div class="field-row field-row-2" style="align-items: center;">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="bulkStartNoInput">Starting Ch. # (for URL-only lines)</label>
+              <input id="bulkStartNoInput" class="input tabular-nums" type="number" step="any" min="0" value="1" placeholder="1" />
+            </div>
+            <label class="toggle-row" for="bulkOverwriteCheckbox" style="margin-top: 18px;">
+              <input id="bulkOverwriteCheckbox" type="checkbox" />
+              <span style="font-size: 0.82rem;">
+                <strong>Update existing duplicates</strong>
+              </span>
+            </label>
+          </div>
+
+          <div class="field" style="margin-top: 14px;">
             <label for="bulkTextarea">Paste Chapters (one per line)</label>
             <textarea
               id="bulkTextarea"
               class="textarea"
               style="min-height: 140px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.82rem;"
-              placeholder="1 | https://t.me/your_channel/101&#10;2 | The First Duel | https://t.me/your_channel/102&#10;10.5 | Bonus Side Story | https://t.me/your_channel/110 | 2026-12-18"
+              placeholder="1 | https://t.me/your_channel/101&#10;2 | The First Duel | https://t.me/your_channel/102&#10;10.5, Bonus Side Story, https://t.me/your_channel/110&#10;https://t.me/your_channel/111"
             ></textarea>
             <span class="field-hint">
-              Formats: <code>num | url</code> &nbsp;·&nbsp; <code>num | title | url</code> &nbsp;·&nbsp; <code>num | title | url | YYYY-MM-DD</code>
+              Supports pipe (<code>|</code>), tab (TSV), comma (CSV), or URL-only lines (auto-numbered from Starting Ch. #).
             </span>
           </div>
 
@@ -1886,8 +2371,11 @@
         "Slice of Life",
         "Mature"
       ];
+      const PRESET_SHELF_TAGS = ["trending", "binge", "recommended", "new-release"];
       const VALID_STATUSES = ["Ongoing", "Completed", "Hiatus", "Dropped"];
       const BATCH_CHUNK_SIZE = 400;
+      const STORAGE_KEY_LAST_BACKUP = "mangahinglish_last_backup_at";
+      const BACKUP_STALE_DAYS = 7;
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -2021,7 +2509,173 @@
         }
       }
 
-      function parseBulkChapters(rawText, existingChapters = [], defaultDate = "") {
+      function computeSeriesChapterStats(chapters) {
+        const list = Array.isArray(chapters) ? chapters : [];
+        let maxNo = null;
+        for (const ch of list) {
+          const n = Number(ch && ch.chapterNo);
+          if (!Number.isFinite(n)) continue;
+          if (maxNo === null || n > maxNo) maxNo = n;
+        }
+        return {
+          chapterCount: list.length,
+          latestChapterNo: maxNo
+        };
+      }
+
+      function findMissingChapterGaps(chapters) {
+        const ints = Array.from(
+          new Set(
+            (chapters || [])
+              .map((ch) => Number(ch && ch.chapterNo))
+              .filter((n) => Number.isFinite(n) && n >= 1 && Math.floor(n) === n)
+          )
+        ).sort((a, b) => a - b);
+        if (ints.length < 2) return [];
+        const gaps = [];
+        for (let i = 0; i < ints.length - 1; i++) {
+          const cur = ints[i];
+          const next = ints[i + 1];
+          for (let miss = cur + 1; miss < next; miss++) {
+            gaps.push(miss);
+          }
+        }
+        return gaps;
+      }
+
+      function formatPublishBadge(series, nowMs = Date.now()) {
+        if (!series) return "";
+        if (series.isDraft) return "DRAFT";
+        const pubMs = timestampToMs(series.publishAtMs ?? series.publishAt);
+        if (pubMs && pubMs > nowMs) return "SCHEDULED";
+        return "";
+      }
+
+      function isSeriesPublishedForExport(series, nowMs = Date.now()) {
+        if (!series) return false;
+        if (series.isDraft) return false;
+        const pubMs = timestampToMs(series.publishAtMs ?? series.publishAt);
+        if (pubMs && pubMs > nowMs) return false;
+        return true;
+      }
+
+      function isBackupStale(lastBackupIso, nowMs = Date.now(), maxAgeDays = BACKUP_STALE_DAYS) {
+        const ms = timestampToMs(lastBackupIso);
+        if (!ms) return true;
+        return nowMs - ms > maxAgeDays * 86400000;
+      }
+
+      function computeBackupDiff(validatedBackup, existingSeriesList = [], existingChaptersBySeries = {}) {
+        const existingSeriesIds = new Set((existingSeriesList || []).map((s) => s.id));
+        let newSeries = 0;
+        let updatedSeries = 0;
+        let totalChapters = 0;
+        let newChapters = 0;
+
+        for (const s of (validatedBackup && validatedBackup.series) || []) {
+          if (existingSeriesIds.has(s.id)) updatedSeries++;
+          else newSeries++;
+
+          const existingChSet = new Set(
+            (existingChaptersBySeries[s.id] || []).map((c) => Number(c.chapterNo))
+          );
+          for (const ch of s.chapters || []) {
+            totalChapters++;
+            if (!existingChSet.has(Number(ch.chapterNo))) newChapters++;
+          }
+        }
+        return { newSeries, updatedSeries, totalChapters, newChapters };
+      }
+
+      function escapeXml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
+      function generateSitemapXml(baseUrl, seriesList, nowIso = "") {
+        const sanitized = sanitizeHttpUrl(baseUrl);
+        if (!sanitized) {
+          throw new Error("Enter a valid https:// or http:// Public Site Base URL.");
+        }
+        const cleanBase = sanitized.replace(/\/+$/, "");
+        const defaultDate = (nowIso || todayIsoDate()).slice(0, 10);
+        const published = (seriesList || []).filter((s) => isSeriesPublishedForExport(s));
+        const urls = [
+          `  <url>\n    <loc>${escapeXml(cleanBase)}/</loc>\n    <lastmod>${escapeXml(defaultDate)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`
+        ];
+        for (const s of published) {
+          const lastMod = s.updatedAtMs ? new Date(s.updatedAtMs).toISOString().slice(0, 10) : defaultDate;
+          urls.push(
+            `  <url>\n    <loc>${escapeXml(`${cleanBase}/#series/${encodeURIComponent(s.id)}`)}</loc>\n    <lastmod>${escapeXml(lastMod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+          );
+        }
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+      }
+
+      function toDatetimeLocalValue(val) {
+        const ms = timestampToMs(val);
+        if (!ms) return "";
+        const d = new Date(ms);
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function isValidIsoDate(value) {
+        const str = String(value ?? "").trim();
+        const match = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!match) return false;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+        const dt = new Date(Date.UTC(year, month - 1, day));
+        return dt.getUTCFullYear() === year && dt.getUTCMonth() === month - 1 && dt.getUTCDate() === day;
+      }
+
+      function splitCsvLine(line) {
+        const out = [];
+        let cur = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function detectBulkParts(line) {
+        const candidates = [];
+        if (line.includes("|")) candidates.push(line.split("|").map((p) => p.trim()));
+        if (line.includes("\t")) candidates.push(line.split("\t").map((p) => p.trim()));
+        if (line.includes(",")) candidates.push(splitCsvLine(line));
+        if (candidates.length === 0) return null;
+
+        // Prefer delimiter candidate whose URL column (index 1 for 2 cols, index 2 for 3+ cols) parses as a valid HTTP URL.
+        for (const parts of candidates) {
+          if (parts.length === 2 && sanitizeHttpUrl(parts[1])) return parts;
+          if (parts.length >= 3 && sanitizeHttpUrl(parts[2])) return parts;
+        }
+        return candidates[0];
+      }
+
+      function parseBulkChapters(rawText, existingChapters = [], defaultDate = "", options = {}) {
         const lines = String(rawText ?? "")
           .split(/\r?\n/)
           .map((line) => line.trim())
@@ -2029,38 +2683,74 @@
 
         const existingSet = new Set((existingChapters || []).map((c) => Number(c.chapterNo)));
         const seenInBatch = new Set();
+        const allowOverwrite = Boolean(options && options.allowOverwrite);
+
+        const hasExplicitStart = options && options.startChapterNo !== undefined && options.startChapterNo !== "";
+        const parsedStart = Number(options && options.startChapterNo);
+        const startInvalid = hasExplicitStart && (!Number.isFinite(parsedStart) || parsedStart < 0);
+        const maxExisting = (existingChapters || []).reduce((max, c) => {
+          const n = Number(c && c.chapterNo);
+          return Number.isFinite(n) && n > max ? n : max;
+        }, 0);
+        let nextAutoNo = hasExplicitStart && !startInvalid ? parsedStart : Math.floor(maxExisting) + 1;
 
         return lines.map((line, index) => {
-          const parts = line.split("|").map((p) => p.trim());
           let chapterNoRaw = "";
           let title = "";
+          let hasTitle = false;
           let tgUrlRaw = "";
           let uploadDate = defaultDate || todayIsoDate();
+          let explicitDateProvided = false;
 
-          if (parts.length === 2) {
-            [chapterNoRaw, tgUrlRaw] = parts;
-          } else if (parts.length === 3) {
-            [chapterNoRaw, title, tgUrlRaw] = parts;
-          } else if (parts.length >= 4) {
-            [chapterNoRaw, title, tgUrlRaw, uploadDate] = parts;
-            uploadDate = uploadDate || defaultDate || todayIsoDate();
+          const urlOnly = sanitizeHttpUrl(line);
+          if (urlOnly) {
+            if (startInvalid) {
+              return { lineNo: index + 1, raw: line, valid: false, action: "skip", error: "Start chapter # must be 0 or greater" };
+            }
+            chapterNoRaw = String(nextAutoNo);
+            tgUrlRaw = urlOnly;
+            nextAutoNo += 1;
           } else {
-            return { lineNo: index + 1, raw: line, valid: false, error: "Use 'number | url' format" };
+            const parts = detectBulkParts(line);
+            if (!parts) {
+              return { lineNo: index + 1, raw: line, valid: false, action: "skip", error: "Use 'num | url', CSV, TSV, or URL-only line" };
+            }
+
+            if (parts.length === 2) {
+              [chapterNoRaw, tgUrlRaw] = parts;
+            } else if (parts.length === 3) {
+              [chapterNoRaw, title, tgUrlRaw] = parts;
+              hasTitle = title !== "";
+            } else if (parts.length >= 4) {
+              [chapterNoRaw, title, tgUrlRaw, uploadDate] = parts;
+              hasTitle = title !== "";
+              explicitDateProvided = String(uploadDate || "").trim() !== "";
+              uploadDate = explicitDateProvided ? String(uploadDate).trim() : (defaultDate || todayIsoDate());
+            } else {
+              return { lineNo: index + 1, raw: line, valid: false, action: "skip", error: "Use 'number | url' format" };
+            }
           }
 
-          const chapterNo = Number(chapterNoRaw);
-          if (chapterNoRaw === "" || !Number.isFinite(chapterNo) || chapterNo < 0) {
-            return { lineNo: index + 1, raw: line, valid: false, error: `Invalid chapter # "${chapterNoRaw}"` };
+          if (!/^\d+(?:\.\d+)?$/.test(String(chapterNoRaw).trim())) {
+            return { lineNo: index + 1, raw: line, valid: false, action: "skip", error: `Invalid chapter # "${chapterNoRaw}"` };
           }
-          if (existingSet.has(chapterNo)) {
-            return { lineNo: index + 1, chapterNo, raw: line, valid: false, error: `Duplicate (Ch. ${chapterNo} already exists)` };
+          const chapterNo = Number(chapterNoRaw);
+          if (!Number.isFinite(chapterNo) || chapterNo < 0) {
+            return { lineNo: index + 1, raw: line, valid: false, action: "skip", error: `Invalid chapter # "${chapterNoRaw}"` };
+          }
+          if (explicitDateProvided && !isValidIsoDate(uploadDate)) {
+            return { lineNo: index + 1, chapterNo, raw: line, valid: false, action: "skip", error: `Invalid date "${uploadDate}" (use YYYY-MM-DD)` };
+          }
+          const existsAlready = existingSet.has(chapterNo);
+          if (existsAlready && !allowOverwrite) {
+            return { lineNo: index + 1, chapterNo, raw: line, valid: false, action: "skip", error: `Duplicate (Ch. ${chapterNo} already exists)` };
           }
           if (seenInBatch.has(chapterNo)) {
-            return { lineNo: index + 1, chapterNo, raw: line, valid: false, error: `Duplicate in pasted list` };
+            return { lineNo: index + 1, chapterNo, raw: line, valid: false, action: "skip", error: "Duplicate in pasted list" };
           }
           const safeUrl = sanitizeHttpUrl(tgUrlRaw);
           if (!safeUrl) {
-            return { lineNo: index + 1, chapterNo, raw: line, valid: false, error: "Invalid HTTP/HTTPS Telegram URL" };
+            return { lineNo: index + 1, chapterNo, raw: line, valid: false, action: "skip", error: "Invalid HTTP/HTTPS Telegram URL" };
           }
 
           seenInBatch.add(chapterNo);
@@ -2068,8 +2758,10 @@
             lineNo: index + 1,
             raw: line,
             valid: true,
+            action: existsAlready ? "update" : "create",
             chapterNo,
             title,
+            hasTitle,
             tgUrl: safeUrl,
             uploadDate
           };
@@ -2084,31 +2776,40 @@
           throw new Error("Backup JSON must include a 'series' array.");
         }
 
-        const normalizedSeries = [];
+        const seriesMap = new Map();
         for (const item of rawData.series) {
           if (!item || typeof item !== "object") continue;
           const id = slugify(item.id || item.title || "");
           const title = String(item.title || "").trim();
           if (!id || !title) continue;
 
-          const chapters = Array.isArray(item.chapters)
-            ? item.chapters
-                .map((ch) => {
-                  const chapterNo = Number(ch && ch.chapterNo);
-                  const tgUrl = sanitizeHttpUrl(ch && ch.tgUrl);
-                  if (!Number.isFinite(chapterNo) || !tgUrl) return null;
-                  return {
-                    docId: String((ch && ch.docId) || makeChapterDocId(chapterNo)),
-                    chapterNo,
-                    title: String((ch && ch.title) || "").trim(),
-                    tgUrl,
-                    uploadDate: String((ch && ch.uploadDate) || todayIsoDate()).trim()
-                  };
-                })
-                .filter(Boolean)
-            : [];
+          const chapterMap = new Map();
+          if (Array.isArray(item.chapters)) {
+            for (const ch of item.chapters) {
+              const rawNo = ch && ch.chapterNo;
+              if (rawNo === null || rawNo === undefined || rawNo === "") continue;
+              const chapterNo = Number(rawNo);
+              const tgUrl = sanitizeHttpUrl(ch && ch.tgUrl);
+              if (!Number.isFinite(chapterNo) || chapterNo < 0 || !tgUrl) continue;
+              const docId = String((ch && ch.docId) || makeChapterDocId(chapterNo));
+              chapterMap.set(docId, {
+                docId,
+                chapterNo,
+                title: String((ch && ch.title) || "").trim(),
+                tgUrl,
+                uploadDate: String((ch && ch.uploadDate) || todayIsoDate()).trim()
+              });
+            }
+          }
+          const chapters = Array.from(chapterMap.values());
+          const stats = computeSeriesChapterStats(chapters);
+          const publishAtMs = timestampToMs(item.publishAt ?? item.publishAtMs);
+          const hasExplicitCount = item.chapterCount !== null && item.chapterCount !== "" && item.chapterCount !== undefined;
+          const rawExplicitCount = hasExplicitCount ? Number(item.chapterCount) : NaN;
+          const hasExplicitLatest = item.latestChapterNo !== null && item.latestChapterNo !== "" && item.latestChapterNo !== undefined;
+          const rawExplicitLatest = hasExplicitLatest ? Number(item.latestChapterNo) : NaN;
 
-          normalizedSeries.push({
+          seriesMap.set(id, {
             id,
             title,
             altTitle: String(item.altTitle || "").trim(),
@@ -2116,13 +2817,20 @@
             bannerUrl: sanitizeHttpUrl(item.bannerUrl),
             status: normalizeStatus(item.status),
             genre: normalizeGenres(item.genre),
+            tags: normalizeGenres(item.tags),
             rating: String(item.rating ?? "").trim(),
             description: String(item.description || "").trim(),
             isFeatured: Boolean(item.isFeatured),
+            isDraft: Boolean(item.isDraft),
+            publishAt: publishAtMs ? new Date(publishAtMs).toISOString() : null,
+            publishAtMs,
+            chapterCount: chapters.length > 0 ? stats.chapterCount : (Number.isFinite(rawExplicitCount) && rawExplicitCount >= 0 ? rawExplicitCount : 0),
+            latestChapterNo: chapters.length > 0 ? stats.latestChapterNo : (Number.isFinite(rawExplicitLatest) && rawExplicitLatest >= 0 ? rawExplicitLatest : null),
             chapters
           });
         }
 
+        const normalizedSeries = Array.from(seriesMap.values());
         if (normalizedSeries.length === 0) {
           throw new Error("No valid series records found inside backup JSON.");
         }
@@ -2143,12 +2851,38 @@
       // APPLICATION STATE
       // =========================================================================
 
+      function safeGetStorage(key, fallback = "") {
+        try {
+          return localStorage.getItem(key) || fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      const chaptersInFlightBySeries = new Map();
+
       const state = {
         user: null,
         activeTab: "dashboard",
         seriesList: [],
         chaptersBySeries: {},
+        chaptersLoadedBySeries: {},
+        allChaptersLoaded: false,
         loadingData: false,
+        loadingChapters: false,
+        reportsList: [],
+        reportsLoaded: false,
+        loadingReports: false,
+        reportsFilter: "open",
         seriesSearch: "",
         seriesStatusFilter: "All",
         chapterFilterSeriesId: "",
@@ -2157,11 +2891,17 @@
         editingSeriesId: null,
         slugManuallyEdited: false,
         draftGenres: [],
+        draftTags: [],
         editingChapter: null,
         modalSeriesId: "",
         bulkSeriesId: "",
         bulkParsedRows: [],
-        pendingConfirmAction: null
+        pendingConfirmAction: null,
+        chapterTabReqId: 0,
+        chapterModalReqId: 0,
+        bulkModalReqId: 0,
+        healthScanCancelled: false,
+        lastBackupAt: safeGetStorage(STORAGE_KEY_LAST_BACKUP, "")
       };
 
       // =========================================================================
@@ -2183,6 +2923,9 @@
         settingsAdminEmail: $("settingsAdminEmail"),
         logoutBtn: $("logoutBtn"),
         settingsLogoutBtn: $("settingsLogoutBtn"),
+        reportsBadge: $("reportsBadge"),
+        dashBackupBanner: $("dashBackupBanner"),
+        dashBackupBannerText: $("dashBackupBannerText"),
         statTotalSeries: $("statTotalSeries"),
         statFeaturedSeries: $("statFeaturedSeries"),
         statTotalChapters: $("statTotalChapters"),
@@ -2193,11 +2936,16 @@
         seriesSearchInput: $("seriesSearchInput"),
         seriesStatusFilterRow: $("seriesStatusFilterRow"),
         seriesListContainer: $("seriesListContainer"),
+        loadAllChaptersBtn: $("loadAllChaptersBtn"),
         chapterFilterSeriesInput: $("chapterFilterSeriesInput"),
         chapterFilterSeriesList: $("chapterFilterSeriesList"),
         chapterSearchInput: $("chapterSearchInput"),
         chapterSortToggleBtn: $("chapterSortToggleBtn"),
+        chapterGapBanner: $("chapterGapBanner"),
         chaptersListContainer: $("chaptersListContainer"),
+        reportsFilterRow: $("reportsFilterRow"),
+        reportsRefreshBtn: $("reportsRefreshBtn"),
+        reportsListContainer: $("reportsListContainer"),
         seriesModal: $("seriesModal"),
         seriesModalTitle: $("seriesModalTitle"),
         seriesForm: $("seriesForm"),
@@ -2211,10 +2959,16 @@
         seriesGenreInput: $("seriesGenreInput"),
         genreTagsList: $("genreTagsList"),
         presetGenresRow: $("presetGenresRow"),
+        seriesShelfTagInput: $("seriesShelfTagInput"),
+        shelfTagsList: $("shelfTagsList"),
+        presetShelfTagsRow: $("presetShelfTagsRow"),
         seriesStatusSelect: $("seriesStatusSelect"),
         seriesRatingInput: $("seriesRatingInput"),
         seriesDescriptionInput: $("seriesDescriptionInput"),
         seriesFeaturedInput: $("seriesFeaturedInput"),
+        seriesDraftInput: $("seriesDraftInput"),
+        seriesPublishAtInput: $("seriesPublishAtInput"),
+        readerCardPreview: $("readerCardPreview"),
         seriesFormError: $("seriesFormError"),
         seriesSaveBtn: $("seriesSaveBtn"),
         chapterModal: $("chapterModal"),
@@ -2228,12 +2982,15 @@
         chapterTgUrlInput: $("chapterTgUrlInput"),
         chapterTestLinkBtn: $("chapterTestLinkBtn"),
         chapterFormError: $("chapterFormError"),
+        chapterSaveNextBtn: $("chapterSaveNextBtn"),
         chapterSaveBtn: $("chapterSaveBtn"),
         bulkModal: $("bulkModal"),
         bulkForm: $("bulkForm"),
         bulkSeriesSearchInput: $("bulkSeriesSearchInput"),
         bulkSeriesList: $("bulkSeriesList"),
         bulkDateInput: $("bulkDateInput"),
+        bulkStartNoInput: $("bulkStartNoInput"),
+        bulkOverwriteCheckbox: $("bulkOverwriteCheckbox"),
         bulkTextarea: $("bulkTextarea"),
         bulkPreviewWrap: $("bulkPreviewWrap"),
         bulkPreviewSummary: $("bulkPreviewSummary"),
@@ -2246,15 +3003,24 @@
         confirmCascadeWrap: $("confirmCascadeWrap"),
         confirmCascadeCheckbox: $("confirmCascadeCheckbox"),
         confirmActionBtn: $("confirmActionBtn"),
+        backupReminderBanner: $("backupReminderBanner"),
         exportBackupBtn: $("exportBackupBtn"),
         importBackupBtn: $("importBackupBtn"),
         importBackupInput: $("importBackupInput"),
+        exportCatalogSnapshotBtn: $("exportCatalogSnapshotBtn"),
+        sitemapBaseUrlInput: $("sitemapBaseUrlInput"),
+        exportSitemapBtn: $("exportSitemapBtn"),
+        recalcCountsBtn: $("recalcCountsBtn"),
+        healthScanBtn: $("healthScanBtn"),
+        healthScanCancelBtn: $("healthScanCancelBtn"),
+        healthScanStatus: $("healthScanStatus"),
+        healthScanResults: $("healthScanResults"),
         dashRefreshBtn: $("dashRefreshBtn"),
         settingsRefreshBtn: $("settingsRefreshBtn"),
         toastContainer: $("toastContainer")
       };
 
-      // Global safe image fallback handler (prevents broken image icons and inline JS injection)
+      // Global safe image fallback handler (replaces only the <img> so sibling badges/ratings remain intact)
       document.addEventListener(
         "error",
         (event) => {
@@ -2262,7 +3028,9 @@
           if (!target || target.tagName !== "IMG") return;
           const fallback = target.getAttribute("data-fallback-text");
           if (fallback && target.parentElement) {
-            target.parentElement.textContent = fallback;
+            const span = document.createElement("span");
+            span.textContent = fallback;
+            target.replaceWith(span);
           } else {
             target.style.visibility = "hidden";
           }
@@ -2300,6 +3068,10 @@
           els.loginView.classList.remove("view-hidden");
           state.seriesList = [];
           state.chaptersBySeries = {};
+          state.chaptersLoadedBySeries = {};
+          state.allChaptersLoaded = false;
+          state.reportsList = [];
+          state.reportsLoaded = false;
           return;
         }
 
@@ -2308,7 +3080,8 @@
         const emailText = user.email || "Admin";
         els.adminEmailLabel.textContent = emailText;
         els.settingsAdminEmail.textContent = emailText;
-        await loadAllData();
+        await loadSeriesOnly();
+        loadReports(false).catch(() => {});
       });
 
       els.loginForm.addEventListener("submit", async (event) => {
@@ -2352,10 +3125,65 @@
       els.settingsLogoutBtn.addEventListener("click", handleLogout);
 
       // =========================================================================
-      // FIRESTORE LOAD & BATCH HELPERS
+      // FIRESTORE QUOTA-OPTIMIZED LOADERS, LAZY CHAPTERS & BATCH HELPERS
       // =========================================================================
 
-      async function loadAllData() {
+      function mapSeriesRecord(docSnap) {
+        const d = docSnap.data() || {};
+        const rawCount = Number(d.chapterCount);
+        const rawLatest = Number(d.latestChapterNo);
+        const publishAtMs = timestampToMs(d.publishAt);
+        return {
+          id: docSnap.id,
+          title: String(d.title || docSnap.id).trim(),
+          altTitle: String(d.altTitle || "").trim(),
+          coverUrl: sanitizeHttpUrl(d.coverUrl),
+          bannerUrl: sanitizeHttpUrl(d.bannerUrl),
+          status: normalizeStatus(d.status),
+          genre: normalizeGenres(d.genre),
+          tags: normalizeGenres(d.tags),
+          rating: d.rating !== undefined && d.rating !== null ? String(d.rating).trim() : "",
+          description: String(d.description || "").trim(),
+          isFeatured: Boolean(d.isFeatured),
+          isDraft: Boolean(d.isDraft),
+          publishAt: publishAtMs ? new Date(publishAtMs).toISOString() : null,
+          publishAtMs,
+          chapterCount: Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : null,
+          latestChapterNo: Number.isFinite(rawLatest) && rawLatest >= 0 ? rawLatest : null,
+          author: String(d.author || "").trim(),
+          views: Number.isFinite(Number(d.views)) && Number(d.views) >= 0 ? Number(d.views) : 0,
+          updatedAtMs: timestampToMs(d.updatedAt) || timestampToMs(d.createdAt),
+          createdAtMs: timestampToMs(d.createdAt)
+        };
+      }
+
+      function getSeriesChapterCount(series) {
+        if (!series) return 0;
+        if (state.chaptersLoadedBySeries[series.id]) {
+          return (state.chaptersBySeries[series.id] || []).length;
+        }
+        return series.chapterCount !== null && series.chapterCount !== undefined
+          ? series.chapterCount
+          : (state.chaptersBySeries[series.id] || []).length;
+      }
+
+      function syncSeriesCountersLocal(seriesId, chapters, touchUpdatedAt = true) {
+        const stats = computeSeriesChapterStats(chapters);
+        const idx = state.seriesList.findIndex((s) => s.id === seriesId);
+        if (idx === -1) return stats;
+        state.seriesList[idx] = {
+          ...state.seriesList[idx],
+          chapterCount: stats.chapterCount,
+          latestChapterNo: stats.latestChapterNo,
+          updatedAtMs: touchUpdatedAt ? Date.now() : state.seriesList[idx].updatedAtMs
+        };
+        if (touchUpdatedAt) {
+          state.seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+        }
+        return stats;
+      }
+
+      async function loadSeriesOnly() {
         if (!state.user) return;
         state.loadingData = true;
         renderAll();
@@ -2370,60 +3198,130 @@
 
           const seriesList = [];
           seriesSnap.forEach((docSnap) => {
-            const d = docSnap.data() || {};
-            seriesList.push({
-              id: docSnap.id,
-              title: String(d.title || docSnap.id).trim(),
-              altTitle: String(d.altTitle || "").trim(),
-              coverUrl: sanitizeHttpUrl(d.coverUrl),
-              bannerUrl: sanitizeHttpUrl(d.bannerUrl),
-              status: normalizeStatus(d.status),
-              genre: normalizeGenres(d.genre),
-              rating: d.rating !== undefined && d.rating !== null ? String(d.rating).trim() : "",
-              description: String(d.description || "").trim(),
-              isFeatured: Boolean(d.isFeatured),
-              updatedAtMs: timestampToMs(d.updatedAt) || timestampToMs(d.createdAt),
-              createdAtMs: timestampToMs(d.createdAt)
-            });
+            seriesList.push(mapSeriesRecord(docSnap));
           });
           seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
-
-          const chaptersBySeries = {};
-          await Promise.all(
-            seriesList.map(async (s) => {
-              const chSnap = await getDocs(collection(db, "series", s.id, "chapters"));
-              const chapters = [];
-              chSnap.forEach((cSnap) => {
-                const cd = cSnap.data() || {};
-                const chapterNo = Number(cd.chapterNo);
-                if (!Number.isFinite(chapterNo)) return;
-                chapters.push({
-                  docId: cSnap.id,
-                  seriesId: s.id,
-                  chapterNo,
-                  title: String(cd.title || "").trim(),
-                  tgUrl: sanitizeHttpUrl(cd.tgUrl),
-                  uploadDate: formatDateInputValue(cd.uploadDate || cd.createdAt),
-                  createdAtMs: timestampToMs(cd.createdAt)
-                });
-              });
-              chapters.sort((a, b) => b.chapterNo - a.chapterNo);
-              chaptersBySeries[s.id] = chapters;
-            })
-          );
-
           state.seriesList = seriesList;
-          state.chaptersBySeries = chaptersBySeries;
         } catch (err) {
-          console.error("Admin load error:", err);
-          showToast("Error loading Firestore data. Check security rules.", "error");
+          console.error("Admin series load error:", err);
+          if (err && (err.code === "permission-denied" || String(err.message || "").includes("Missing or insufficient permissions"))) {
+            showToast("This account is not authorized to access admin data.", "error");
+            try { await signOut(auth); } catch {}
+            return;
+          }
+          showToast("Error loading Firestore series. Check security rules.", "error");
         } finally {
           state.loadingData = false;
           renderAll();
         }
       }
 
+      async function ensureChaptersLoaded(seriesId, force = false, options = {}) {
+        const throwOnError = Boolean(options && options.throwOnError);
+        if (!state.user || !seriesId) return [];
+        if (state.chaptersLoadedBySeries[seriesId] && !force) {
+          return state.chaptersBySeries[seriesId] || [];
+        }
+        if (!force && chaptersInFlightBySeries.has(seriesId)) {
+          return chaptersInFlightBySeries.get(seriesId);
+        }
+        const promise = (async () => {
+          try {
+            const chSnap = await getDocs(collection(db, "series", seriesId, "chapters"));
+            const chapters = [];
+            chSnap.forEach((cSnap) => {
+              const cd = cSnap.data() || {};
+              const chapterNo = Number(cd.chapterNo);
+              if (!Number.isFinite(chapterNo)) return;
+              const rawTgUrl = String(cd.tgUrl ?? "").trim();
+              chapters.push({
+                docId: cSnap.id,
+                seriesId,
+                chapterNo,
+                title: String(cd.title || "").trim(),
+                rawTgUrl,
+                tgUrl: sanitizeHttpUrl(rawTgUrl),
+                uploadDate: formatDateInputValue(cd.uploadDate || cd.createdAt),
+                createdAtMs: timestampToMs(cd.createdAt)
+              });
+            });
+            chapters.sort((a, b) => b.chapterNo - a.chapterNo);
+            state.chaptersBySeries[seriesId] = chapters;
+            state.chaptersLoadedBySeries[seriesId] = true;
+            return chapters;
+          } catch (err) {
+            console.error(`Chapters load error (${seriesId}):`, err);
+            showToast(`Failed to load chapters for ${seriesId}.`, "error");
+            if (throwOnError) throw err;
+            return state.chaptersBySeries[seriesId] || [];
+          } finally {
+            chaptersInFlightBySeries.delete(seriesId);
+          }
+        })();
+        chaptersInFlightBySeries.set(seriesId, promise);
+        return promise;
+      }
+
+      async function ensureAllChaptersLoaded(force = false) {
+        if (!state.user) return;
+        if (state.allChaptersLoaded && !force) return;
+        state.loadingChapters = true;
+        renderChaptersTab();
+        try {
+          await Promise.all(state.seriesList.map((s) => ensureChaptersLoaded(s.id, force)));
+          state.allChaptersLoaded = true;
+        } finally {
+          state.loadingChapters = false;
+          renderAll();
+        }
+      }
+
+      async function loadAllData() {
+        await loadSeriesOnly();
+        await ensureAllChaptersLoaded(true);
+      }
+
+      async function loadReports(force = false) {
+        if (!state.user) return;
+        if (state.reportsLoaded && !force) return;
+        state.loadingReports = true;
+        renderReportsTab();
+        try {
+          let snap;
+          try {
+            snap = await getDocs(query(collection(db, "reports"), orderBy("createdAt", "desc")));
+          } catch {
+            snap = await getDocs(collection(db, "reports"));
+          }
+          const list = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data() || {};
+            list.push({
+              id: docSnap.id,
+              seriesId: String(d.seriesId || "").trim(),
+              seriesTitle: String(d.seriesTitle || d.seriesId || "Unknown").trim(),
+              chapterNo: Number(d.chapterNo),
+              chapterTitle: String(d.chapterTitle || "").trim(),
+              tgUrl: sanitizeHttpUrl(d.tgUrl),
+              reason: String(d.reason || "Broken link").trim(),
+              status: String(d.status || "open").toLowerCase() === "resolved" ? "resolved" : "open",
+              createdAtMs: timestampToMs(d.createdAt)
+            });
+          });
+          list.sort((a, b) => b.createdAtMs - a.createdAtMs);
+          state.reportsList = list;
+          state.reportsLoaded = true;
+        } catch (err) {
+          console.error("Reports load error:", err);
+          showToast("Could not load reports. Check Firestore rules for 'reports'.", "error");
+        } finally {
+          state.loadingReports = false;
+          renderReportsTab();
+        }
+      }
+
       async function commitBatchChunks(ops) {
+        let committedOps = 0;
         for (let i = 0; i < ops.length; i += BATCH_CHUNK_SIZE) {
           const chunk = ops.slice(i, i + BATCH_CHUNK_SIZE);
           const batch = writeBatch(db);
@@ -2434,7 +3332,16 @@
               batch.delete(op.ref);
             }
           }
-          await batch.commit();
+          try {
+            await batch.commit();
+            committedOps += chunk.length;
+          } catch (err) {
+            if (err && typeof err === "object") {
+              err.committedOps = committedOps;
+              err.totalOps = ops.length;
+            }
+            throw err;
+          }
         }
       }
 
@@ -2448,11 +3355,47 @@
         return list;
       }
 
+      function downloadTextFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderBackupReminder() {
+        const stale = isBackupStale(state.lastBackupAt);
+        const ms = timestampToMs(state.lastBackupAt);
+        if (!ms) {
+          els.backupReminderBanner.textContent = "No backup exported yet from this browser — export a JSON backup soon.";
+          els.backupReminderBanner.classList.add("stale");
+          els.dashBackupBannerText.textContent = "Backup reminder: you haven't exported a JSON backup yet on this device.";
+          els.dashBackupBanner.classList.remove("view-hidden");
+        } else {
+          const daysAgo = Math.max(0, Math.floor((Date.now() - ms) / 86400000));
+          const label = new Date(ms).toLocaleDateString();
+          els.backupReminderBanner.textContent = stale
+            ? `Last backup: ${label} (${daysAgo} days ago — consider exporting a fresh copy).`
+            : `Last backup: ${label} (${daysAgo === 0 ? "today" : `${daysAgo}d ago`}).`;
+          els.backupReminderBanner.classList.toggle("stale", stale);
+          if (stale) {
+            els.dashBackupBannerText.textContent = `Backup reminder: last export was ${daysAgo} days ago (${label}).`;
+            els.dashBackupBanner.classList.remove("view-hidden");
+          } else {
+            els.dashBackupBanner.classList.add("view-hidden");
+          }
+        }
+      }
+
       // =========================================================================
       // TABS & RENDERERS
       // =========================================================================
 
-      function switchTab(tabName) {
+      async function switchTab(tabName) {
         state.activeTab = tabName;
         document.querySelectorAll(".tab-btn").forEach((btn) => {
           const active = btn.getAttribute("data-tab") === tabName;
@@ -2462,15 +3405,37 @@
         $("tabDashboard").classList.toggle("view-hidden", tabName !== "dashboard");
         $("tabSeries").classList.toggle("view-hidden", tabName !== "series");
         $("tabChapters").classList.toggle("view-hidden", tabName !== "chapters");
+        $("tabReports").classList.toggle("view-hidden", tabName !== "reports");
         $("tabSettings").classList.toggle("view-hidden", tabName !== "settings");
+
+        if (tabName === "chapters") {
+          if (state.chapterFilterSeriesId) {
+            const reqId = ++state.chapterTabReqId;
+            const targetSeriesId = state.chapterFilterSeriesId;
+            state.loadingChapters = true;
+            renderChaptersTab();
+            await ensureChaptersLoaded(targetSeriesId);
+            if (reqId !== state.chapterTabReqId || state.chapterFilterSeriesId !== targetSeriesId) return;
+            state.loadingChapters = false;
+            renderChaptersTab();
+          }
+        } else if (tabName === "reports") {
+          await loadReports(false);
+        } else if (tabName === "settings") {
+          renderBackupReminder();
+        }
+      }
+
+      function renderPublishBadges(s) {
+        const badge = formatPublishBadge(s);
+        if (badge === "DRAFT") return `<span class="draft-pill">DRAFT</span>`;
+        if (badge === "SCHEDULED") return `<span class="scheduled-pill">SCHEDULED</span>`;
+        return "";
       }
 
       function renderStatsAndDashboard() {
         const totalSeries = state.seriesList.length;
-        const totalChapters = state.seriesList.reduce(
-          (sum, s) => sum + (state.chaptersBySeries[s.id] || []).length,
-          0
-        );
+        const totalChapters = state.seriesList.reduce((sum, s) => sum + getSeriesChapterCount(s), 0);
         const ongoing = state.seriesList.filter((s) => s.status === "Ongoing").length;
         const completed = state.seriesList.filter((s) => s.status === "Completed").length;
         const hiatus = state.seriesList.filter((s) => s.status === "Hiatus").length;
@@ -2483,6 +3448,7 @@
         els.statOngoingSeries.textContent = String(ongoing);
         els.statHiatusDropped.textContent = `${hiatus} hiatus · ${dropped} dropped`;
         els.statCompletedSeries.textContent = String(completed);
+        renderBackupReminder();
 
         if (state.loadingData) {
           els.dashboardRecentContainer.innerHTML = `<div style="display:flex;align-items:center;gap:10px;color:var(--text-secondary);padding:12px 0;"><div class="spinner spinner-sm"></div> Loading Firestore records...</div>`;
@@ -2515,14 +3481,14 @@
               <tbody>
                 ${recent
                   .map((s) => {
-                    const count = (state.chaptersBySeries[s.id] || []).length;
+                    const count = getSeriesChapterCount(s);
                     return `
                       <tr>
                         <td class="cell-primary">
                           <div class="series-cell">
                             ${s.coverUrl ? `<img class="thumb-mini" src="${escapeHtml(s.coverUrl)}" alt="" referrerpolicy="no-referrer" />` : `<div class="thumb-mini" style="display:grid;place-items:center;color:var(--text-muted);font-size:0.68rem;">IMG</div>`}
                             <div style="min-width:0;">
-                              <div class="cell-title">${escapeHtml(s.title)} ${s.isFeatured ? `<span class="featured-pill">Featured</span>` : ""}</div>
+                              <div class="cell-title">${escapeHtml(s.title)} ${s.isFeatured ? `<span class="featured-pill">Featured</span>` : ""}${renderPublishBadges(s)}</div>
                               <div class="cell-sub">${escapeHtml(s.genre.join(", ") || s.id)}</div>
                             </div>
                           </div>
@@ -2555,7 +3521,7 @@
         const filtered = state.seriesList.filter((s) => {
           if (state.seriesStatusFilter !== "All" && s.status !== state.seriesStatusFilter) return false;
           if (!q) return true;
-          return [s.title, s.altTitle, s.id, ...s.genre].join(" ").toLowerCase().includes(q);
+          return [s.title, s.altTitle, s.id, ...s.genre, ...(s.tags || [])].join(" ").toLowerCase().includes(q);
         });
 
         if (state.seriesList.length === 0) {
@@ -2594,24 +3560,31 @@
               <tbody>
                 ${filtered
                   .map((s) => {
-                    const count = (state.chaptersBySeries[s.id] || []).length;
+                    const count = getSeriesChapterCount(s);
+                    const statusClass = getStatusBadgeClass(s.status);
                     return `
                       <tr>
                         <td class="cell-primary">
                           <div class="series-cell">
                             ${s.coverUrl ? `<img class="thumb-mini" src="${escapeHtml(s.coverUrl)}" alt="" referrerpolicy="no-referrer" />` : `<div class="thumb-mini" style="display:grid;place-items:center;color:var(--text-muted);font-size:0.68rem;">IMG</div>`}
                             <div style="min-width:0;">
-                              <div class="cell-title">${escapeHtml(s.title)} ${s.isFeatured ? `<span class="featured-pill">Featured</span>` : ""}</div>
-                              <div class="cell-sub">${escapeHtml(s.id)}${s.genre.length ? ` · ${escapeHtml(s.genre.slice(0, 3).join(", "))}` : ""}</div>
+                              <div class="cell-title">${escapeHtml(s.title)} ${s.isFeatured ? `<span class="featured-pill">Featured</span>` : ""}${renderPublishBadges(s)}</div>
+                              <div class="cell-sub">${escapeHtml(s.id)}${s.genre.length ? ` · ${escapeHtml(s.genre.slice(0, 3).join(", "))}` : ""}${s.tags && s.tags.length ? ` · #${escapeHtml(s.tags.join(" #"))}` : ""}</div>
                             </div>
                           </div>
                         </td>
-                        <td data-label="Status"><span class="status-badge ${getStatusBadgeClass(s.status)}">${escapeHtml(s.status)}</span></td>
-                        <td data-label="Chapters" class="tabular-nums">${count}</td>
+                        <td data-label="Status">
+                          <select class="inline-status-select ${statusClass}" data-quick-status="${escapeHtml(s.id)}" aria-label="Change status for ${escapeHtml(s.title)}">
+                            ${VALID_STATUSES.map((st) => `<option value="${st}" ${s.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                          </select>
+                        </td>
+                        <td data-label="Chapters" class="tabular-nums"><span>${count}${s.latestChapterNo !== null ? ` <small style="color:var(--text-muted);">(Ch. ${escapeHtml(s.latestChapterNo)})</small>` : ""}</span></td>
                         <td data-label="Rating" class="tabular-nums">${s.rating ? `★ ${escapeHtml(s.rating)}` : "—"}</td>
                         <td class="cell-actions">
                           <div class="row-actions">
+                            <a href="./index.html#series/${encodeURIComponent(s.id)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" title="View live on public site">View Live ↗</a>
                             <button type="button" class="btn btn-ghost btn-sm" data-action="view-series-chapters" data-series-id="${escapeHtml(s.id)}">Chapters</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-action="duplicate-series" data-series-id="${escapeHtml(s.id)}">Duplicate</button>
                             <button type="button" class="btn btn-secondary btn-sm" data-action="edit-series" data-series-id="${escapeHtml(s.id)}">Edit</button>
                             <button type="button" class="btn btn-danger btn-sm" data-action="delete-series" data-series-id="${escapeHtml(s.id)}">Delete</button>
                           </div>
@@ -2629,8 +3602,10 @@
       function renderChaptersTab() {
         els.chapterSortToggleBtn.textContent =
           state.chapterSort === "desc" ? "Sort: Newest First" : "Sort: Oldest First";
+        els.loadAllChaptersBtn.textContent = state.allChaptersLoaded ? "Refresh All Chapters" : "Load All Chapters";
+        els.chapterGapBanner.classList.add("view-hidden");
 
-        if (state.loadingData) {
+        if (state.loadingData || state.loadingChapters) {
           els.chaptersListContainer.innerHTML = `<div class="empty-state"><div class="spinner" style="margin: 0 auto 12px;"></div><p style="margin:0;">Loading chapters...</p></div>`;
           return;
         }
@@ -2644,6 +3619,33 @@
             </div>
           `;
           return;
+        }
+
+        const loadedCount = Object.keys(state.chaptersLoadedBySeries).length;
+        if (!state.chapterFilterSeriesId && loadedCount === 0) {
+          els.chaptersListContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>Chapters load on demand to save Firestore reads</h3>
+              <p>Pick a series from the dropdown above to inspect and manage its chapters, or load every series' chapters at once.</p>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="emptyLoadAllChaptersBtn">Load All Chapters (${state.seriesList.length} series)</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="add-chapter">+ Add Chapter</button>
+              </div>
+            </div>
+          `;
+          const btn = $("emptyLoadAllChaptersBtn");
+          if (btn) btn.addEventListener("click", () => ensureAllChaptersLoaded(false));
+          return;
+        }
+
+        if (state.chapterFilterSeriesId && state.chaptersLoadedBySeries[state.chapterFilterSeriesId]) {
+          const gaps = findMissingChapterGaps(state.chaptersBySeries[state.chapterFilterSeriesId] || []);
+          if (gaps.length > 0) {
+            const shown = gaps.slice(0, 12).join(", ");
+            const suffix = gaps.length > 12 ? `, +${gaps.length - 12} more` : "";
+            els.chapterGapBanner.innerHTML = `<span><strong>Missing chapter gap(s) detected:</strong> Ch. ${escapeHtml(shown)}${escapeHtml(suffix)}</span>`;
+            els.chapterGapBanner.classList.remove("view-hidden");
+          }
         }
 
         let rows = state.chapterFilterSeriesId
@@ -2723,10 +3725,90 @@
         `;
       }
 
+      function renderReportsTab() {
+        const openCount = state.reportsList.filter((r) => r.status === "open").length;
+        if (openCount > 0) {
+          els.reportsBadge.textContent = String(openCount);
+          els.reportsBadge.classList.remove("view-hidden");
+        } else {
+          els.reportsBadge.classList.add("view-hidden");
+        }
+
+        if (state.loadingReports) {
+          els.reportsListContainer.innerHTML = `<div class="empty-state"><div class="spinner" style="margin: 0 auto 12px;"></div><p style="margin:0;">Loading broken-link reports...</p></div>`;
+          return;
+        }
+
+        if (!state.reportsLoaded) {
+          els.reportsListContainer.innerHTML = `<div class="empty-state"><h3>Reports load on demand</h3><p>Click Refresh Reports to check reader submissions.</p></div>`;
+          return;
+        }
+
+        const filtered = state.reportsList.filter((r) =>
+          state.reportsFilter === "all" ? true : r.status === state.reportsFilter
+        );
+
+        if (filtered.length === 0) {
+          els.reportsListContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>No ${state.reportsFilter === "all" ? "" : `${state.reportsFilter} `}reports</h3>
+              <p>${state.reportsFilter === "open" ? "Everything looks healthy! Reader-reported broken links appear here." : "No reports match this filter."}</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.reportsListContainer.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reported Chapter</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Reported</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered
+                  .map(
+                    (r) => `
+                      <tr>
+                        <td class="cell-primary">
+                          <div class="cell-title">${escapeHtml(r.seriesTitle)} · Ch. ${escapeHtml(Number.isFinite(r.chapterNo) ? r.chapterNo : "?")}</div>
+                          <div class="cell-sub">${escapeHtml(r.chapterTitle || r.seriesId)}</div>
+                        </td>
+                        <td data-label="Reason">${escapeHtml(r.reason)}</td>
+                        <td data-label="Status">
+                          <span class="status-badge ${r.status === "resolved" ? "report-status-resolved" : "report-status-open"}">
+                            ${r.status === "resolved" ? "Resolved" : "Open"}
+                          </span>
+                        </td>
+                        <td data-label="Reported" class="tabular-nums">${r.createdAtMs ? escapeHtml(new Date(r.createdAtMs).toLocaleDateString()) : "—"}</td>
+                        <td class="cell-actions">
+                          <div class="row-actions">
+                            ${r.tgUrl ? `<a href="${escapeHtml(r.tgUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Link ↗</a>` : ""}
+                            <button type="button" class="btn btn-secondary btn-sm" data-action="report-edit-chapter" data-series-id="${escapeHtml(r.seriesId)}" data-chapter-no="${escapeHtml(r.chapterNo)}">Edit Ch.</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-action="report-toggle-status" data-report-id="${escapeHtml(r.id)}">${r.status === "resolved" ? "Reopen" : "Resolve"}</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-action="report-delete" data-report-id="${escapeHtml(r.id)}">Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
       function renderAll() {
         renderStatsAndDashboard();
         renderSeriesTab();
         renderChaptersTab();
+        renderReportsTab();
       }
 
       // =========================================================================
@@ -2750,7 +3832,7 @@
               (s) => `
                 <button type="button" class="searchable-option ${selectedId === s.id ? "selected" : ""}" data-pick-id="${escapeHtml(s.id)}">
                   <span>${escapeHtml(s.title)}</span>
-                  <small>${(state.chaptersBySeries[s.id] || []).length} ch</small>
+                  <small>${getSeriesChapterCount(s)} ch</small>
                 </button>
               `
             )
@@ -2762,7 +3844,7 @@
         }
 
         inputEl.addEventListener("focus", () => {
-          renderOptions(inputEl.value);
+          renderOptions("");
           listEl.classList.remove("view-hidden");
         });
 
@@ -2776,7 +3858,7 @@
           if (!opt) return;
           const id = opt.getAttribute("data-pick-id") || "";
           const found = state.seriesList.find((s) => s.id === id);
-          inputEl.value = found ? found.title : allowAll ? "" : "";
+          inputEl.value = found ? found.title : "";
           listEl.classList.add("view-hidden");
           onSelect(id);
         });
@@ -2791,8 +3873,18 @@
       bindSearchableSeries(els.chapterFilterSeriesInput, els.chapterFilterSeriesList, {
         allowAll: true,
         getSelectedId: () => state.chapterFilterSeriesId,
-        onSelect: (id) => {
+        onSelect: async (id) => {
+          const reqId = ++state.chapterTabReqId;
           state.chapterFilterSeriesId = id;
+          if (id) {
+            state.loadingChapters = true;
+            renderChaptersTab();
+            await ensureChaptersLoaded(id);
+            if (reqId !== state.chapterTabReqId || state.chapterFilterSeriesId !== id) return;
+            state.loadingChapters = false;
+          } else {
+            state.loadingChapters = false;
+          }
           renderChaptersTab();
         }
       });
@@ -2800,16 +3892,25 @@
       bindSearchableSeries(els.chapterSeriesSearchInput, els.chapterModalSeriesList, {
         allowAll: false,
         getSelectedId: () => state.modalSeriesId,
-        onSelect: (id) => {
+        onSelect: async (id) => {
           state.modalSeriesId = id;
+          if (id) await ensureChaptersLoaded(id);
         }
       });
 
       bindSearchableSeries(els.bulkSeriesSearchInput, els.bulkSeriesList, {
         allowAll: false,
         getSelectedId: () => state.bulkSeriesId,
-        onSelect: (id) => {
+        onSelect: async (id) => {
+          const reqId = ++state.bulkModalReqId;
           state.bulkSeriesId = id;
+          if (id) {
+            await ensureChaptersLoaded(id);
+            if (reqId !== state.bulkModalReqId || state.bulkSeriesId !== id) return;
+            const chs = state.chaptersBySeries[id] || [];
+            const maxNo = chs.reduce((m, c) => (c.chapterNo > m ? c.chapterNo : m), 0);
+            els.bulkStartNoInput.value = String(Math.floor(maxNo) + 1);
+          }
           updateBulkPreview();
         }
       });
@@ -2825,6 +3926,9 @@
 
       function closeModal(id) {
         $(id).classList.add("view-hidden");
+        if (id === "confirmModal") {
+          state.pendingConfirmAction = null;
+        }
         const anyOpen = document.querySelectorAll(".modal-backdrop:not(.view-hidden)").length > 0;
         if (!anyOpen) document.body.classList.remove("modal-open");
       }
@@ -2840,7 +3944,7 @@
       });
 
       // =========================================================================
-      // SERIES MODAL & CRUD
+      // SERIES MODAL & CRUD (with Shelf Tags, Draft/Schedule & Live Reader Preview)
       // =========================================================================
 
       function renderGenreTags() {
@@ -2856,12 +3960,32 @@
           .join("");
       }
 
+      function renderShelfTags() {
+        els.shelfTagsList.innerHTML = state.draftTags
+          .map(
+            (t, i) => `
+              <span class="tag-pill" style="background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.36); color: #7dd3fc;">
+                #${escapeHtml(t)}
+                <button type="button" data-remove-shelf-tag="${i}" aria-label="Remove ${escapeHtml(t)}" style="color:#7dd3fc;">&times;</button>
+              </span>
+            `
+          )
+          .join("");
+      }
+
       function renderPresetGenres() {
         els.presetGenresRow.innerHTML = PRESET_GENRES.map(
           (g) => `<button type="button" class="preset-btn" data-add-preset="${escapeHtml(g)}">+ ${escapeHtml(g)}</button>`
         ).join("");
       }
       renderPresetGenres();
+
+      function renderPresetShelfTags() {
+        els.presetShelfTagsRow.innerHTML = PRESET_SHELF_TAGS.map(
+          (t) => `<button type="button" class="preset-btn" data-add-shelf-preset="${escapeHtml(t)}">+ #${escapeHtml(t)}</button>`
+        ).join("");
+      }
+      renderPresetShelfTags();
 
       function addDraftGenre(raw) {
         const additions = normalizeGenres(raw);
@@ -2871,6 +3995,18 @@
           }
         }
         renderGenreTags();
+        updateSeriesPreviews();
+      }
+
+      function addDraftShelfTag(raw) {
+        const additions = normalizeGenres(raw).map((t) => t.toLowerCase());
+        for (const t of additions) {
+          if (!state.draftTags.some((x) => x.toLowerCase() === t)) {
+            state.draftTags.push(t);
+          }
+        }
+        renderShelfTags();
+        updateSeriesPreviews();
       }
 
       function updateSeriesPreviews() {
@@ -2887,26 +4023,76 @@
         } else {
           els.seriesBannerPreview.textContent = els.seriesBannerUrlInput.value.trim() ? "Invalid URL" : "Optional banner preview";
         }
+
+        const previewTitle = els.seriesTitleInput.value.trim() || "Series Title";
+        const previewStatus = normalizeStatus(els.seriesStatusSelect.value);
+        const previewRating = els.seriesRatingInput.value.trim();
+        const existingSeries = state.editingSeriesId
+          ? state.seriesList.find((s) => s.id === state.editingSeriesId)
+          : null;
+        const chCount = existingSeries ? getSeriesChapterCount(existingSeries) : 0;
+        const pubState = formatPublishBadge({
+          isDraft: els.seriesDraftInput.checked,
+          publishAt: els.seriesPublishAtInput.value || null
+        });
+        els.readerCardPreview.innerHTML = `
+          <div class="reader-card-media">
+            ${coverUrl ? `<img src="${escapeHtml(coverUrl)}" data-fallback-text="No cover" alt="" referrerpolicy="no-referrer" />` : `<span>Cover preview</span>`}
+            <div class="reader-card-top">
+              <span class="reader-card-badge">${escapeHtml(pubState || previewStatus)}</span>
+              ${previewRating ? `<span class="reader-card-rating">★ ${escapeHtml(previewRating)}</span>` : ""}
+            </div>
+          </div>
+          <div class="reader-card-body">
+            <div class="reader-card-title">${escapeHtml(previewTitle)}</div>
+            <div class="reader-card-meta">${chCount > 0 ? `${chCount} Ch.` : "New series"}${state.draftGenres.length ? ` · ${escapeHtml(state.draftGenres[0])}` : ""}</div>
+            ${state.draftTags.length ? `<div class="reader-card-tags">${state.draftTags.slice(0, 2).map((t) => `<span class="reader-card-tag">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+          </div>
+        `;
       }
 
-      function openSeriesModal(series = null) {
-        state.editingSeriesId = series ? series.id : null;
-        state.slugManuallyEdited = Boolean(series);
-        els.seriesModalTitle.textContent = series ? `Edit: ${series.title}` : "Add New Series";
-        els.seriesTitleInput.value = series ? series.title : "";
-        els.seriesSlugInput.value = series ? series.id : "";
-        els.seriesSlugInput.disabled = Boolean(series);
+      function openSeriesModal(series = null, options = {}) {
+        const isDuplicate = Boolean(options && options.duplicate);
+        state.editingSeriesId = series && !isDuplicate ? series.id : null;
+        state.slugManuallyEdited = Boolean(series && !isDuplicate);
+        els.seriesModalTitle.textContent = isDuplicate
+          ? `Duplicate: ${series.title}`
+          : series
+            ? `Edit: ${series.title}`
+            : "Add New Series";
+        els.seriesTitleInput.value = series ? (isDuplicate ? `${series.title} (Copy)` : series.title) : "";
+        let initialSlug = "";
+        if (series) {
+          if (isDuplicate) {
+            const existingIds = new Set(state.seriesList.map((s) => s.id));
+            let candidate = `${series.id}-copy`;
+            let suffix = 2;
+            while (existingIds.has(candidate)) {
+              candidate = `${series.id}-copy-${suffix++}`;
+            }
+            initialSlug = candidate;
+          } else {
+            initialSlug = series.id;
+          }
+        }
+        els.seriesSlugInput.value = initialSlug;
+        els.seriesSlugInput.disabled = Boolean(series && !isDuplicate);
         els.seriesAltTitleInput.value = series ? series.altTitle : "";
         els.seriesCoverUrlInput.value = series ? series.coverUrl : "";
         els.seriesBannerUrlInput.value = series ? series.bannerUrl : "";
         state.draftGenres = series ? [...series.genre] : [];
+        state.draftTags = series && Array.isArray(series.tags) ? [...series.tags] : [];
         els.seriesGenreInput.value = "";
+        els.seriesShelfTagInput.value = "";
         els.seriesStatusSelect.value = series ? series.status : "Ongoing";
         els.seriesRatingInput.value = series ? series.rating : "";
         els.seriesDescriptionInput.value = series ? series.description : "";
-        els.seriesFeaturedInput.checked = series ? Boolean(series.isFeatured) : false;
+        els.seriesFeaturedInput.checked = isDuplicate ? false : series ? Boolean(series.isFeatured) : false;
+        els.seriesDraftInput.checked = isDuplicate ? true : series ? Boolean(series.isDraft) : false;
+        els.seriesPublishAtInput.value = series && !isDuplicate ? toDatetimeLocalValue(series.publishAtMs || series.publishAt) : "";
         els.seriesFormError.classList.add("view-hidden");
         renderGenreTags();
+        renderShelfTags();
         updateSeriesPreviews();
         openModal("seriesModal");
         els.seriesTitleInput.focus();
@@ -2916,6 +4102,7 @@
         if (!state.editingSeriesId && !state.slugManuallyEdited) {
           els.seriesSlugInput.value = slugify(els.seriesTitleInput.value);
         }
+        updateSeriesPreviews();
       });
 
       els.seriesSlugInput.addEventListener("input", () => {
@@ -2924,6 +4111,10 @@
 
       els.seriesCoverUrlInput.addEventListener("input", updateSeriesPreviews);
       els.seriesBannerUrlInput.addEventListener("input", updateSeriesPreviews);
+      els.seriesStatusSelect.addEventListener("change", updateSeriesPreviews);
+      els.seriesRatingInput.addEventListener("input", updateSeriesPreviews);
+      els.seriesDraftInput.addEventListener("change", updateSeriesPreviews);
+      els.seriesPublishAtInput.addEventListener("change", updateSeriesPreviews);
 
       els.seriesGenreInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === ",") {
@@ -2936,7 +4127,8 @@
         }
       });
 
-      els.seriesGenreInput.addEventListener("blur", () => {
+      els.seriesGenreInput.addEventListener("blur", (event) => {
+        if (event.relatedTarget && els.presetGenresRow.contains(event.relatedTarget)) return;
         const val = els.seriesGenreInput.value.trim();
         if (val) {
           addDraftGenre(val);
@@ -2950,12 +4142,56 @@
         const idx = Number(btn.getAttribute("data-remove-genre"));
         state.draftGenres.splice(idx, 1);
         renderGenreTags();
+        updateSeriesPreviews();
+      });
+
+      els.presetGenresRow.addEventListener("mousedown", (event) => {
+        if (event.target.closest("[data-add-preset]")) event.preventDefault();
       });
 
       els.presetGenresRow.addEventListener("click", (event) => {
         const btn = event.target.closest("[data-add-preset]");
         if (!btn) return;
         addDraftGenre(btn.getAttribute("data-add-preset"));
+      });
+
+      els.seriesShelfTagInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === ",") {
+          event.preventDefault();
+          const val = els.seriesShelfTagInput.value.trim();
+          if (val) {
+            addDraftShelfTag(val);
+            els.seriesShelfTagInput.value = "";
+          }
+        }
+      });
+
+      els.seriesShelfTagInput.addEventListener("blur", (event) => {
+        if (event.relatedTarget && els.presetShelfTagsRow.contains(event.relatedTarget)) return;
+        const val = els.seriesShelfTagInput.value.trim();
+        if (val) {
+          addDraftShelfTag(val);
+          els.seriesShelfTagInput.value = "";
+        }
+      });
+
+      els.shelfTagsList.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-remove-shelf-tag]");
+        if (!btn) return;
+        const idx = Number(btn.getAttribute("data-remove-shelf-tag"));
+        state.draftTags.splice(idx, 1);
+        renderShelfTags();
+        updateSeriesPreviews();
+      });
+
+      els.presetShelfTagsRow.addEventListener("mousedown", (event) => {
+        if (event.target.closest("[data-add-shelf-preset]")) event.preventDefault();
+      });
+
+      els.presetShelfTagsRow.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-add-shelf-preset]");
+        if (!btn) return;
+        addDraftShelfTag(btn.getAttribute("data-add-shelf-preset"));
       });
 
       els.seriesForm.addEventListener("submit", async (event) => {
@@ -2968,13 +4204,10 @@
         const rawCover = els.seriesCoverUrlInput.value.trim();
         const rawBanner = els.seriesBannerUrlInput.value.trim();
         const rating = els.seriesRatingInput.value.trim();
+        const rawPublishAt = els.seriesPublishAtInput.value.trim();
 
-        if (!title) {
-          return showFormError(els.seriesFormError, "Series title is required.");
-        }
-        if (!slug) {
-          return showFormError(els.seriesFormError, "A valid URL-friendly slug/ID is required.");
-        }
+        if (!title) return showFormError(els.seriesFormError, "Series title is required.");
+        if (!slug) return showFormError(els.seriesFormError, "A valid URL-friendly slug/ID is required.");
         if (!state.editingSeriesId && state.seriesList.some((s) => s.id === slug)) {
           return showFormError(els.seriesFormError, `A series with ID "${slug}" already exists.`);
         }
@@ -2990,12 +4223,30 @@
           return showFormError(els.seriesFormError, "Rating must be a number between 0 and 10.");
         }
 
+        let publishAtIso = null;
+        let publishAtMs = 0;
+        if (rawPublishAt) {
+          const parsed = new Date(rawPublishAt).getTime();
+          if (Number.isNaN(parsed)) {
+            return showFormError(els.seriesFormError, "Invalid scheduled publish date/time.");
+          }
+          publishAtMs = parsed;
+          publishAtIso = new Date(parsed).toISOString();
+        }
+
         const pendingGenreText = els.seriesGenreInput.value.trim();
         if (pendingGenreText) {
           addDraftGenre(pendingGenreText);
           els.seriesGenreInput.value = "";
         }
+        const pendingShelfText = els.seriesShelfTagInput.value.trim();
+        if (pendingShelfText) {
+          addDraftShelfTag(pendingShelfText);
+          els.seriesShelfTagInput.value = "";
+        }
 
+        const isEdit = Boolean(state.editingSeriesId);
+        const existing = isEdit ? state.seriesList.find((s) => s.id === slug) : null;
         const payload = {
           id: slug,
           title,
@@ -3003,13 +4254,18 @@
           coverUrl,
           bannerUrl,
           genre: [...state.draftGenres],
+          tags: [...state.draftTags],
           status: normalizeStatus(els.seriesStatusSelect.value),
           rating,
           description: els.seriesDescriptionInput.value.trim(),
           isFeatured: els.seriesFeaturedInput.checked,
+          isDraft: els.seriesDraftInput.checked,
+          publishAt: publishAtIso,
           updatedAt: serverTimestamp()
         };
-        if (!state.editingSeriesId) {
+        if (!isEdit) {
+          payload.chapterCount = 0;
+          payload.latestChapterNo = null;
           payload.createdAt = serverTimestamp();
         }
 
@@ -3018,10 +4274,39 @@
 
         try {
           await setDoc(doc(db, "series", slug), payload, { merge: true });
-          const isEdit = Boolean(state.editingSeriesId);
+          const nowMs = Date.now();
+          const localRecord = {
+            id: slug,
+            title: payload.title,
+            altTitle: payload.altTitle,
+            coverUrl: payload.coverUrl,
+            bannerUrl: payload.bannerUrl,
+            genre: payload.genre,
+            tags: payload.tags,
+            status: payload.status,
+            rating: payload.rating,
+            description: payload.description,
+            isFeatured: payload.isFeatured,
+            isDraft: payload.isDraft,
+            publishAt: publishAtIso,
+            publishAtMs,
+            chapterCount: existing ? existing.chapterCount : 0,
+            latestChapterNo: existing ? existing.latestChapterNo : null,
+            updatedAtMs: nowMs,
+            createdAtMs: existing ? existing.createdAtMs : nowMs
+          };
+          if (isEdit) {
+            const idx = state.seriesList.findIndex((s) => s.id === slug);
+            if (idx !== -1) state.seriesList[idx] = localRecord;
+          } else {
+            state.seriesList.unshift(localRecord);
+            state.chaptersBySeries[slug] = [];
+            state.chaptersLoadedBySeries[slug] = true;
+          }
+          state.seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
           closeModal("seriesModal");
+          renderAll();
           showToast(isEdit ? `Updated "${title}".` : `Saved new series "${title}".`);
-          await loadAllData();
         } catch (err) {
           console.error("Series save error:", err);
           showFormError(els.seriesFormError, "Failed to save series to Firestore.");
@@ -3038,7 +4323,7 @@
       }
 
       // =========================================================================
-      // CHAPTER MODAL & CRUD
+      // CHAPTER MODAL & CRUD (Atomic WriteBatch + Save & Add Next)
       // =========================================================================
 
       function updateChapterTestLink() {
@@ -3058,16 +4343,19 @@
 
       els.chapterTgUrlInput.addEventListener("input", updateChapterTestLink);
 
-      function openChapterModal(chapter = null, defaultSeriesId = "") {
+      async function openChapterModal(chapter = null, defaultSeriesId = "") {
+        const reqId = ++state.chapterModalReqId;
         state.editingChapter = chapter;
         const targetSeriesId = chapter
           ? chapter.seriesId
           : defaultSeriesId || state.chapterFilterSeriesId || (state.seriesList[0] ? state.seriesList[0].id : "");
         const targetSeries = state.seriesList.find((s) => s.id === targetSeriesId);
+        const requestedSeriesId = targetSeries ? targetSeries.id : "";
 
-        state.modalSeriesId = targetSeries ? targetSeries.id : "";
+        state.modalSeriesId = requestedSeriesId;
         els.chapterSeriesSearchInput.value = targetSeries ? targetSeries.title : "";
         els.chapterSeriesSearchInput.disabled = Boolean(chapter);
+        els.chapterSaveNextBtn.classList.toggle("view-hidden", Boolean(chapter));
 
         els.chapterModalTitle.textContent = chapter ? `Edit Chapter ${chapter.chapterNo}` : "Add New Chapter";
         els.chapterNoInput.value = chapter ? String(chapter.chapterNo) : "";
@@ -3077,10 +4365,25 @@
         els.chapterFormError.classList.add("view-hidden");
         updateChapterTestLink();
         openModal("chapterModal");
+
+        if (requestedSeriesId && !state.chaptersLoadedBySeries[requestedSeriesId]) {
+          await ensureChaptersLoaded(requestedSeriesId);
+        }
+        if (
+          reqId === state.chapterModalReqId &&
+          !chapter &&
+          !state.editingChapter &&
+          state.modalSeriesId === requestedSeriesId &&
+          requestedSeriesId &&
+          !els.chapterNoInput.value
+        ) {
+          const chs = state.chaptersBySeries[requestedSeriesId] || [];
+          const maxNo = chs.reduce((m, c) => (c.chapterNo > m ? c.chapterNo : m), 0);
+          els.chapterNoInput.value = chs.length ? String(Math.floor(maxNo) + 1) : "1";
+        }
       }
 
-      els.chapterForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+      async function saveChapter(keepOpenForNext = false) {
         els.chapterFormError.classList.add("view-hidden");
 
         const seriesId = state.modalSeriesId;
@@ -3091,13 +4394,14 @@
         const uploadDate = els.chapterDateInput.value || todayIsoDate();
         const safeUrl = sanitizeHttpUrl(els.chapterTgUrlInput.value);
 
-        if (!series) {
-          return showFormError(els.chapterFormError, "Please select a valid series.");
-        }
+        if (!series) return showFormError(els.chapterFormError, "Please select a valid series.");
         if (chapterNoRaw === "" || !Number.isFinite(chapterNo) || chapterNo < 0) {
           return showFormError(els.chapterFormError, "Enter a valid chapter number (decimals like 10.5 allowed).");
         }
-        const existingChapters = state.chaptersBySeries[seriesId] || [];
+        if (!state.chaptersLoadedBySeries[seriesId]) {
+          await ensureChaptersLoaded(seriesId);
+        }
+        const existingChapters = [...(state.chaptersBySeries[seriesId] || [])];
         const excludeDocId = state.editingChapter ? state.editingChapter.docId : null;
         if (hasDuplicateChapterNo(existingChapters, chapterNo, excludeDocId)) {
           return showFormError(els.chapterFormError, `Chapter ${chapterNo} already exists for "${series.title}".`);
@@ -3106,55 +4410,133 @@
           return showFormError(els.chapterFormError, "Enter a valid https:// or http:// Telegram post URL.");
         }
 
-        const docId = state.editingChapter ? state.editingChapter.docId : makeChapterDocId(chapterNo);
+        const isEdit = Boolean(state.editingChapter);
+        const docId = isEdit ? state.editingChapter.docId : makeChapterDocId(chapterNo);
         const payload = {
           chapterNo,
           title,
           tgUrl: safeUrl,
           uploadDate
         };
-        if (!state.editingChapter) {
-          payload.createdAt = serverTimestamp();
-        }
+        if (!isEdit) payload.createdAt = serverTimestamp();
+
+        const updatedChapterObj = {
+          docId,
+          seriesId,
+          chapterNo,
+          title,
+          tgUrl: safeUrl,
+          uploadDate,
+          createdAtMs: isEdit ? state.editingChapter.createdAtMs : Date.now()
+        };
+        const nextChapters = isEdit
+          ? existingChapters.map((c) => (c.docId === docId ? updatedChapterObj : c))
+          : [updatedChapterObj, ...existingChapters];
+        nextChapters.sort((a, b) => b.chapterNo - a.chapterNo);
+        const stats = computeSeriesChapterStats(nextChapters);
 
         els.chapterSaveBtn.disabled = true;
-        els.chapterSaveBtn.textContent = "Saving...";
+        els.chapterSaveNextBtn.disabled = true;
+        const activeBtn = keepOpenForNext ? els.chapterSaveNextBtn : els.chapterSaveBtn;
+        const origLabel = activeBtn.textContent;
+        activeBtn.textContent = "Saving...";
 
         try {
-          await setDoc(doc(db, "series", seriesId, "chapters", docId), payload, { merge: true });
-          await setDoc(doc(db, "series", seriesId), { updatedAt: serverTimestamp() }, { merge: true });
-          closeModal("chapterModal");
-          showToast(state.editingChapter ? `Updated Ch. ${chapterNo}.` : `Added Ch. ${chapterNo} to ${series.title}.`);
-          await loadAllData();
+          await commitBatchChunks([
+            {
+              type: "set",
+              ref: doc(db, "series", seriesId, "chapters", docId),
+              data: payload,
+              options: { merge: true }
+            },
+            {
+              type: "set",
+              ref: doc(db, "series", seriesId),
+              data: {
+                updatedAt: serverTimestamp(),
+                chapterCount: stats.chapterCount,
+                latestChapterNo: stats.latestChapterNo
+              },
+              options: { merge: true }
+            }
+          ]);
+
+          state.chaptersBySeries[seriesId] = nextChapters;
+          state.chaptersLoadedBySeries[seriesId] = true;
+          syncSeriesCountersLocal(seriesId, nextChapters, true);
+          renderAll();
+
+          if (keepOpenForNext && !isEdit) {
+            showToast(`Added Ch. ${chapterNo}. Ready for Ch. ${Math.floor(chapterNo) + 1}.`);
+            els.chapterNoInput.value = String(Math.floor(chapterNo) + 1);
+            els.chapterTitleInput.value = "";
+            els.chapterTgUrlInput.value = "";
+            updateChapterTestLink();
+            els.chapterTgUrlInput.focus();
+          } else {
+            closeModal("chapterModal");
+            showToast(isEdit ? `Updated Ch. ${chapterNo}.` : `Added Ch. ${chapterNo} to ${series.title}.`);
+          }
         } catch (err) {
           console.error("Chapter save error:", err);
           showFormError(els.chapterFormError, "Failed to save chapter to Firestore.");
           showToast("Error saving chapter.", "error");
         } finally {
           els.chapterSaveBtn.disabled = false;
-          els.chapterSaveBtn.textContent = "Save Chapter";
+          els.chapterSaveNextBtn.disabled = false;
+          activeBtn.textContent = origLabel;
         }
+      }
+
+      els.chapterForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await saveChapter(false);
+      });
+
+      els.chapterSaveNextBtn.addEventListener("click", async () => {
+        await saveChapter(true);
       });
 
       // =========================================================================
-      // BULK ADD CHAPTERS
+      // BULK ADD CHAPTERS (Pipe / TSV / CSV / URL-only + Overwrite Toggle)
       // =========================================================================
 
-      function openBulkModal() {
+      async function openBulkModal() {
+        const reqId = ++state.bulkModalReqId;
         const defaultSeriesId = state.chapterFilterSeriesId || (state.seriesList[0] ? state.seriesList[0].id : "");
         const found = state.seriesList.find((s) => s.id === defaultSeriesId);
-        state.bulkSeriesId = found ? found.id : "";
+        const requestedSeriesId = found ? found.id : "";
+        state.bulkSeriesId = requestedSeriesId;
         els.bulkSeriesSearchInput.value = found ? found.title : "";
         els.bulkDateInput.value = todayIsoDate();
+        els.bulkOverwriteCheckbox.checked = false;
         els.bulkTextarea.value = "";
         els.bulkFormError.classList.add("view-hidden");
-        updateBulkPreview();
         openModal("bulkModal");
+
+        if (requestedSeriesId) {
+          await ensureChaptersLoaded(requestedSeriesId);
+          if (reqId !== state.bulkModalReqId || state.bulkSeriesId !== requestedSeriesId) return;
+          const chs = state.chaptersBySeries[requestedSeriesId] || [];
+          const maxNo = chs.reduce((m, c) => (c.chapterNo > m ? c.chapterNo : m), 0);
+          els.bulkStartNoInput.value = String(Math.floor(maxNo) + 1);
+        } else {
+          els.bulkStartNoInput.value = "1";
+        }
+        updateBulkPreview();
       }
 
       function updateBulkPreview() {
         const existing = state.bulkSeriesId ? state.chaptersBySeries[state.bulkSeriesId] || [] : [];
-        const rows = parseBulkChapters(els.bulkTextarea.value, existing, els.bulkDateInput.value || todayIsoDate());
+        const rows = parseBulkChapters(
+          els.bulkTextarea.value,
+          existing,
+          els.bulkDateInput.value || todayIsoDate(),
+          {
+            startChapterNo: els.bulkStartNoInput.value !== "" ? Number(els.bulkStartNoInput.value) : undefined,
+            allowOverwrite: els.bulkOverwriteCheckbox.checked
+          }
+        );
         state.bulkParsedRows = rows;
 
         if (rows.length === 0) {
@@ -3164,30 +4546,37 @@
           return;
         }
 
+        const createCount = rows.filter((r) => r.valid && r.action !== "update").length;
+        const updateCount = rows.filter((r) => r.valid && r.action === "update").length;
         const validRows = rows.filter((r) => r.valid);
         const invalidCount = rows.length - validRows.length;
+
         els.bulkPreviewWrap.classList.remove("view-hidden");
-        els.bulkPreviewSummary.textContent = `${validRows.length} valid · ${invalidCount} skipped`;
+        els.bulkPreviewSummary.textContent = `${createCount} new · ${updateCount} update · ${invalidCount} skipped`;
         els.bulkPreviewList.innerHTML = rows
-          .map(
-            (r) => `
+          .map((r) => {
+            const label = !r.valid ? "SKIP" : r.action === "update" ? "UPDATE" : "OK";
+            const cls = !r.valid ? "bulk-bad" : r.action === "update" ? "bulk-update" : "bulk-ok";
+            return `
               <div class="bulk-row">
                 <span class="tabular-nums">${r.chapterNo !== undefined ? `Ch. ${escapeHtml(r.chapterNo)}` : `Line ${r.lineNo}`}</span>
                 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);">
                   ${r.valid ? escapeHtml(r.title || r.tgUrl) : escapeHtml(r.error)}
                 </span>
-                <span class="${r.valid ? "bulk-ok" : "bulk-bad"}">${r.valid ? "OK" : "SKIP"}</span>
+                <span class="${cls}">${label}</span>
               </div>
-            `
-          )
+            `;
+          })
           .join("");
 
         els.bulkSaveBtn.disabled = validRows.length === 0 || !state.bulkSeriesId;
-        els.bulkSaveBtn.textContent = validRows.length > 0 ? `Add ${validRows.length} Chapters` : "Add Valid Chapters";
+        els.bulkSaveBtn.textContent = validRows.length > 0 ? `Save ${validRows.length} Chapters` : "Add Valid Chapters";
       }
 
       els.bulkTextarea.addEventListener("input", updateBulkPreview);
       els.bulkDateInput.addEventListener("change", updateBulkPreview);
+      els.bulkStartNoInput.addEventListener("input", updateBulkPreview);
+      els.bulkOverwriteCheckbox.addEventListener("change", updateBulkPreview);
 
       els.bulkForm.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -3198,40 +4587,103 @@
         }
         const validRows = state.bulkParsedRows.filter((r) => r.valid);
         if (validRows.length === 0) {
-          return showFormError(els.bulkFormError, "No valid chapters to add.");
+          return showFormError(els.bulkFormError, "No valid chapters to save.");
         }
 
         els.bulkSaveBtn.disabled = true;
         els.bulkSaveBtn.textContent = "Uploading...";
 
+        const seriesId = state.bulkSeriesId;
         try {
-          const ops = validRows.map((row) => ({
-            type: "set",
-            ref: doc(db, "series", state.bulkSeriesId, "chapters", makeChapterDocId(row.chapterNo)),
-            data: {
+          if (!state.chaptersLoadedBySeries[seriesId]) {
+            await ensureChaptersLoaded(seriesId, false, { throwOnError: true });
+          }
+          // Re-parse against the loaded chapters to avoid duplicate overwrites if chapters finished loading after preview.
+          const freshExisting = state.chaptersBySeries[seriesId] || [];
+          const reparsedRows = parseBulkChapters(
+            els.bulkTextarea.value,
+            freshExisting,
+            els.bulkDateInput.value || todayIsoDate(),
+            {
+              startChapterNo: els.bulkStartNoInput.value !== "" ? Number(els.bulkStartNoInput.value) : undefined,
+              allowOverwrite: els.bulkOverwriteCheckbox.checked
+            }
+          );
+          state.bulkParsedRows = reparsedRows;
+          const freshValidRows = reparsedRows.filter((r) => r.valid);
+          if (freshValidRows.length === 0) {
+            updateBulkPreview();
+            return showFormError(els.bulkFormError, "No valid chapters remain after checking existing chapters.");
+          }
+
+          const byDocId = new Map(freshExisting.map((c) => [c.docId, c]));
+          const nowMs = Date.now();
+          const ops = freshValidRows.map((row) => {
+            const docId = makeChapterDocId(row.chapterNo);
+            const existingCh = byDocId.get(docId);
+            const isUpdate = row.action === "update";
+            const preservedTitle = isUpdate && !row.hasTitle && existingCh ? existingCh.title : (row.title || "");
+            const data = {
               chapterNo: row.chapterNo,
-              title: row.title || "",
+              tgUrl: row.tgUrl,
+              uploadDate: row.uploadDate
+            };
+            if (!isUpdate || row.hasTitle) {
+              data.title = row.title || "";
+            }
+            if (!isUpdate) data.createdAt = serverTimestamp();
+            byDocId.set(docId, {
+              docId,
+              seriesId,
+              chapterNo: row.chapterNo,
+              title: preservedTitle,
+              rawTgUrl: row.tgUrl,
               tgUrl: row.tgUrl,
               uploadDate: row.uploadDate,
-              createdAt: serverTimestamp()
-            },
-            options: { merge: true }
-          }));
+              createdAtMs: isUpdate && existingCh ? existingCh.createdAtMs : nowMs
+            });
+            return {
+              type: "set",
+              ref: doc(db, "series", seriesId, "chapters", docId),
+              data,
+              options: { merge: true }
+            };
+          });
+
+          const nextChapters = Array.from(byDocId.values()).sort((a, b) => b.chapterNo - a.chapterNo);
+          const stats = computeSeriesChapterStats(nextChapters);
           ops.push({
             type: "set",
-            ref: doc(db, "series", state.bulkSeriesId),
-            data: { updatedAt: serverTimestamp() },
+            ref: doc(db, "series", seriesId),
+            data: {
+              updatedAt: serverTimestamp(),
+              chapterCount: stats.chapterCount,
+              latestChapterNo: stats.latestChapterNo
+            },
             options: { merge: true }
           });
 
           await commitBatchChunks(ops);
+          state.chaptersBySeries[seriesId] = nextChapters;
+          state.chaptersLoadedBySeries[seriesId] = true;
+          syncSeriesCountersLocal(seriesId, nextChapters, true);
           closeModal("bulkModal");
-          showToast(`Added ${validRows.length} chapters in bulk.`);
-          await loadAllData();
+          renderAll();
+          showToast(`Saved ${freshValidRows.length} chapters in bulk.`);
         } catch (err) {
           console.error("Bulk upload error:", err);
-          showFormError(els.bulkFormError, "Bulk upload failed. Check Firestore rules.");
-          showToast("Bulk upload failed.", "error");
+          if (err && err.committedOps > 0) {
+            try {
+              const reloaded = await ensureChaptersLoaded(seriesId, true);
+              syncSeriesCountersLocal(seriesId, reloaded, false);
+              renderAll();
+            } catch {}
+            showFormError(els.bulkFormError, `Partial upload: ${err.committedOps}/${err.totalOps} writes succeeded. Data reloaded—check and retry.`);
+            showToast(`Partial bulk upload (${err.committedOps}/${err.totalOps}). Reloaded.`, "error");
+          } else {
+            showFormError(els.bulkFormError, "Bulk upload failed. Check Firestore rules.");
+            showToast("Bulk upload failed.", "error");
+          }
         } finally {
           els.bulkSaveBtn.disabled = false;
           updateBulkPreview();
@@ -3239,10 +4691,19 @@
       });
 
       // =========================================================================
-      // DELETE CONFIRMATIONS (WITH CASCADE OPTION FOR SERIES)
+      // DELETE CONFIRMATIONS (WITH CASCADE & ATOMIC COUNTERS)
       // =========================================================================
 
-      function openConfirmDeleteSeries(series) {
+      async function openConfirmDeleteSeries(series, triggerBtn = null) {
+        if (triggerBtn) triggerBtn.disabled = true;
+        try {
+          await ensureChaptersLoaded(series.id, false, { throwOnError: true });
+        } catch {
+          showToast(`Cannot delete "${series.title}" until linked chapters load.`, "error");
+          return;
+        } finally {
+          if (triggerBtn) triggerBtn.disabled = false;
+        }
         const linkedCount = (state.chaptersBySeries[series.id] || []).length;
         els.confirmModalTitle.textContent = `Delete "${series.title}"?`;
         els.confirmModalMessage.textContent = `Are you sure? This will remove the series document (${series.id}) and also allow deleting its ${linkedCount} linked chapter(s).`;
@@ -3258,17 +4719,32 @@
             }
           }
           ops.push({ type: "delete", ref: doc(db, "series", series.id) });
-          await commitBatchChunks(ops);
+          try {
+            await commitBatchChunks(ops);
+          } catch (err) {
+            if (err && err.committedOps > 0) {
+              try {
+                const reloaded = await ensureChaptersLoaded(series.id, true);
+                syncSeriesCountersLocal(series.id, reloaded, false);
+                renderAll();
+              } catch {}
+              throw new Error(`Partial delete: ${err.committedOps}/${err.totalOps} ops completed. Reloaded remaining chapters.`);
+            }
+            throw err;
+          }
+          state.seriesList = state.seriesList.filter((s) => s.id !== series.id);
+          delete state.chaptersBySeries[series.id];
+          delete state.chaptersLoadedBySeries[series.id];
           if (state.chapterFilterSeriesId === series.id) {
             state.chapterFilterSeriesId = "";
             els.chapterFilterSeriesInput.value = "";
           }
+          renderAll();
           showToast(
             cascade
               ? `Deleted "${series.title}" and ${linkedCount} chapter(s).`
               : `Deleted "${series.title}" (chapters kept).`
           );
-          await loadAllData();
         };
         openModal("confirmModal");
       }
@@ -3283,9 +4759,25 @@
         els.confirmCascadeWrap.classList.add("view-hidden");
         els.confirmActionBtn.textContent = "Delete Chapter";
         state.pendingConfirmAction = async () => {
-          await deleteDoc(doc(db, "series", seriesId, "chapters", docId));
+          const nextChapters = (state.chaptersBySeries[seriesId] || []).filter((c) => c.docId !== docId);
+          const stats = computeSeriesChapterStats(nextChapters);
+          await commitBatchChunks([
+            { type: "delete", ref: doc(db, "series", seriesId, "chapters", docId) },
+            {
+              type: "set",
+              ref: doc(db, "series", seriesId),
+              data: {
+                updatedAt: serverTimestamp(),
+                chapterCount: stats.chapterCount,
+                latestChapterNo: stats.latestChapterNo
+              },
+              options: { merge: true }
+            }
+          ]);
+          state.chaptersBySeries[seriesId] = nextChapters;
+          syncSeriesCountersLocal(seriesId, nextChapters, true);
+          renderAll();
           showToast(`Deleted Ch. ${ch.chapterNo}.`);
-          await loadAllData();
         };
         openModal("confirmModal");
       }
@@ -3297,47 +4789,54 @@
         els.confirmActionBtn.textContent = "Working...";
         try {
           await state.pendingConfirmAction();
+          state.pendingConfirmAction = null;
           closeModal("confirmModal");
         } catch (err) {
           console.error("Confirm action error:", err);
-          showToast("Action failed. Check Firestore rules.", "error");
+          showToast(err && err.message && err.message.startsWith("Partial ") ? err.message : "Action failed. Check Firestore rules.", "error");
         } finally {
           els.confirmActionBtn.disabled = false;
           els.confirmActionBtn.textContent = origText;
-          state.pendingConfirmAction = null;
         }
       });
 
       // =========================================================================
-      // EXPORT & IMPORT JSON BACKUP
+      // EXPORT / IMPORT BACKUP, CATALOG SNAPSHOT, SITEMAP, COUNTERS & HEALTH SCAN
       // =========================================================================
 
-      els.exportBackupBtn.addEventListener("click", () => {
-        const backup = {
-          app: "Manga Hinglish",
-          exportedAt: new Date().toISOString(),
-          version: 1,
-          series: state.seriesList.map((s) => ({
-            ...s,
-            chapters: (state.chaptersBySeries[s.id] || []).map((c) => ({
-              docId: c.docId,
-              chapterNo: c.chapterNo,
-              title: c.title,
-              tgUrl: c.tgUrl,
-              uploadDate: c.uploadDate
+      els.exportBackupBtn.addEventListener("click", async () => {
+        els.exportBackupBtn.disabled = true;
+        els.exportBackupBtn.textContent = "Preparing backup...";
+        try {
+          await ensureAllChaptersLoaded(false);
+          const exportedAt = new Date().toISOString();
+          const backup = {
+            app: "Manga Hinglish",
+            exportedAt,
+            version: 2,
+            series: state.seriesList.map((s) => ({
+              ...s,
+              chapters: (state.chaptersBySeries[s.id] || []).map((c) => ({
+                docId: c.docId,
+                chapterNo: c.chapterNo,
+                title: c.title,
+                tgUrl: c.tgUrl,
+                uploadDate: c.uploadDate
+              }))
             }))
-          }))
-        };
-        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `manga-hinglish-backup-${todayIsoDate()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("Backup JSON exported.");
+          };
+          downloadTextFile(`manga-hinglish-backup-${todayIsoDate()}.json`, JSON.stringify(backup, null, 2), "application/json");
+          state.lastBackupAt = exportedAt;
+          safeSetStorage(STORAGE_KEY_LAST_BACKUP, exportedAt);
+          renderBackupReminder();
+          showToast("Backup JSON exported.");
+        } catch (err) {
+          console.error("Backup export error:", err);
+          showToast("Backup export failed. Check Firestore connection.", "error");
+        } finally {
+          els.exportBackupBtn.disabled = false;
+          els.exportBackupBtn.textContent = "Export Backup (.json)";
+        }
       });
 
       els.importBackupBtn.addEventListener("click", () => els.importBackupInput.click());
@@ -3347,58 +4846,287 @@
         event.target.value = "";
         if (!file) return;
 
+        els.importBackupBtn.disabled = true;
+        const origLabel = els.importBackupBtn.textContent;
+        els.importBackupBtn.textContent = "Comparing backup...";
         try {
           const text = await file.text();
           const parsed = JSON.parse(text);
           const validated = validateBackupJson(parsed);
+          await ensureAllChaptersLoaded(false);
+          const diff = computeBackupDiff(validated, state.seriesList, state.chaptersBySeries);
+          const existingSeriesIds = new Set(state.seriesList.map((s) => s.id));
 
-          els.confirmModalTitle.textContent = "Restore JSON Backup?";
-          els.confirmModalMessage.textContent = `This will merge ${validated.series.length} series and ${validated.totalChapters} chapters into Firestore. Existing matching IDs will be updated.`;
+          els.confirmModalTitle.textContent = "Restore JSON Backup? (Dry-Run Diff)";
+          els.confirmModalMessage.textContent = `Dry-run preview: ${diff.newSeries} new series, ${diff.updatedSeries} updated series, ${diff.totalChapters} chapters (${diff.newChapters} new). Continue merging into Firestore?`;
           els.confirmCascadeWrap.classList.add("view-hidden");
           els.confirmActionBtn.textContent = "Restore Now";
           state.pendingConfirmAction = async () => {
             const ops = [];
             for (const s of validated.series) {
+              const stats = computeSeriesChapterStats(s.chapters);
+              const seriesExists = existingSeriesIds.has(s.id);
+              const seriesData = {
+                id: s.id,
+                title: s.title,
+                altTitle: s.altTitle,
+                coverUrl: s.coverUrl,
+                bannerUrl: s.bannerUrl,
+                status: s.status,
+                genre: s.genre,
+                tags: s.tags || [],
+                rating: s.rating,
+                description: s.description,
+                isFeatured: s.isFeatured,
+                isDraft: Boolean(s.isDraft),
+                publishAt: s.publishAt || null,
+                updatedAt: serverTimestamp()
+              };
+              if (s.chapters.length > 0) {
+                seriesData.chapterCount = stats.chapterCount;
+                seriesData.latestChapterNo = stats.latestChapterNo;
+              } else if (!seriesExists) {
+                seriesData.chapterCount = s.chapterCount || 0;
+                seriesData.latestChapterNo = s.latestChapterNo ?? null;
+              }
               ops.push({
                 type: "set",
                 ref: doc(db, "series", s.id),
-                data: {
-                  id: s.id,
-                  title: s.title,
-                  altTitle: s.altTitle,
-                  coverUrl: s.coverUrl,
-                  bannerUrl: s.bannerUrl,
-                  status: s.status,
-                  genre: s.genre,
-                  rating: s.rating,
-                  description: s.description,
-                  isFeatured: s.isFeatured,
-                  updatedAt: serverTimestamp()
-                },
+                data: seriesData,
                 options: { merge: true }
               });
+              const existingChDocIds = new Set((state.chaptersBySeries[s.id] || []).map((c) => c.docId));
               for (const ch of s.chapters) {
+                const chData = {
+                  chapterNo: ch.chapterNo,
+                  title: ch.title,
+                  tgUrl: ch.tgUrl,
+                  uploadDate: ch.uploadDate
+                };
+                if (!existingChDocIds.has(ch.docId)) {
+                  chData.createdAt = serverTimestamp();
+                }
                 ops.push({
                   type: "set",
                   ref: doc(db, "series", s.id, "chapters", ch.docId),
-                  data: {
-                    chapterNo: ch.chapterNo,
-                    title: ch.title,
-                    tgUrl: ch.tgUrl,
-                    uploadDate: ch.uploadDate,
-                    createdAt: serverTimestamp()
-                  },
+                  data: chData,
                   options: { merge: true }
                 });
               }
             }
-            await commitBatchChunks(ops);
+            try {
+              await commitBatchChunks(ops);
+            } catch (err) {
+              if (err && err.committedOps > 0) {
+                await loadAllData();
+                throw new Error(`Partial restore: ${err.committedOps}/${err.totalOps} writes succeeded. Data reloaded.`);
+              }
+              throw err;
+            }
             showToast(`Restored ${validated.series.length} series & ${validated.totalChapters} chapters.`);
             await loadAllData();
           };
           openModal("confirmModal");
         } catch (err) {
           showToast(err && err.message ? err.message : "Invalid backup JSON file.", "error");
+        } finally {
+          els.importBackupBtn.disabled = false;
+          els.importBackupBtn.textContent = origLabel;
+        }
+      });
+
+      els.exportCatalogSnapshotBtn.addEventListener("click", () => {
+        const published = state.seriesList
+          .filter((s) => isSeriesPublishedForExport(s))
+          .map((s) => ({
+            id: s.id,
+            title: s.title,
+            altTitle: s.altTitle,
+            coverUrl: s.coverUrl,
+            bannerUrl: s.bannerUrl,
+            status: s.status,
+            genre: s.genre,
+            tags: s.tags || [],
+            rating: s.rating,
+            description: s.description,
+            isFeatured: s.isFeatured,
+            author: s.author || "",
+            views: Number(s.views) || 0,
+            publishAt: s.publishAt || null,
+            chapterCount: getSeriesChapterCount(s),
+            latestChapterNo: s.latestChapterNo,
+            updatedAtMs: s.updatedAtMs,
+            updatedAt: s.updatedAtMs ? new Date(s.updatedAtMs).toISOString() : null
+          }));
+        const snapshot = {
+          generatedAt: new Date().toISOString(),
+          series: published
+        };
+        downloadTextFile("catalog.json", JSON.stringify(snapshot, null, 2), "application/json");
+        showToast(`Exported catalog.json (${published.length} published series).`);
+      });
+
+      els.exportSitemapBtn.addEventListener("click", () => {
+        const baseUrl = els.sitemapBaseUrlInput.value.trim();
+        if (!sanitizeHttpUrl(baseUrl)) {
+          showToast("Enter a valid https:// or http:// Public Site Base URL.", "error");
+          els.sitemapBaseUrlInput.focus();
+          return;
+        }
+        try {
+          const xml = generateSitemapXml(baseUrl, state.seriesList, new Date().toISOString());
+          downloadTextFile("sitemap.xml", xml, "application/xml");
+          showToast("Generated sitemap.xml.");
+        } catch (err) {
+          showToast(err && err.message ? err.message : "Could not generate sitemap.xml.", "error");
+        }
+      });
+
+      els.recalcCountsBtn.addEventListener("click", async () => {
+        els.recalcCountsBtn.disabled = true;
+        els.recalcCountsBtn.textContent = "Recalculating...";
+        try {
+          await ensureAllChaptersLoaded(true);
+          const ops = state.seriesList.map((s) => {
+            const stats = computeSeriesChapterStats(state.chaptersBySeries[s.id] || []);
+            s.chapterCount = stats.chapterCount;
+            s.latestChapterNo = stats.latestChapterNo;
+            return {
+              type: "set",
+              ref: doc(db, "series", s.id),
+              data: {
+                chapterCount: stats.chapterCount,
+                latestChapterNo: stats.latestChapterNo
+              },
+              options: { merge: true }
+            };
+          });
+          await commitBatchChunks(ops);
+          renderAll();
+          showToast(`Recalculated counters for ${ops.length} series.`);
+        } catch (err) {
+          console.error("Recalculate counts error:", err);
+          showToast("Failed to recalculate counts.", "error");
+        } finally {
+          els.recalcCountsBtn.disabled = false;
+          els.recalcCountsBtn.textContent = "Recalculate Counts";
+        }
+      });
+
+      function probeImageUrl(url, timeoutMs = 4500) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.referrerPolicy = "no-referrer";
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            img.onload = null;
+            img.onerror = null;
+            if (!ok) img.removeAttribute("src");
+            resolve(ok);
+          };
+          const timer = window.setTimeout(() => finish(false), timeoutMs);
+          img.onload = () => finish(true);
+          img.onerror = () => finish(false);
+          img.src = url;
+        });
+      }
+
+      els.healthScanCancelBtn.addEventListener("click", () => {
+        state.healthScanCancelled = true;
+        els.healthScanCancelBtn.disabled = true;
+        els.healthScanStatus.textContent = "Cancelling scan...";
+      });
+
+      els.healthScanBtn.addEventListener("click", async () => {
+        state.healthScanCancelled = false;
+        els.healthScanBtn.disabled = true;
+        els.healthScanBtn.textContent = "Scanning...";
+        els.healthScanCancelBtn.disabled = false;
+        els.healthScanCancelBtn.classList.remove("view-hidden");
+        els.healthScanResults.classList.add("view-hidden");
+        const issues = [];
+        const total = state.seriesList.length;
+        const unloadedCount = state.seriesList.filter((s) => !state.chaptersLoadedBySeries[s.id]).length;
+        let completed = 0;
+
+        try {
+          let cursor = 0;
+          const CONCURRENCY = 5;
+          async function worker() {
+            while (cursor < total && !state.healthScanCancelled) {
+              const s = state.seriesList[cursor++];
+              if (!s.coverUrl) {
+                issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Missing cover URL", url: "" });
+              } else {
+                const ok = await probeImageUrl(s.coverUrl);
+                if (!ok && !state.healthScanCancelled) {
+                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken cover image", url: s.coverUrl });
+                }
+              }
+              if (s.bannerUrl && !state.healthScanCancelled) {
+                const ok = await probeImageUrl(s.bannerUrl);
+                if (!ok && !state.healthScanCancelled) {
+                  issues.push({ kind: "series", seriesId: s.id, title: s.title, label: "Broken banner image", url: s.bannerUrl });
+                }
+              }
+              const loadedChs = state.chaptersBySeries[s.id] || [];
+              for (const ch of loadedChs) {
+                const rawUrl = ch.rawTgUrl !== undefined ? ch.rawTgUrl : ch.tgUrl;
+                if (!sanitizeHttpUrl(rawUrl)) {
+                  issues.push({
+                    kind: "chapter",
+                    seriesId: s.id,
+                    docId: ch.docId,
+                    title: `${s.title} · Ch. ${ch.chapterNo}`,
+                    label: "Invalid Telegram URL",
+                    url: rawUrl || "(empty)"
+                  });
+                }
+              }
+              completed++;
+              if (!state.healthScanCancelled) {
+                els.healthScanStatus.textContent = `Checking ${completed}/${total}: ${s.title}...`;
+              }
+            }
+          }
+
+          await Promise.all(Array.from({ length: Math.min(CONCURRENCY, Math.max(1, total)) }, () => worker()));
+          const unloadedNote = unloadedCount > 0 ? ` (${unloadedCount} series chapters not loaded yet — click "Load All Chapters" in Chapters tab to scan every link.)` : "";
+
+          if (state.healthScanCancelled) {
+            els.healthScanStatus.textContent = `Scan cancelled after checking ${completed}/${total} series (${issues.length} issue(s) found so far).`;
+          } else if (issues.length === 0) {
+            els.healthScanStatus.textContent = `All ${total} series passed cover, banner, and loaded chapter link checks.${unloadedNote}`;
+            els.healthScanResults.innerHTML = "";
+            els.healthScanResults.classList.add("view-hidden");
+          } else {
+            els.healthScanStatus.textContent = `Found ${issues.length} issue(s) across ${total} series.${unloadedNote}`;
+          }
+
+          if (issues.length > 0) {
+            els.healthScanResults.innerHTML = issues
+              .map(
+                (item) => `
+                  <div class="health-item">
+                    <div style="min-width:0;flex:1;">
+                      <strong style="color:var(--danger-text);">${escapeHtml(item.label)}</strong> · ${escapeHtml(item.title)}
+                      ${item.url ? `<span class="health-item-url">${escapeHtml(item.url)}</span>` : ""}
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="${item.kind === "chapter" ? "edit-chapter" : "edit-series"}" data-series-id="${escapeHtml(item.seriesId)}" ${item.docId ? `data-doc-id="${escapeHtml(item.docId)}"` : ""}>Edit</button>
+                  </div>
+                `
+              )
+              .join("");
+            els.healthScanResults.classList.remove("view-hidden");
+          }
+        } finally {
+          els.healthScanBtn.disabled = false;
+          els.healthScanBtn.textContent = "Run Health Scan";
+          els.healthScanCancelBtn.classList.add("view-hidden");
+          els.healthScanCancelBtn.disabled = false;
         }
       });
 
@@ -3406,16 +5134,49 @@
       // GLOBAL DELEGATED EVENTS
       // =========================================================================
 
-      document.addEventListener("click", (event) => {
+      document.addEventListener("change", async (event) => {
+        const statusSelect = event.target.closest("[data-quick-status]");
+        if (!statusSelect) return;
+        const seriesId = statusSelect.getAttribute("data-quick-status");
+        const nextStatus = normalizeStatus(statusSelect.value);
+        const series = state.seriesList.find((s) => s.id === seriesId);
+        if (!series) return;
+        const prevStatus = series.status;
+        statusSelect.disabled = true;
+        series.status = nextStatus;
+        statusSelect.className = `inline-status-select ${getStatusBadgeClass(nextStatus)}`;
+
+        try {
+          await setDoc(
+            doc(db, "series", seriesId),
+            { status: nextStatus, updatedAt: serverTimestamp() },
+            { merge: true }
+          );
+          series.updatedAtMs = Date.now();
+          state.seriesList.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+          renderStatsAndDashboard();
+          renderSeriesTab();
+          showToast(`${series.title} → ${nextStatus}.`);
+        } catch (err) {
+          series.status = prevStatus;
+          statusSelect.value = prevStatus;
+          statusSelect.className = `inline-status-select ${getStatusBadgeClass(prevStatus)}`;
+          showToast("Failed to update status.", "error");
+        } finally {
+          statusSelect.disabled = false;
+        }
+      });
+
+      document.addEventListener("click", async (event) => {
         const tabBtn = event.target.closest("[data-tab]");
         if (tabBtn) {
-          switchTab(tabBtn.getAttribute("data-tab"));
+          await switchTab(tabBtn.getAttribute("data-tab"));
           return;
         }
 
         const switchBtn = event.target.closest("[data-switch-tab]");
         if (switchBtn) {
-          switchTab(switchBtn.getAttribute("data-switch-tab"));
+          await switchTab(switchBtn.getAttribute("data-switch-tab"));
           return;
         }
 
@@ -3423,8 +5184,8 @@
         if (modalBtn) {
           const kind = modalBtn.getAttribute("data-open-modal");
           if (kind === "add-series") openSeriesModal(null);
-          else if (kind === "add-chapter") openChapterModal(null);
-          else if (kind === "bulk-chapters") openBulkModal();
+          else if (kind === "add-chapter") await openChapterModal(null);
+          else if (kind === "bulk-chapters") await openBulkModal();
           return;
         }
 
@@ -3444,29 +5205,87 @@
           return;
         }
 
+        const reportFilterChip = event.target.closest("[data-report-filter]");
+        if (reportFilterChip) {
+          state.reportsFilter = reportFilterChip.getAttribute("data-report-filter") || "open";
+          els.reportsFilterRow.querySelectorAll(".chip").forEach((c) => {
+            c.classList.toggle("active", c === reportFilterChip);
+          });
+          renderReportsTab();
+          return;
+        }
+
         const actionBtn = event.target.closest("[data-action]");
         if (!actionBtn) return;
         const action = actionBtn.getAttribute("data-action");
         const seriesId = actionBtn.getAttribute("data-series-id");
         const docId = actionBtn.getAttribute("data-doc-id");
+        const reportId = actionBtn.getAttribute("data-report-id");
 
         if (action === "edit-series") {
           const s = state.seriesList.find((x) => x.id === seriesId);
           if (s) openSeriesModal(s);
+        } else if (action === "duplicate-series") {
+          const s = state.seriesList.find((x) => x.id === seriesId);
+          if (s) openSeriesModal(s, { duplicate: true });
         } else if (action === "delete-series") {
           const s = state.seriesList.find((x) => x.id === seriesId);
-          if (s) openConfirmDeleteSeries(s);
+          if (s) await openConfirmDeleteSeries(s, actionBtn);
         } else if (action === "view-series-chapters") {
           const s = state.seriesList.find((x) => x.id === seriesId);
           state.chapterFilterSeriesId = seriesId || "";
           els.chapterFilterSeriesInput.value = s ? s.title : "";
-          switchTab("chapters");
-          renderChaptersTab();
+          await switchTab("chapters");
         } else if (action === "edit-chapter") {
+          if (seriesId && !state.chaptersLoadedBySeries[seriesId]) {
+            await ensureChaptersLoaded(seriesId);
+          }
           const ch = (state.chaptersBySeries[seriesId] || []).find((c) => c.docId === docId);
-          if (ch) openChapterModal(ch);
+          if (ch) await openChapterModal(ch);
         } else if (action === "delete-chapter") {
           openConfirmDeleteChapter(seriesId, docId);
+        } else if (action === "report-edit-chapter") {
+          const rawChNo = actionBtn.getAttribute("data-chapter-no");
+          const chNo = Number(rawChNo);
+          if (rawChNo === null || rawChNo === "" || !Number.isFinite(chNo) || chNo < 0) {
+            showToast("Report does not contain a valid chapter number.", "error");
+            return;
+          }
+          if (seriesId) {
+            await ensureChaptersLoaded(seriesId);
+            const ch = (state.chaptersBySeries[seriesId] || []).find((c) => Number(c.chapterNo) === chNo);
+            if (ch) await openChapterModal(ch);
+            else showToast(`Chapter ${chNo} not found in "${seriesId}".`, "error");
+          }
+        } else if (action === "report-toggle-status") {
+          const report = state.reportsList.find((r) => r.id === reportId);
+          if (!report) return;
+          const nextStatus = report.status === "resolved" ? "open" : "resolved";
+          actionBtn.disabled = true;
+          try {
+            await setDoc(doc(db, "reports", reportId), { status: nextStatus }, { merge: true });
+            report.status = nextStatus;
+            renderReportsTab();
+            showToast(`Report marked as ${nextStatus}.`);
+          } catch {
+            showToast("Failed to update report status.", "error");
+          } finally {
+            actionBtn.disabled = false;
+          }
+        } else if (action === "report-delete") {
+          const report = state.reportsList.find((r) => r.id === reportId);
+          if (!report) return;
+          els.confirmModalTitle.textContent = "Delete Report?";
+          els.confirmModalMessage.textContent = `Remove broken-link report for "${report.seriesTitle}" (Ch. ${report.chapterNo})?`;
+          els.confirmCascadeWrap.classList.add("view-hidden");
+          els.confirmActionBtn.textContent = "Delete Report";
+          state.pendingConfirmAction = async () => {
+            await deleteDoc(doc(db, "reports", reportId));
+            state.reportsList = state.reportsList.filter((r) => r.id !== reportId);
+            renderReportsTab();
+            showToast("Report deleted.");
+          };
+          openModal("confirmModal");
         }
       });
 
@@ -3494,14 +5313,24 @@
         renderChaptersTab();
       });
 
+      els.loadAllChaptersBtn.addEventListener("click", async () => {
+        await ensureAllChaptersLoaded(state.allChaptersLoaded);
+        showToast("All chapters loaded.");
+      });
+
+      els.reportsRefreshBtn.addEventListener("click", async () => {
+        await loadReports(true);
+        showToast("Reports refreshed.");
+      });
+
       els.dashRefreshBtn.addEventListener("click", async () => {
-        await loadAllData();
-        showToast("Data refreshed from Firestore.");
+        await loadSeriesOnly();
+        showToast("Series refreshed (1 query).");
       });
 
       els.settingsRefreshBtn.addEventListener("click", async () => {
         await loadAllData();
-        showToast("Data synced from Firestore.");
+        showToast("Full data synced from Firestore.");
       });
     </script>
   </body>
