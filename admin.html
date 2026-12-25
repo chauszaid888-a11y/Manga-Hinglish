@@ -6,11 +6,8 @@
     <title>Manga Hinglish — Private Admin Panel</title>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#0b0d12" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ef4444'/%3E%3Cpath d='M7 7h8v18H7V7zm10 0h8v8h-8V7zm0 10h8v8h-8v-8z' fill='%23fff'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/png" href="./logo.png?v=2">
+    <link rel="apple-touch-icon" href="./logo.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1718,6 +1715,148 @@
         }
       }
 
+      .settings-social-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      @media (min-width: 820px) {
+        .settings-social-split {
+          grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+        }
+      }
+
+      .settings-form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 600px) {
+        .settings-form-grid.cols-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .field-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .char-counter {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+      }
+
+      .toggle-row input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        accent-color: #ef4444;
+        cursor: pointer;
+      }
+
+      .social-preview-box {
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--bg-obsidian);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .social-preview-announcement {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), rgba(249, 115, 22, 0.14));
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fecaca;
+        font-size: 0.76rem;
+        line-height: 1.3;
+      }
+
+      .social-preview-card {
+        border-radius: 12px;
+        padding: 16px 14px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(24, 29, 41, 0.96), rgba(15, 19, 28, 0.98));
+        border: 1px solid var(--border-subtle);
+      }
+
+      .social-preview-card h3 {
+        margin: 0 0 6px;
+        font-size: 0.94rem;
+        color: var(--text-primary);
+      }
+
+      .social-preview-card p {
+        margin: 0 0 12px;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        color: var(--text-secondary);
+      }
+
+      .social-preview-btns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .social-preview-btns.is-single {
+        grid-template-columns: 1fr;
+        max-width: 170px;
+        margin-inline: auto;
+      }
+
+      .social-preview-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 10px;
+        border-radius: 9px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .social-preview-btn.ig {
+        border-color: rgba(236, 72, 153, 0.4);
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(168, 85, 247, 0.16));
+      }
+
+      .social-preview-hidden-note {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 16px 10px;
+        border: 1px dashed var(--border-subtle);
+        border-radius: 10px;
+      }
+
       @media (max-width: 480px) {
         .tabs-bar {
           gap: 2px;
@@ -1993,6 +2132,144 @@
           </div>
 
           <div class="settings-grid">
+            <div class="surface-card settings-span-full">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                <div>
+                  <h2 class="surface-title" style="margin: 0;">Site &amp; Social Links</h2>
+                  <p class="panel-sub">Saved in one consolidated Firestore document (<code>settings/social_links</code>) and cached 45 min on <code>index.html</code>.</p>
+                </div>
+                <span id="siteSettingsUpdatedMeta" class="field-hint">Not loaded yet</span>
+              </div>
+
+              <div id="siteSettingsError" class="auth-error view-hidden" role="alert" style="margin-bottom: 12px;"></div>
+
+              <div class="settings-social-split">
+                <form id="siteSettingsForm" novalidate style="display: flex; flex-direction: column; gap: 12px;">
+                  <div class="field">
+                    <label for="settingTelegramUrl">Telegram Channel URL (updates Header, Footer &amp; Ad Gate)</label>
+                    <input
+                      id="settingTelegramUrl"
+                      class="input"
+                      type="url"
+                      placeholder="https://t.me/+YourInviteCode"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="settings-form-grid cols-2">
+                    <div class="field">
+                      <label for="settingInstagramUrl">Instagram URL (blank hides button)</label>
+                      <input
+                        id="settingInstagramUrl"
+                        class="input"
+                        type="url"
+                        placeholder="https://instagram.com/yourhandle"
+                        autocomplete="off"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="settingXUrl">X (Twitter) URL (blank hides button)</label>
+                      <input
+                        id="settingXUrl"
+                        class="input"
+                        type="url"
+                        placeholder="https://x.com/yourhandle"
+                        autocomplete="off"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <div class="field-label-row">
+                      <label for="settingCtaText">Connect Card CTA Text</label>
+                      <span id="settingCtaCount" class="char-counter">0/160</span>
+                    </div>
+                    <input
+                      id="settingCtaText"
+                      class="input"
+                      type="text"
+                      maxlength="160"
+                      placeholder="Humse jude rehne ke liye humein Instagram ya X par follow karein!"
+                    />
+                  </div>
+
+                  <label class="toggle-row">
+                    <input id="settingShowSocialCard" type="checkbox" checked />
+                    <span>Show &ldquo;Connect With Us&rdquo; card on <code>index.html</code> (auto-hides if both IG &amp; X are blank)</span>
+                  </label>
+
+                  <div class="field">
+                    <div class="field-label-row">
+                      <label for="settingAnnouncementText">Optional 1-Line Announcement Banner</label>
+                      <span id="settingAnnouncementCount" class="char-counter">0/200</span>
+                    </div>
+                    <input
+                      id="settingAnnouncementText"
+                      class="input"
+                      type="text"
+                      maxlength="200"
+                      placeholder="e.g. New backup Telegram channel is live!"
+                    />
+                  </div>
+
+                  <div class="settings-form-grid cols-2" style="align-items: end;">
+                    <label class="toggle-row" style="min-height: 44px;">
+                      <input id="settingAnnouncementActive" type="checkbox" />
+                      <span>Show announcement banner</span>
+                    </label>
+                    <div class="field" style="margin: 0;">
+                      <label for="settingAdGateSeconds">Ad Gate Countdown (0&ndash;15 sec)</label>
+                      <input
+                        id="settingAdGateSeconds"
+                        class="input"
+                        type="number"
+                        min="0"
+                        max="15"
+                        step="1"
+                        value="6"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="panel-actions" style="margin-top: 4px;">
+                    <button type="submit" id="saveSiteSettingsBtn" class="btn btn-primary">
+                      Save Site &amp; Social Links
+                    </button>
+                    <button type="button" id="resetSiteSettingsBtn" class="btn btn-secondary">
+                      Reset to Defaults
+                    </button>
+                    <button type="button" id="reloadSiteSettingsBtn" class="btn btn-ghost">
+                      Reload
+                    </button>
+                  </div>
+                </form>
+
+                <div class="social-preview-box" aria-live="polite">
+                  <div class="reader-preview-label" style="margin: 0;">Live Preview</div>
+                  <div id="previewAnnouncementBar" class="social-preview-announcement view-hidden">
+                    <span id="previewAnnouncementText"></span>
+                    <span aria-hidden="true">&times;</span>
+                  </div>
+                  <div id="previewSocialCardWrap">
+                    <div class="social-preview-card">
+                      <h3>Connect With Us</h3>
+                      <p id="previewSocialCta"></p>
+                      <div id="previewSocialBtns" class="social-preview-btns">
+                        <span id="previewIgBtn" class="social-preview-btn ig view-hidden">Instagram</span>
+                        <span id="previewXBtn" class="social-preview-btn view-hidden">Follow on X</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="previewSocialHiddenNote" class="social-preview-hidden-note view-hidden">
+                    Card hidden on public site (add an Instagram or X URL and enable the toggle).
+                  </div>
+                  <div class="field-hint" style="margin: 0;">
+                    Ad Gate: <strong id="previewAdGateMeta" style="color: var(--text-primary);">6s</strong> &middot; TG button always uses fallback if blank.
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="surface-card">
               <h2 class="surface-title">Export JSON Backup</h2>
               <p class="panel-sub" style="margin-bottom: 12px;">
@@ -2054,7 +2331,7 @@
                 Project ID: <strong style="color: var(--text-primary);">manga-hinglish</strong>
               </p>
               <p class="panel-sub" style="margin-bottom: 14px;">
-                Schema: <code>series/{id}</code>, <code>series/{id}/chapters/{docId}</code>, <code>reports</code>
+                Schema: <code>series/{id}</code>, <code>series/{id}/chapters/{docId}</code>, <code>reports</code>, <code>settings/social_links</code>
               </p>
               <div class="panel-actions">
                 <button type="button" id="recalcCountsBtn" class="btn btn-secondary btn-sm">
@@ -2414,6 +2691,7 @@
         getFirestore,
         collection,
         doc,
+        getDoc,
         getDocs,
         setDoc,
         deleteDoc,
@@ -2458,6 +2736,23 @@
       const BATCH_CHUNK_SIZE = 400;
       const STORAGE_KEY_LAST_BACKUP = "mangahinglish_last_backup_at";
       const BACKUP_STALE_DAYS = 7;
+      const DEFAULT_TELEGRAM_CHANNEL_URL = "https://t.me/+HhpJJKCYXOY5MWVl";
+      const DEFAULT_SOCIAL_CTA = "Humse jude rehne ke liye humein Instagram ya X par follow karein!";
+      const SOCIAL_CTA_MAX_LEN = 160;
+      const ANNOUNCEMENT_MAX_LEN = 200;
+      const DEFAULT_AD_GATE_SECONDS = 6;
+      const MIN_AD_GATE_SECONDS = 0;
+      const MAX_AD_GATE_SECONDS = 15;
+      const DEFAULT_SITE_SETTINGS = Object.freeze({
+        telegramUrl: DEFAULT_TELEGRAM_CHANNEL_URL,
+        instagramUrl: "",
+        xUrl: "",
+        ctaText: DEFAULT_SOCIAL_CTA,
+        showSocialCard: true,
+        announcementText: "",
+        announcementActive: false,
+        adGateSeconds: DEFAULT_AD_GATE_SECONDS
+      });
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -2967,7 +3262,94 @@
         }
 
         const totalChapters = normalizedSeries.reduce((acc, s) => acc + s.chapters.length, 0);
-        return { series: normalizedSeries, totalChapters };
+        const siteSettings =
+          rawData.siteSettings && typeof rawData.siteSettings === "object"
+            ? normalizeSiteSettings(rawData.siteSettings)
+            : null;
+        return { series: normalizedSeries, totalChapters, siteSettings };
+      }
+
+      function normalizeSiteSettings(rawData) {
+        const d = rawData && typeof rawData === "object" ? rawData : {};
+        const telegramUrl = sanitizeHttpUrl(d.telegramUrl) || DEFAULT_TELEGRAM_CHANNEL_URL;
+        const instagramUrl = sanitizeHttpUrl(d.instagramUrl);
+        const xUrl = sanitizeHttpUrl(d.xUrl);
+        const rawCta = typeof d.ctaText === "string" ? d.ctaText.trim() : "";
+        const ctaText = (rawCta || DEFAULT_SOCIAL_CTA).slice(0, SOCIAL_CTA_MAX_LEN);
+        const showSocialCard = d.showSocialCard === undefined ? true : Boolean(d.showSocialCard);
+        const announcementText = typeof d.announcementText === "string" ? d.announcementText.trim().slice(0, ANNOUNCEMENT_MAX_LEN) : "";
+        const announcementActive = Boolean(d.announcementActive);
+        const rawSeconds = d.adGateSeconds;
+        let adGateSeconds = DEFAULT_AD_GATE_SECONDS;
+        if (rawSeconds !== null && rawSeconds !== undefined && rawSeconds !== "" && typeof rawSeconds !== "boolean") {
+          const parsedSec = Number(rawSeconds);
+          if (Number.isFinite(parsedSec)) {
+            adGateSeconds = Math.min(MAX_AD_GATE_SECONDS, Math.max(MIN_AD_GATE_SECONDS, Math.round(parsedSec)));
+          }
+        }
+        return {
+          telegramUrl,
+          instagramUrl,
+          xUrl,
+          ctaText,
+          showSocialCard,
+          announcementText,
+          announcementActive,
+          adGateSeconds,
+          updatedAtMs: timestampToMs(d.updatedAt ?? d.updatedAtMs)
+        };
+      }
+
+      function validateSiteSettingsInput(rawInput) {
+        const r = rawInput && typeof rawInput === "object" ? rawInput : {};
+        const tgRaw = String(r.telegramUrl || "").trim();
+        const igRaw = String(r.instagramUrl || "").trim();
+        const xRaw = String(r.xUrl || "").trim();
+        const telegramUrl = tgRaw ? sanitizeHttpUrl(tgRaw) : "";
+        const instagramUrl = igRaw ? sanitizeHttpUrl(igRaw) : "";
+        const xUrl = xRaw ? sanitizeHttpUrl(xRaw) : "";
+
+        if (tgRaw && !telegramUrl) {
+          return { valid: false, error: "Telegram URL must start with http:// or https:// and contain no spaces." };
+        }
+        if (igRaw && !instagramUrl) {
+          return { valid: false, error: "Instagram URL must start with http:// or https:// and contain no spaces." };
+        }
+        if (xRaw && !xUrl) {
+          return { valid: false, error: "X (Twitter) URL must start with http:// or https:// and contain no spaces." };
+        }
+
+        const ctaRaw = String(r.ctaText ?? "").trim();
+        if (ctaRaw.length > SOCIAL_CTA_MAX_LEN) {
+          return { valid: false, error: `CTA text must be ${SOCIAL_CTA_MAX_LEN} characters or fewer.` };
+        }
+
+        const announcementRaw = String(r.announcementText ?? "").trim();
+        if (announcementRaw.length > ANNOUNCEMENT_MAX_LEN) {
+          return { valid: false, error: `Announcement text must be ${ANNOUNCEMENT_MAX_LEN} characters or fewer.` };
+        }
+
+        const secRaw = r.adGateSeconds === "" || r.adGateSeconds === null || r.adGateSeconds === undefined
+          ? DEFAULT_AD_GATE_SECONDS
+          : Number(r.adGateSeconds);
+        if (!Number.isFinite(secRaw) || !Number.isInteger(secRaw) || secRaw < MIN_AD_GATE_SECONDS || secRaw > MAX_AD_GATE_SECONDS) {
+          return { valid: false, error: `Ad Gate countdown must be a whole number between ${MIN_AD_GATE_SECONDS} and ${MAX_AD_GATE_SECONDS} seconds.` };
+        }
+
+        return {
+          valid: true,
+          error: "",
+          value: {
+            telegramUrl,
+            instagramUrl,
+            xUrl,
+            ctaText: ctaRaw || DEFAULT_SOCIAL_CTA,
+            showSocialCard: Boolean(r.showSocialCard),
+            announcementText: announcementRaw,
+            announcementActive: Boolean(r.announcementActive),
+            adGateSeconds: secRaw
+          }
+        };
       }
 
       // =========================================================================
@@ -3032,7 +3414,9 @@
         chapterModalReqId: 0,
         bulkModalReqId: 0,
         healthScanCancelled: false,
-        lastBackupAt: safeGetStorage(STORAGE_KEY_LAST_BACKUP, "")
+        lastBackupAt: safeGetStorage(STORAGE_KEY_LAST_BACKUP, ""),
+        siteSettings: normalizeSiteSettings(null),
+        siteSettingsLoaded: false
       };
 
       // =========================================================================
@@ -3154,6 +3538,31 @@
         healthScanResults: $("healthScanResults"),
         dashRefreshBtn: $("dashRefreshBtn"),
         settingsRefreshBtn: $("settingsRefreshBtn"),
+        siteSettingsForm: $("siteSettingsForm"),
+        siteSettingsError: $("siteSettingsError"),
+        siteSettingsUpdatedMeta: $("siteSettingsUpdatedMeta"),
+        settingTelegramUrl: $("settingTelegramUrl"),
+        settingInstagramUrl: $("settingInstagramUrl"),
+        settingXUrl: $("settingXUrl"),
+        settingCtaText: $("settingCtaText"),
+        settingCtaCount: $("settingCtaCount"),
+        settingShowSocialCard: $("settingShowSocialCard"),
+        settingAnnouncementText: $("settingAnnouncementText"),
+        settingAnnouncementCount: $("settingAnnouncementCount"),
+        settingAnnouncementActive: $("settingAnnouncementActive"),
+        settingAdGateSeconds: $("settingAdGateSeconds"),
+        saveSiteSettingsBtn: $("saveSiteSettingsBtn"),
+        resetSiteSettingsBtn: $("resetSiteSettingsBtn"),
+        reloadSiteSettingsBtn: $("reloadSiteSettingsBtn"),
+        previewAnnouncementBar: $("previewAnnouncementBar"),
+        previewAnnouncementText: $("previewAnnouncementText"),
+        previewSocialCardWrap: $("previewSocialCardWrap"),
+        previewSocialCta: $("previewSocialCta"),
+        previewSocialBtns: $("previewSocialBtns"),
+        previewIgBtn: $("previewIgBtn"),
+        previewXBtn: $("previewXBtn"),
+        previewSocialHiddenNote: $("previewSocialHiddenNote"),
+        previewAdGateMeta: $("previewAdGateMeta"),
         toastContainer: $("toastContainer")
       };
 
@@ -3558,6 +3967,7 @@
           await loadReports(false);
         } else if (tabName === "settings") {
           renderBackupReminder();
+          await loadSiteSettings(false);
         }
       }
 
@@ -5123,16 +5533,197 @@
       // EXPORT / IMPORT BACKUP, CATALOG SNAPSHOT, SITEMAP, COUNTERS & HEALTH SCAN
       // =========================================================================
 
+      function populateSiteSettingsForm(settings) {
+        const s = normalizeSiteSettings(settings);
+        if (els.settingTelegramUrl) els.settingTelegramUrl.value = s.telegramUrl || "";
+        if (els.settingInstagramUrl) els.settingInstagramUrl.value = s.instagramUrl || "";
+        if (els.settingXUrl) els.settingXUrl.value = s.xUrl || "";
+        if (els.settingCtaText) els.settingCtaText.value = s.ctaText || DEFAULT_SOCIAL_CTA;
+        if (els.settingShowSocialCard) els.settingShowSocialCard.checked = Boolean(s.showSocialCard);
+        if (els.settingAnnouncementText) els.settingAnnouncementText.value = s.announcementText || "";
+        if (els.settingAnnouncementActive) els.settingAnnouncementActive.checked = Boolean(s.announcementActive);
+        if (els.settingAdGateSeconds) els.settingAdGateSeconds.value = String(s.adGateSeconds);
+        if (els.siteSettingsUpdatedMeta) {
+          els.siteSettingsUpdatedMeta.textContent = s.updatedAtMs
+            ? `Last saved: ${new Date(s.updatedAtMs).toLocaleString()}`
+            : "Using defaults (not saved yet)";
+        }
+        renderSiteSettingsPreview();
+      }
+
+      function renderSiteSettingsPreview() {
+        const ctaVal = els.settingCtaText ? String(els.settingCtaText.value || "") : DEFAULT_SOCIAL_CTA;
+        const annVal = els.settingAnnouncementText ? String(els.settingAnnouncementText.value || "") : "";
+        const igVal = els.settingInstagramUrl ? sanitizeHttpUrl(els.settingInstagramUrl.value) : "";
+        const xVal = els.settingXUrl ? sanitizeHttpUrl(els.settingXUrl.value) : "";
+        const showCardFlag = els.settingShowSocialCard ? Boolean(els.settingShowSocialCard.checked) : true;
+        const annActive = els.settingAnnouncementActive ? Boolean(els.settingAnnouncementActive.checked) : false;
+        const secVal = els.settingAdGateSeconds ? Number(els.settingAdGateSeconds.value) : DEFAULT_AD_GATE_SECONDS;
+
+        if (els.settingCtaCount) els.settingCtaCount.textContent = `${ctaVal.length}/${SOCIAL_CTA_MAX_LEN}`;
+        if (els.settingAnnouncementCount) els.settingAnnouncementCount.textContent = `${annVal.length}/${ANNOUNCEMENT_MAX_LEN}`;
+
+        const showAnn = annActive && Boolean(annVal.trim());
+        if (els.previewAnnouncementBar && els.previewAnnouncementText) {
+          els.previewAnnouncementText.textContent = showAnn ? annVal.trim() : "";
+          els.previewAnnouncementBar.classList.toggle("view-hidden", !showAnn);
+        }
+
+        const hasIg = Boolean(igVal);
+        const hasX = Boolean(xVal);
+        const showCard = showCardFlag && (hasIg || hasX);
+        if (els.previewSocialCardWrap) els.previewSocialCardWrap.classList.toggle("view-hidden", !showCard);
+        if (els.previewSocialHiddenNote) els.previewSocialHiddenNote.classList.toggle("view-hidden", showCard);
+        if (els.previewSocialCta) els.previewSocialCta.textContent = ctaVal.trim() || DEFAULT_SOCIAL_CTA;
+        if (els.previewIgBtn) els.previewIgBtn.classList.toggle("view-hidden", !hasIg);
+        if (els.previewXBtn) els.previewXBtn.classList.toggle("view-hidden", !hasX);
+        if (els.previewSocialBtns) els.previewSocialBtns.classList.toggle("is-single", hasIg !== hasX);
+        if (els.previewAdGateMeta) {
+          els.previewAdGateMeta.textContent = Number.isFinite(secVal)
+            ? `${Math.min(MAX_AD_GATE_SECONDS, Math.max(MIN_AD_GATE_SECONDS, Math.round(secVal)))}s`
+            : `${DEFAULT_AD_GATE_SECONDS}s`;
+        }
+      }
+
+      async function loadSiteSettings(force = false) {
+        if (!state.user) return state.siteSettings;
+        if (state.siteSettingsLoaded && !force) {
+          populateSiteSettingsForm(state.siteSettings);
+          return state.siteSettings;
+        }
+        if (els.siteSettingsError) els.siteSettingsError.classList.add("view-hidden");
+        if (els.siteSettingsUpdatedMeta) els.siteSettingsUpdatedMeta.textContent = "Loading...";
+        try {
+          const snap = await getDoc(doc(db, "settings", "social_links"));
+          state.siteSettings = normalizeSiteSettings(snap.exists() ? snap.data() : null);
+          state.siteSettingsLoaded = true;
+          populateSiteSettingsForm(state.siteSettings);
+          return state.siteSettings;
+        } catch (err) {
+          console.error("Failed to load settings/social_links:", err);
+          if (els.siteSettingsUpdatedMeta) els.siteSettingsUpdatedMeta.textContent = "Load failed";
+          if (els.siteSettingsError) {
+            els.siteSettingsError.textContent = "Could not load settings/social_links. Check Firestore Security Rules.";
+            els.siteSettingsError.classList.remove("view-hidden");
+          }
+          return state.siteSettings;
+        }
+      }
+
+      if (els.siteSettingsForm) {
+        [
+          els.settingTelegramUrl,
+          els.settingInstagramUrl,
+          els.settingXUrl,
+          els.settingCtaText,
+          els.settingShowSocialCard,
+          els.settingAnnouncementText,
+          els.settingAnnouncementActive,
+          els.settingAdGateSeconds
+        ].forEach((inputEl) => {
+          if (!inputEl) return;
+          inputEl.addEventListener("input", renderSiteSettingsPreview);
+          inputEl.addEventListener("change", renderSiteSettingsPreview);
+        });
+
+        els.siteSettingsForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (els.siteSettingsError) els.siteSettingsError.classList.add("view-hidden");
+
+          const check = validateSiteSettingsInput({
+            telegramUrl: els.settingTelegramUrl ? els.settingTelegramUrl.value : "",
+            instagramUrl: els.settingInstagramUrl ? els.settingInstagramUrl.value : "",
+            xUrl: els.settingXUrl ? els.settingXUrl.value : "",
+            ctaText: els.settingCtaText ? els.settingCtaText.value : "",
+            showSocialCard: els.settingShowSocialCard ? els.settingShowSocialCard.checked : true,
+            announcementText: els.settingAnnouncementText ? els.settingAnnouncementText.value : "",
+            announcementActive: els.settingAnnouncementActive ? els.settingAnnouncementActive.checked : false,
+            adGateSeconds: els.settingAdGateSeconds ? els.settingAdGateSeconds.value : ""
+          });
+
+          if (!check.valid) {
+            if (els.siteSettingsError) {
+              els.siteSettingsError.textContent = check.error;
+              els.siteSettingsError.classList.remove("view-hidden");
+            }
+            showToast(check.error, "error");
+            return;
+          }
+
+          els.saveSiteSettingsBtn.disabled = true;
+          const origText = els.saveSiteSettingsBtn.textContent;
+          els.saveSiteSettingsBtn.textContent = "Saving...";
+          try {
+            await setDoc(
+              doc(db, "settings", "social_links"),
+              {
+                ...check.value,
+                updatedAt: serverTimestamp()
+              },
+              { merge: true }
+            );
+            state.siteSettings = normalizeSiteSettings({
+              ...check.value,
+              updatedAtMs: Date.now()
+            });
+            state.siteSettingsLoaded = true;
+            populateSiteSettingsForm(state.siteSettings);
+            showToast("Site & Social Links saved.");
+          } catch (err) {
+            console.error("Save settings/social_links failed:", err);
+            const msg = "Save failed. Publish Firestore rules for settings/social_links and verify admin login.";
+            if (els.siteSettingsError) {
+              els.siteSettingsError.textContent = msg;
+              els.siteSettingsError.classList.remove("view-hidden");
+            }
+            showToast(msg, "error");
+          } finally {
+            els.saveSiteSettingsBtn.disabled = false;
+            els.saveSiteSettingsBtn.textContent = origText;
+          }
+        });
+      }
+
+      if (els.resetSiteSettingsBtn) {
+        els.resetSiteSettingsBtn.addEventListener("click", () => {
+          if (els.siteSettingsError) els.siteSettingsError.classList.add("view-hidden");
+          populateSiteSettingsForm({
+            ...DEFAULT_SITE_SETTINGS,
+            updatedAtMs: state.siteSettings ? state.siteSettings.updatedAtMs : 0
+          });
+          showToast("Form reset to defaults. Click Save to publish.");
+        });
+      }
+
+      if (els.reloadSiteSettingsBtn) {
+        els.reloadSiteSettingsBtn.addEventListener("click", async () => {
+          await loadSiteSettings(true);
+          showToast("Site settings reloaded from Firestore.");
+        });
+      }
+
       els.exportBackupBtn.addEventListener("click", async () => {
         els.exportBackupBtn.disabled = true;
         els.exportBackupBtn.textContent = "Preparing backup...";
         try {
           await ensureAllChaptersLoaded(false);
+          const siteSettingsData = await loadSiteSettings(false);
           const exportedAt = new Date().toISOString();
           const backup = {
             app: "Manga Hinglish",
             exportedAt,
-            version: 2,
+            version: 3,
+            siteSettings: {
+              telegramUrl: siteSettingsData.telegramUrl,
+              instagramUrl: siteSettingsData.instagramUrl,
+              xUrl: siteSettingsData.xUrl,
+              ctaText: siteSettingsData.ctaText,
+              showSocialCard: Boolean(siteSettingsData.showSocialCard),
+              announcementText: siteSettingsData.announcementText,
+              announcementActive: Boolean(siteSettingsData.announcementActive),
+              adGateSeconds: siteSettingsData.adGateSeconds,
+              updatedAt: siteSettingsData.updatedAtMs ? new Date(siteSettingsData.updatedAtMs).toISOString() : exportedAt
+            },
             series: state.seriesList.map((s) => ({
               ...s,
               chapters: (state.chaptersBySeries[s.id] || []).map((c) => ({
@@ -5148,7 +5739,7 @@
           state.lastBackupAt = exportedAt;
           safeSetStorage(STORAGE_KEY_LAST_BACKUP, exportedAt);
           renderBackupReminder();
-          showToast("Backup JSON exported.");
+          showToast("Backup JSON exported (includes Site & Social Links).");
         } catch (err) {
           console.error("Backup export error:", err);
           showToast("Backup export failed. Check Firestore connection.", "error");
@@ -5176,8 +5767,9 @@
           const diff = computeBackupDiff(validated, state.seriesList, state.chaptersBySeries);
           const existingSeriesIds = new Set(state.seriesList.map((s) => s.id));
 
+          const settingsNote = validated.siteSettings ? " + Site & Social Links" : "";
           els.confirmModalTitle.textContent = "Restore JSON Backup? (Dry-Run Diff)";
-          els.confirmModalMessage.textContent = `Dry-run preview: ${diff.newSeries} new series, ${diff.updatedSeries} updated series, ${diff.totalChapters} chapters (${diff.newChapters} new). Continue merging into Firestore?`;
+          els.confirmModalMessage.textContent = `Dry-run preview: ${diff.newSeries} new series, ${diff.updatedSeries} updated series, ${diff.totalChapters} chapters (${diff.newChapters} new)${settingsNote}. Continue merging into Firestore?`;
           els.confirmCascadeWrap.classList.add("view-hidden");
           els.confirmActionBtn.textContent = "Restore Now";
           state.pendingConfirmAction = async () => {
@@ -5233,6 +5825,24 @@
                 });
               }
             }
+            if (validated.siteSettings) {
+              ops.push({
+                type: "set",
+                ref: doc(db, "settings", "social_links"),
+                data: {
+                  telegramUrl: validated.siteSettings.telegramUrl,
+                  instagramUrl: validated.siteSettings.instagramUrl,
+                  xUrl: validated.siteSettings.xUrl,
+                  ctaText: validated.siteSettings.ctaText,
+                  showSocialCard: Boolean(validated.siteSettings.showSocialCard),
+                  announcementText: validated.siteSettings.announcementText,
+                  announcementActive: Boolean(validated.siteSettings.announcementActive),
+                  adGateSeconds: validated.siteSettings.adGateSeconds,
+                  updatedAt: serverTimestamp()
+                },
+                options: { merge: true }
+              });
+            }
             try {
               await commitBatchChunks(ops);
             } catch (err) {
@@ -5242,8 +5852,11 @@
               }
               throw err;
             }
-            showToast(`Restored ${validated.series.length} series & ${validated.totalChapters} chapters.`);
+            showToast(`Restored ${validated.series.length} series & ${validated.totalChapters} chapters${settingsNote}.`);
             await loadAllData();
+            if (validated.siteSettings) {
+              await loadSiteSettings(true);
+            }
           };
           openModal("confirmModal");
         } catch (err) {
@@ -5649,6 +6262,7 @@
 
       els.settingsRefreshBtn.addEventListener("click", async () => {
         await loadAllData();
+        await loadSiteSettings(true);
         showToast("Full data synced from Firestore.");
       });
     </script>
