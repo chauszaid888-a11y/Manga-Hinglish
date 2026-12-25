@@ -246,9 +246,9 @@
       }
 
       .brand-logo {
-        height: 40px;
+        height: 38px;
         width: auto;
-        max-width: min(190px, 52vw);
+        max-width: min(200px, 54vw);
         object-fit: contain;
         border-radius: 8px;
         display: block;
@@ -345,37 +345,118 @@
         background: rgba(255, 255, 255, 0.06);
       }
 
-      .tg-nav-btn {
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .nav-social-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        min-height: 42px;
-        padding: 0 16px;
+        width: 36px;
+        height: 36px;
+        padding: 0;
         border-radius: 10px;
-        background: var(--accent-gradient);
-        color: #ffffff;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-        font-weight: 700;
-        white-space: nowrap;
         flex-shrink: 0;
-        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
-        transition: transform 160ms var(--ease-out), filter 160ms var(--ease-out);
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--text-primary);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 4px 12px rgba(0, 0, 0, 0.24);
+        transition:
+          transform 160ms var(--ease-out),
+          border-color 160ms var(--ease-out),
+          background 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          box-shadow 160ms var(--ease-out);
       }
 
-      .tg-nav-btn:hover {
+      .nav-social-btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.06);
       }
 
-      .tg-nav-btn:active {
-        transform: translateY(0);
+      .nav-social-btn:active {
+        transform: translateY(0) scale(0.94);
+      }
+
+      .nav-social-btn:focus-visible {
+        outline: 2px solid rgba(249, 115, 22, 0.85);
+        outline-offset: 2px;
+      }
+
+      .nav-social-btn.instagram {
+        color: #f9a8d4;
+        border-color: rgba(236, 72, 153, 0.3);
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.13), rgba(168, 85, 247, 0.13));
+      }
+
+      .nav-social-btn.instagram:hover {
+        color: #fdf2f8;
+        border-color: rgba(244, 114, 182, 0.65);
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.24));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 6px 16px rgba(236, 72, 153, 0.22);
+      }
+
+      .nav-social-btn.x-twitter {
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-social-btn.x-twitter:hover {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.42);
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 6px 16px rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-social-btn.telegram {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.2);
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.94), rgba(249, 115, 22, 0.94));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 4px 14px rgba(239, 68, 68, 0.3);
+      }
+
+      .nav-social-btn.telegram:hover {
+        color: #ffffff;
+        filter: brightness(1.07);
+        border-color: rgba(255, 255, 255, 0.34);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          0 6px 18px rgba(249, 115, 22, 0.4);
+      }
+
+      .nav-social-btn.telegram:focus-visible {
+        outline-color: rgba(255, 255, 255, 0.88);
+      }
+
+      @media (min-width: 640px) {
+        .nav-social-btn {
+          width: 40px;
+          height: 40px;
+        }
       }
 
       @media (max-width: 380px) {
         .navbar-inner {
           gap: 8px;
+        }
+
+        .nav-actions {
+          gap: 6px;
         }
 
         .brand-btn {
@@ -385,17 +466,11 @@
 
         .brand-logo {
           height: 36px;
-          max-width: min(160px, 48vw);
+          max-width: min(190px, 54vw);
         }
 
         .brand-wordmark {
           font-size: 1.04rem;
-        }
-
-        .tg-nav-btn {
-          padding: 0 11px;
-          gap: 6px;
-          font-size: 0.8rem;
         }
       }
 
@@ -2315,102 +2390,6 @@
         color: #ffffff;
       }
 
-      /* Connect With Us Social Card (above footer, spaced well away from ads) */
-      .connect-social-section {
-        margin-top: 28px;
-        padding-top: 8px;
-      }
-
-      .connect-social-card {
-        background: linear-gradient(180deg, rgba(24, 29, 41, 0.92), rgba(15, 19, 28, 0.95));
-        border: 1px solid var(--border-subtle);
-        border-radius: 16px;
-        padding: 20px 18px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 14px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      }
-
-      .connect-social-head {
-        max-width: 520px;
-      }
-
-      .connect-social-title {
-        margin: 0 0 6px;
-        font-family: var(--font-display);
-        font-size: 1.05rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--text-primary);
-      }
-
-      .connect-social-cta {
-        margin: 0;
-        font-size: 0.88rem;
-        line-height: 1.45;
-        color: var(--text-secondary);
-      }
-
-      .connect-social-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        width: 100%;
-        max-width: 380px;
-      }
-
-      .connect-social-actions.is-single {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 240px;
-      }
-
-      .connect-social-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 10px 16px;
-        border-radius: 12px;
-        font-family: var(--font-display);
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border-subtle);
-        transition:
-          transform 160ms var(--ease-out),
-          border-color 160ms var(--ease-out),
-          background-color 160ms var(--ease-out);
-      }
-
-      .connect-social-btn:hover {
-        transform: translateY(-1px);
-      }
-
-      .connect-social-btn.instagram {
-        border-color: rgba(236, 72, 153, 0.35);
-        background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(168, 85, 247, 0.14));
-      }
-
-      .connect-social-btn.instagram:hover {
-        border-color: rgba(244, 114, 182, 0.65);
-        background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(168, 85, 247, 0.22));
-      }
-
-      .connect-social-btn.x-twitter {
-        border-color: rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .connect-social-btn.x-twitter:hover {
-        border-color: rgba(255, 255, 255, 0.42);
-        background: rgba(255, 255, 255, 0.11);
-      }
-
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -2461,21 +2440,52 @@
           </button>
         </div>
 
-        <a
-          id="navTelegramLink"
-          class="tg-nav-btn"
-          href="https://t.me/+HhpJJKCYXOY5MWVl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M21.5 4.5L2.8 11.7c-.9.35-.88 1.63.03 1.95l4.7 1.64 1.82 5.63c.27.84 1.33 1.05 1.9.38l2.7-3.17 4.92 3.58c.74.54 1.79.13 1.97-.77L22.9 5.93c.18-.9-.67-1.69-1.4-1.43z"
-              fill="currentColor"
-            />
-          </svg>
-          <span>Join Telegram</span>
-        </a>
+        <div class="nav-actions" aria-label="Social links">
+          <a
+            id="navInstagramLink"
+            class="nav-social-btn instagram view-hidden"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow on Instagram"
+            title="Instagram"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+            </svg>
+          </a>
+          <a
+            id="navXLink"
+            class="nav-social-btn x-twitter view-hidden"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow on X"
+            title="X (Twitter)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2H21.5l-7.11 8.128L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.706l4.63 6.118L18.244 2zm-1.143 18h1.804L7.22 3.895H5.284L17.101 20z" />
+            </svg>
+          </a>
+          <a
+            id="navTelegramLink"
+            class="nav-social-btn telegram"
+            href="https://t.me/+HhpJJKCYXOY5MWVl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join Telegram"
+            title="Join Telegram"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M21.5 4.5L2.8 11.7c-.9.35-.88 1.63.03 1.95l4.7 1.64 1.82 5.63c.27.84 1.33 1.05 1.9.38l2.7-3.17 4.92 3.58c.74.54 1.79.13 1.97-.77L22.9 5.93c.18-.9-.67-1.69-1.4-1.43z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -2575,44 +2585,6 @@
         </section>
       </section>
     </main>
-
-    <!-- Connect With Us Social Card (spaced away from bottom 300x250 ad banner) -->
-    <section id="connectSocialSection" class="container connect-social-section view-hidden" aria-label="Connect With Us">
-      <div class="connect-social-card">
-        <div class="connect-social-head">
-          <h2 class="connect-social-title">Connect With Us</h2>
-          <p id="connectSocialCta" class="connect-social-cta">Humse jude rehne ke liye humein Instagram ya X par follow karein!</p>
-        </div>
-        <div id="connectSocialActions" class="connect-social-actions">
-          <a
-            id="connectInstagramBtn"
-            class="connect-social-btn instagram view-hidden"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" />
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
-              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
-            </svg>
-            <span>Instagram</span>
-          </a>
-          <a
-            id="connectXBtn"
-            class="connect-social-btn x-twitter view-hidden"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2H21.5l-7.11 8.128L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.706l4.63 6.118L18.244 2zm-1.143 18h1.804L7.22 3.895H5.284L17.101 20z" />
-            </svg>
-            <span>Follow on X</span>
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -3475,11 +3447,8 @@
         announcementBar: document.getElementById("announcementBar"),
         announcementText: document.getElementById("announcementText"),
         announcementDismissBtn: document.getElementById("announcementDismissBtn"),
-        connectSocialSection: document.getElementById("connectSocialSection"),
-        connectSocialCta: document.getElementById("connectSocialCta"),
-        connectSocialActions: document.getElementById("connectSocialActions"),
-        connectInstagramBtn: document.getElementById("connectInstagramBtn"),
-        connectXBtn: document.getElementById("connectXBtn"),
+        navInstagramLink: document.getElementById("navInstagramLink"),
+        navXLink: document.getElementById("navXLink"),
         readerToast: document.getElementById("readerToast")
       };
 
@@ -3493,12 +3462,6 @@
         const secs = appState.siteSettings ? Number(appState.siteSettings.adGateSeconds) : DEFAULT_AD_GATE_SECONDS;
         if (!Number.isFinite(secs)) return AD_GATE_DURATION_MS;
         return Math.min(MAX_AD_GATE_SECONDS, Math.max(MIN_AD_GATE_SECONDS, Math.round(secs))) * 1000;
-      }
-
-      function syncConnectSocialVisibility() {
-        if (!els.connectSocialSection) return;
-        const showCard = appState.view === "home" && shouldShowSocialCard(appState.siteSettings);
-        els.connectSocialSection.classList.toggle("view-hidden", !showCard);
       }
 
       function applySiteSettings(settings) {
@@ -3516,19 +3479,17 @@
           els.announcementBar.classList.toggle("view-hidden", !showAnnouncement);
         }
 
-        // Connect With Us card (Home only; auto-hide buttons and entire card if blank/disabled)
-        if (els.connectSocialSection && els.connectSocialCta && els.connectInstagramBtn && els.connectXBtn) {
-          const hasIg = Boolean(normalized.instagramUrl);
-          const hasX = Boolean(normalized.xUrl);
-          els.connectSocialCta.textContent = normalized.ctaText;
-          els.connectInstagramBtn.href = hasIg ? normalized.instagramUrl : "#";
-          els.connectInstagramBtn.classList.toggle("view-hidden", !hasIg);
-          els.connectXBtn.href = hasX ? normalized.xUrl : "#";
-          els.connectXBtn.classList.toggle("view-hidden", !hasX);
-          if (els.connectSocialActions) {
-            els.connectSocialActions.classList.toggle("is-single", hasIg !== hasX);
-          }
-          syncConnectSocialVisibility();
+        // Header social icon buttons (auto-hide individually if blank or when showSocialCard is disabled)
+        const showSocialIcons = shouldShowSocialCard(normalized);
+        const safeIg = showSocialIcons ? sanitizeHttpUrl(normalized.instagramUrl) : "";
+        const safeX = showSocialIcons ? sanitizeHttpUrl(normalized.xUrl) : "";
+        if (els.navInstagramLink) {
+          els.navInstagramLink.href = safeIg || "#";
+          els.navInstagramLink.classList.toggle("view-hidden", !safeIg);
+        }
+        if (els.navXLink) {
+          els.navXLink.href = safeX || "#";
+          els.navXLink.classList.toggle("view-hidden", !safeX);
         }
       }
 
@@ -5462,7 +5423,6 @@
         els.detailView.classList.add("view-hidden");
         resetDetailAds();
         scheduleHomeAds();
-        syncConnectSocialVisibility();
         renderHomeViews();
         if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
           history.pushState(null, "", "#home");
@@ -5480,7 +5440,6 @@
         els.homeView.classList.add("view-hidden");
         els.detailView.classList.remove("view-hidden");
         resetHomeAds();
-        syncConnectSocialVisibility();
         if (db && !isCacheFresh(appState.lastSiteSettingsFetchAtMs, SITE_SETTINGS_REVALIDATE_MS)) {
           fetchSiteSettings({ silent: true });
         }
