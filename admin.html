@@ -2263,8 +2263,9 @@
                   <div id="previewSocialHiddenNote" class="social-preview-hidden-note view-hidden">
                     Card hidden on public site (add an Instagram or X URL and enable the toggle).
                   </div>
+                  <div id="previewSocialUrlWarning" class="field-hint view-hidden" style="margin: 0; color: #fca5a5;"></div>
                   <div class="field-hint" style="margin: 0;">
-                    Ad Gate: <strong id="previewAdGateMeta" style="color: var(--text-primary);">6s</strong> &middot; TG button always uses fallback if blank.
+                    Ad Gate: <strong id="previewAdGateMeta" style="color: var(--text-primary);">6s</strong> &middot; <span id="previewTgStatus">TG: default fallback</span>
                   </div>
                 </div>
               </div>
@@ -2735,6 +2736,7 @@
       const VALID_STATUSES = ["Ongoing", "Completed", "Hiatus", "Dropped"];
       const BATCH_CHUNK_SIZE = 400;
       const STORAGE_KEY_LAST_BACKUP = "mangahinglish_last_backup_at";
+      const STORAGE_KEY_SITE_SETTINGS = "mangahinglish_site_settings_v1";
       const BACKUP_STALE_DAYS = 7;
       const DEFAULT_TELEGRAM_CHANNEL_URL = "https://t.me/+HhpJJKCYXOY5MWVl";
       const DEFAULT_SOCIAL_CTA = "Humse jude rehne ke liye humein Instagram ya X par follow karein!";
@@ -3271,7 +3273,7 @@
 
       function normalizeSiteSettings(rawData) {
         const d = rawData && typeof rawData === "object" ? rawData : {};
-        const telegramUrl = sanitizeHttpUrl(d.telegramUrl) || DEFAULT_TELEGRAM_CHANNEL_URL;
+        const telegramUrl = sanitizeHttpUrl(d.telegramUrl);
         const instagramUrl = sanitizeHttpUrl(d.instagramUrl);
         const xUrl = sanitizeHttpUrl(d.xUrl);
         const rawCta = typeof d.ctaText === "string" ? d.ctaText.trim() : "";
@@ -3562,7 +3564,9 @@
         previewIgBtn: $("previewIgBtn"),
         previewXBtn: $("previewXBtn"),
         previewSocialHiddenNote: $("previewSocialHiddenNote"),
+        previewSocialUrlWarning: $("previewSocialUrlWarning"),
         previewAdGateMeta: $("previewAdGateMeta"),
+        previewTgStatus: $("previewTgStatus"),
         toastContainer: $("toastContainer")
       };
 
@@ -5551,14 +5555,36 @@
         renderSiteSettingsPreview();
       }
 
+      function syncSiteSettingsLocalCache(settings) {
+        const normalized = normalizeSiteSettings(settings);
+        const payload = {
+          savedAt: Date.now(),
+          data: normalized
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY_SITE_SETTINGS, JSON.stringify(payload));
+        } catch {
+          try {
+            localStorage.removeItem(STORAGE_KEY_SITE_SETTINGS);
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      }
+
       function renderSiteSettingsPreview() {
         const ctaVal = els.settingCtaText ? String(els.settingCtaText.value || "") : DEFAULT_SOCIAL_CTA;
         const annVal = els.settingAnnouncementText ? String(els.settingAnnouncementText.value || "") : "";
-        const igVal = els.settingInstagramUrl ? sanitizeHttpUrl(els.settingInstagramUrl.value) : "";
-        const xVal = els.settingXUrl ? sanitizeHttpUrl(els.settingXUrl.value) : "";
+        const tgRaw = els.settingTelegramUrl ? String(els.settingTelegramUrl.value || "").trim() : "";
+        const igRaw = els.settingInstagramUrl ? String(els.settingInstagramUrl.value || "").trim() : "";
+        const xRaw = els.settingXUrl ? String(els.settingXUrl.value || "").trim() : "";
+        const tgVal = sanitizeHttpUrl(tgRaw);
+        const igVal = sanitizeHttpUrl(igRaw);
+        const xVal = sanitizeHttpUrl(xRaw);
         const showCardFlag = els.settingShowSocialCard ? Boolean(els.settingShowSocialCard.checked) : true;
         const annActive = els.settingAnnouncementActive ? Boolean(els.settingAnnouncementActive.checked) : false;
-        const secVal = els.settingAdGateSeconds ? Number(els.settingAdGateSeconds.value) : DEFAULT_AD_GATE_SECONDS;
+        const secRawStr = els.settingAdGateSeconds ? String(els.settingAdGateSeconds.value || "").trim() : "";
+        const secVal = secRawStr === "" ? DEFAULT_AD_GATE_SECONDS : Number(secRawStr);
 
         if (els.settingCtaCount) els.settingCtaCount.textContent = `${ctaVal.length}/${SOCIAL_CTA_MAX_LEN}`;
         if (els.settingAnnouncementCount) els.settingAnnouncementCount.textContent = `${annVal.length}/${ANNOUNCEMENT_MAX_LEN}`;
@@ -5567,6 +5593,20 @@
         if (els.previewAnnouncementBar && els.previewAnnouncementText) {
           els.previewAnnouncementText.textContent = showAnn ? annVal.trim() : "";
           els.previewAnnouncementBar.classList.toggle("view-hidden", !showAnn);
+        }
+
+        const invalidFields = [];
+        if (tgRaw && !tgVal) invalidFields.push("Telegram");
+        if (igRaw && !igVal) invalidFields.push("Instagram");
+        if (xRaw && !xVal) invalidFields.push("X");
+        if (els.previewSocialUrlWarning) {
+          if (invalidFields.length > 0) {
+            els.previewSocialUrlWarning.textContent = `${invalidFields.join(", ")} URL must start with https:// or http:// (without spaces) to appear.`;
+            els.previewSocialUrlWarning.classList.remove("view-hidden");
+          } else {
+            els.previewSocialUrlWarning.textContent = "";
+            els.previewSocialUrlWarning.classList.add("view-hidden");
+          }
         }
 
         const hasIg = Boolean(igVal);
@@ -5582,6 +5622,9 @@
           els.previewAdGateMeta.textContent = Number.isFinite(secVal)
             ? `${Math.min(MAX_AD_GATE_SECONDS, Math.max(MIN_AD_GATE_SECONDS, Math.round(secVal)))}s`
             : `${DEFAULT_AD_GATE_SECONDS}s`;
+        }
+        if (els.previewTgStatus) {
+          els.previewTgStatus.textContent = tgVal ? "TG: custom link active" : "TG: default fallback";
         }
       }
 
@@ -5667,6 +5710,7 @@
               updatedAtMs: Date.now()
             });
             state.siteSettingsLoaded = true;
+            syncSiteSettingsLocalCache(state.siteSettings);
             populateSiteSettingsForm(state.siteSettings);
             showToast("Site & Social Links saved.");
           } catch (err) {
@@ -5707,7 +5751,7 @@
         els.exportBackupBtn.textContent = "Preparing backup...";
         try {
           await ensureAllChaptersLoaded(false);
-          const siteSettingsData = await loadSiteSettings(false);
+          const siteSettingsData = await loadSiteSettings(true);
           const exportedAt = new Date().toISOString();
           const backup = {
             app: "Manga Hinglish",
@@ -5826,20 +5870,24 @@
               }
             }
             if (validated.siteSettings) {
+              const restoreData = {
+                instagramUrl: validated.siteSettings.instagramUrl,
+                xUrl: validated.siteSettings.xUrl,
+                ctaText: validated.siteSettings.ctaText,
+                showSocialCard: Boolean(validated.siteSettings.showSocialCard),
+                announcementText: validated.siteSettings.announcementText,
+                announcementActive: Boolean(validated.siteSettings.announcementActive),
+                adGateSeconds: validated.siteSettings.adGateSeconds,
+                updatedAt: serverTimestamp()
+              };
+              // Only overwrite telegramUrl when the backup explicitly includes a valid URL
+              if (validated.siteSettings.telegramUrl) {
+                restoreData.telegramUrl = validated.siteSettings.telegramUrl;
+              }
               ops.push({
                 type: "set",
                 ref: doc(db, "settings", "social_links"),
-                data: {
-                  telegramUrl: validated.siteSettings.telegramUrl,
-                  instagramUrl: validated.siteSettings.instagramUrl,
-                  xUrl: validated.siteSettings.xUrl,
-                  ctaText: validated.siteSettings.ctaText,
-                  showSocialCard: Boolean(validated.siteSettings.showSocialCard),
-                  announcementText: validated.siteSettings.announcementText,
-                  announcementActive: Boolean(validated.siteSettings.announcementActive),
-                  adGateSeconds: validated.siteSettings.adGateSeconds,
-                  updatedAt: serverTimestamp()
-                },
+                data: restoreData,
                 options: { merge: true }
               });
             }
@@ -5855,7 +5903,8 @@
             showToast(`Restored ${validated.series.length} series & ${validated.totalChapters} chapters${settingsNote}.`);
             await loadAllData();
             if (validated.siteSettings) {
-              await loadSiteSettings(true);
+              const refreshed = await loadSiteSettings(true);
+              syncSiteSettingsLocalCache(refreshed);
             }
           };
           openModal("confirmModal");

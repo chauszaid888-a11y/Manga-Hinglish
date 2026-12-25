@@ -1599,6 +1599,13 @@
         border-color: var(--border-strong);
       }
 
+      .detail-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
       .detail-hero {
         display: grid;
         grid-template-columns: 1fr;
@@ -2276,7 +2283,7 @@
         justify-content: space-between;
         gap: 10px;
         min-height: 40px;
-        padding-block: 6px;
+        padding-block: 8px;
       }
 
       .announcement-text {
@@ -2285,11 +2292,11 @@
         min-width: 0;
         font-size: 0.82rem;
         font-weight: 500;
-        line-height: 1.35;
+        line-height: 1.4;
         color: #fecaca;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: anywhere;
       }
 
       .announcement-dismiss {
@@ -2652,7 +2659,7 @@
           <div class="ad-slot-300x250 modal-ad-slot" id="modalAdSlot" data-ad-zone="aju"></div>
         </div>
 
-        <div class="countdown-panel">
+        <div id="adGateCountdownPanel" class="countdown-panel">
           <div class="countdown-ring-wrap" aria-hidden="true">
             <svg class="countdown-ring-svg" viewBox="0 0 44 44">
               <circle class="countdown-ring-track" cx="22" cy="22" r="18" />
@@ -2758,6 +2765,7 @@
       const STORAGE_KEY_SITE_SETTINGS = "mangahinglish_site_settings_v1";
       const STORAGE_KEY_DISMISSED_ANNOUNCEMENT = "mangahinglish_dismissed_announcement_v1";
       const SITE_SETTINGS_CACHE_TTL_MS = 45 * 60 * 1000;
+      const SITE_SETTINGS_REVALIDATE_MS = 60 * 1000;
       const DEFAULT_SOCIAL_CTA = "Humse jude rehne ke liye humein Instagram ya X par follow karein!";
       const SOCIAL_CTA_MAX_LEN = 160;
       const ANNOUNCEMENT_MAX_LEN = 200;
@@ -3195,9 +3203,15 @@
         return Boolean(settings.instagramUrl || settings.xUrl);
       }
 
-      function shouldShowAnnouncementBar(settings, dismissedText = "") {
+      function getAnnouncementDismissKey(settings) {
+        if (!settings || !settings.announcementText) return "";
+        return `${Number(settings.updatedAtMs || 0)}::${settings.announcementText}`;
+      }
+
+      function shouldShowAnnouncementBar(settings, dismissedKey = "") {
         if (!settings || !settings.announcementActive || !settings.announcementText) return false;
-        return String(dismissedText || "") !== settings.announcementText;
+        const currentKey = getAnnouncementDismissKey(settings);
+        return String(dismissedKey || "") !== currentKey;
       }
 
       // =========================================================================
@@ -3280,6 +3294,8 @@
         toastTimerId: null,
         siteSettings: normalizeSiteSettings(null, TELEGRAM_CHANNEL_URL),
         siteSettingsLoaded: false,
+        lastSiteSettingsFetchAtMs: 0,
+        siteSettingsBackgroundRefreshing: false,
         dismissedAnnouncement: ""
       };
 
@@ -3455,6 +3471,7 @@
         adGateReportBtn: document.getElementById("adGateReportBtn"),
         modalTelegramJoinBtn: document.getElementById("modalTelegramJoinBtn"),
         adGateInstruction: document.getElementById("adGateInstruction"),
+        adGateCountdownPanel: document.getElementById("adGateCountdownPanel"),
         announcementBar: document.getElementById("announcementBar"),
         announcementText: document.getElementById("announcementText"),
         announcementDismissBtn: document.getElementById("announcementDismissBtn"),
@@ -3478,6 +3495,12 @@
         return Math.min(MAX_AD_GATE_SECONDS, Math.max(MIN_AD_GATE_SECONDS, Math.round(secs))) * 1000;
       }
 
+      function syncConnectSocialVisibility() {
+        if (!els.connectSocialSection) return;
+        const showCard = appState.view === "home" && shouldShowSocialCard(appState.siteSettings);
+        els.connectSocialSection.classList.toggle("view-hidden", !showCard);
+      }
+
       function applySiteSettings(settings) {
         const normalized = normalizeSiteSettings(settings, TELEGRAM_CHANNEL_URL);
         appState.siteSettings = normalized;
@@ -3486,18 +3509,17 @@
         if (els.footerTelegramLink) els.footerTelegramLink.href = safeTg;
         if (els.modalTelegramJoinBtn) els.modalTelegramJoinBtn.href = safeTg;
 
-        // Optional dismissible 1-line announcement bar
+        // Optional dismissible announcement bar (wraps cleanly on mobile)
         const showAnnouncement = shouldShowAnnouncementBar(normalized, appState.dismissedAnnouncement);
         if (els.announcementBar && els.announcementText) {
           els.announcementText.textContent = showAnnouncement ? normalized.announcementText : "";
           els.announcementBar.classList.toggle("view-hidden", !showAnnouncement);
         }
 
-        // Connect With Us card (auto-hide buttons and entire card if blank/disabled)
+        // Connect With Us card (Home only; auto-hide buttons and entire card if blank/disabled)
         if (els.connectSocialSection && els.connectSocialCta && els.connectInstagramBtn && els.connectXBtn) {
           const hasIg = Boolean(normalized.instagramUrl);
           const hasX = Boolean(normalized.xUrl);
-          const showCard = shouldShowSocialCard(normalized);
           els.connectSocialCta.textContent = normalized.ctaText;
           els.connectInstagramBtn.href = hasIg ? normalized.instagramUrl : "#";
           els.connectInstagramBtn.classList.toggle("view-hidden", !hasIg);
@@ -3506,13 +3528,17 @@
           if (els.connectSocialActions) {
             els.connectSocialActions.classList.toggle("is-single", hasIg !== hasX);
           }
-          els.connectSocialSection.classList.toggle("view-hidden", !showCard);
+          syncConnectSocialVisibility();
         }
       }
 
       async function fetchSiteSettings(options = {}) {
         const forceRefresh = Boolean(options && options.forceRefresh);
+        const silent = Boolean(options && options.silent);
+        const notifyUser = Boolean(options && options.notifyUser);
         const cached = loadJsonStorage(STORAGE_KEY_SITE_SETTINGS, null);
+
+        if (silent && appState.siteSettingsBackgroundRefreshing) return;
 
         if (forceRefresh) {
           try {
@@ -3522,10 +3548,14 @@
           }
         }
 
-        if (!forceRefresh && cached && cached.data) {
+        if (!forceRefresh && !silent && cached && cached.data) {
           applySiteSettings(cached.data);
+          appState.lastSiteSettingsFetchAtMs = Number(cached.savedAt || 0);
           if (isCacheFresh(cached.savedAt, SITE_SETTINGS_CACHE_TTL_MS)) {
             appState.siteSettingsLoaded = true;
+            if (db && !isCacheFresh(cached.savedAt, SITE_SETTINGS_REVALIDATE_MS)) {
+              fetchSiteSettings({ silent: true });
+            }
             return;
           }
         }
@@ -3535,16 +3565,25 @@
           return;
         }
 
+        if (silent) {
+          appState.siteSettingsBackgroundRefreshing = true;
+        }
+
         try {
           const snap = await getDoc(doc(db, "settings", "social_links"));
           const rawData = snap.exists() ? snap.data() : null;
           const normalized = normalizeSiteSettings(rawData, TELEGRAM_CHANNEL_URL);
+          const nowMs = Date.now();
           applySiteSettings(normalized);
+          appState.lastSiteSettingsFetchAtMs = nowMs;
           saveJsonStorage(STORAGE_KEY_SITE_SETTINGS, {
-            savedAt: Date.now(),
+            savedAt: nowMs,
             data: normalized
           });
           appState.siteSettingsLoaded = true;
+          if (notifyUser) {
+            showReaderToast("Links & catalog refreshed.");
+          }
         } catch (err) {
           const isPermissionDenied =
             Boolean(err) &&
@@ -3556,8 +3595,15 @@
           } else {
             console.error("Failed to load settings/social_links from Firestore:", err);
           }
+          if (notifyUser) {
+            showReaderToast("Could not refresh site settings. Check connection.");
+          }
           if (!appState.siteSettingsLoaded) {
             applySiteSettings(appState.siteSettings);
+          }
+        } finally {
+          if (silent) {
+            appState.siteSettingsBackgroundRefreshing = false;
           }
         }
       }
@@ -3566,6 +3612,7 @@
       applySiteSettings(
         (() => {
           const c = loadJsonStorage(STORAGE_KEY_SITE_SETTINGS, null);
+          if (c && Number(c.savedAt)) appState.lastSiteSettingsFetchAtMs = Number(c.savedAt);
           return c && c.data ? c.data : null;
         })()
       );
@@ -5140,12 +5187,25 @@
         const updatedText = formatRelativeFromMs(series.updatedAtMs);
 
         els.detailHeroContainer.innerHTML = `
-          <button type="button" class="back-btn" data-action="go-home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Back to Home</span>
-          </button>
+          <div class="detail-top-bar">
+            <button type="button" class="back-btn" data-action="go-home">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5m0 0l6 6m-6-6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Back to Home</span>
+            </button>
+            <button
+              type="button"
+              id="detailRefreshBtn"
+              class="mini-action-btn"
+              data-action="refresh-detail"
+              data-series-id="${escapeHtml(series.id)}"
+              aria-label="Refresh series and site links"
+              title="Refresh"
+            >
+              &#8635; Refresh
+            </button>
+          </div>
 
           <div class="detail-hero">
             <div class="detail-poster">
@@ -5402,6 +5462,7 @@
         els.detailView.classList.add("view-hidden");
         resetDetailAds();
         scheduleHomeAds();
+        syncConnectSocialVisibility();
         renderHomeViews();
         if (pushHash && window.location.hash !== "" && window.location.hash !== "#home") {
           history.pushState(null, "", "#home");
@@ -5419,6 +5480,10 @@
         els.homeView.classList.add("view-hidden");
         els.detailView.classList.remove("view-hidden");
         resetHomeAds();
+        syncConnectSocialVisibility();
+        if (db && !isCacheFresh(appState.lastSiteSettingsFetchAtMs, SITE_SETTINGS_REVALIDATE_MS)) {
+          fetchSiteSettings({ silent: true });
+        }
         if (pushHash && window.location.hash !== `#series/${encodeURIComponent(seriesId)}`) {
           history.pushState(null, "", `#series/${encodeURIComponent(seriesId)}`);
         }
@@ -5563,9 +5628,11 @@
           return;
         }
         if (document.visibilityState === "visible" && db) {
-          const isStale = !isCacheFresh(appState.lastSeriesFetchAtMs, SERIES_REVALIDATE_MS);
-          if (isStale) {
+          if (!isCacheFresh(appState.lastSeriesFetchAtMs, SERIES_REVALIDATE_MS)) {
             fetchAllSeries({ silent: true });
+          }
+          if (!isCacheFresh(appState.lastSiteSettingsFetchAtMs, SITE_SETTINGS_REVALIDATE_MS)) {
+            fetchSiteSettings({ silent: true });
           }
         }
       }
@@ -5592,10 +5659,16 @@
         els.adGateChapterTitle.textContent = formatChapterLabel(chapter);
         els.adGateActionBtn.setAttribute("href", "#pending");
         if (els.adGateInstruction) {
-          els.adGateInstruction.textContent =
-            gateSeconds > 0
-              ? `Support us — please stay on this screen for ${gateSeconds} second${gateSeconds === 1 ? "" : "s"} to unlock your Telegram link.`
-              : "Your Telegram link is ready below.";
+          if (!safeTgUrl) {
+            els.adGateInstruction.textContent = "This chapter link is currently unavailable.";
+          } else if (gateSeconds > 0) {
+            els.adGateInstruction.textContent = `Support us — please stay on this screen for ${gateSeconds} second${gateSeconds === 1 ? "" : "s"} to unlock your Telegram link.`;
+          } else {
+            els.adGateInstruction.textContent = "Your Telegram link is ready below.";
+          }
+        }
+        if (els.adGateCountdownPanel) {
+          els.adGateCountdownPanel.classList.toggle("view-hidden", Boolean(safeTgUrl) && gateDurationMs <= 0);
         }
 
         const adj = getAdjacentChapters(chapters, chapter.chapterNo);
@@ -5890,7 +5963,18 @@
           if (seriesId) markAllSeriesChaptersRead(seriesId, mark);
         } else if (action === "refresh-catalog") {
           fetchAllSeries({ forceRefresh: true });
-          fetchSiteSettings({ forceRefresh: true });
+          fetchSiteSettings({ forceRefresh: true, notifyUser: true });
+        } else if (action === "refresh-detail") {
+          const seriesId = target.getAttribute("data-series-id");
+          target.disabled = true;
+          Promise.allSettled([
+            fetchSiteSettings({ forceRefresh: true, notifyUser: true }),
+            seriesId ? ensureSeriesById(seriesId, { forceRefresh: true }) : Promise.resolve(),
+            seriesId ? fetchChaptersForSeries(seriesId, true) : Promise.resolve()
+          ]).finally(() => {
+            const btn = document.getElementById("detailRefreshBtn");
+            if (btn) btn.disabled = false;
+          });
         } else if (action === "load-more-series") {
           loadMoreSeries();
         } else if (action === "load-more-chapters") {
@@ -5908,7 +5992,7 @@
           renderCatalogGrid();
         } else if (action === "retry-series") {
           fetchAllSeries({ forceRefresh: true });
-          fetchSiteSettings({ forceRefresh: true });
+          fetchSiteSettings({ forceRefresh: true, notifyUser: true });
         } else if (action === "retry-chapters") {
           const seriesId = target.getAttribute("data-series-id");
           if (seriesId) fetchChaptersForSeries(seriesId, true);
@@ -6028,11 +6112,11 @@
 
       if (els.announcementDismissBtn) {
         els.announcementDismissBtn.addEventListener("click", () => {
-          const currentText = appState.siteSettings ? appState.siteSettings.announcementText : "";
-          if (currentText) {
-            appState.dismissedAnnouncement = currentText;
+          const dismissKey = getAnnouncementDismissKey(appState.siteSettings);
+          if (dismissKey) {
+            appState.dismissedAnnouncement = dismissKey;
             try {
-              localStorage.setItem(STORAGE_KEY_DISMISSED_ANNOUNCEMENT, currentText);
+              localStorage.setItem(STORAGE_KEY_DISMISSED_ANNOUNCEMENT, dismissKey);
             } catch {
               // Ignore storage errors
             }
@@ -6040,6 +6124,25 @@
           if (els.announcementBar) els.announcementBar.classList.add("view-hidden");
         });
       }
+
+      // Cross-tab instant sync when admin.html saves or clears settings/social_links
+      window.addEventListener("storage", (event) => {
+        if (event.key !== STORAGE_KEY_SITE_SETTINGS) return;
+        if (!event.newValue) {
+          if (db) fetchSiteSettings({ forceRefresh: true, silent: true });
+          return;
+        }
+        try {
+          const parsed = JSON.parse(event.newValue);
+          if (parsed && parsed.data) {
+            applySiteSettings(parsed.data);
+            appState.lastSiteSettingsFetchAtMs = Number(parsed.savedAt || Date.now());
+            appState.siteSettingsLoaded = true;
+          }
+        } catch {
+          if (db) fetchSiteSettings({ forceRefresh: true, silent: true });
+        }
+      });
 
       window.addEventListener("hashchange", syncRouteFromHash);
       window.addEventListener("popstate", syncRouteFromHash);
