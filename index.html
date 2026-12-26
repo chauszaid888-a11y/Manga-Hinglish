@@ -2692,6 +2692,7 @@
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
       import {
         getFirestore,
+        initializeFirestore,
         collection,
         doc,
         getDoc,
@@ -3186,6 +3187,53 @@
         return String(dismissedKey || "") !== currentKey;
       }
 
+      function isFirestoreOfflineError(err) {
+        if (!err) return false;
+        const code = String(err.code || "").toLowerCase();
+        const msg = String(err.message || "");
+        return (
+          code === "unavailable" ||
+          /client is offline|could not reach cloud firestore|failed to get document because the client is offline|failed to fetch|networkerror/i.test(msg)
+        );
+      }
+
+      function isReaderChapterUrl(rawUrl) {
+        const value = String(rawUrl || "").trim();
+        if (!value) return false;
+        try {
+          const parsed = new URL(value, "https://example.invalid/");
+          const pathname = String(parsed.pathname || "").toLowerCase();
+          return pathname.endsWith("/reader.html") && parsed.searchParams.has("id");
+        } catch {
+          return /(?:^|\/)reader\.html\?.*(?:^|&)id=/i.test(value);
+        }
+      }
+
+      function getAdGateCopy(rawUrl) {
+        if (isReaderChapterUrl(rawUrl)) {
+          return {
+            isReader: true,
+            countdownText: () => "Preparing chapter...",
+            readyText: "Your chapter is ready.",
+            buttonLabel: "Open Chapter",
+            instructionText: (gateSeconds) =>
+              gateSeconds > 0
+                ? `Support us — please stay on this screen for ${gateSeconds} second${gateSeconds === 1 ? "" : "s"} to unlock your chapter.`
+                : "Your chapter is ready below."
+          };
+        }
+        return {
+          isReader: false,
+          countdownText: (secondsLeft) => `Preparing Telegram link in ${secondsLeft}s...`,
+          readyText: "Your Telegram link is ready.",
+          buttonLabel: "Open in Telegram ↗",
+          instructionText: (gateSeconds) =>
+            gateSeconds > 0
+              ? `Support us — please stay on this screen for ${gateSeconds} second${gateSeconds === 1 ? "" : "s"} to unlock your Telegram link.`
+              : "Your Telegram link is ready below."
+        };
+      }
+
       // =========================================================================
       // FIREBASE INITIALIZATION
       // =========================================================================
@@ -3197,7 +3245,11 @@
       if (isConfigReady) {
         try {
           const app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
+          try {
+            db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+          } catch {
+            db = getFirestore(app);
+          }
         } catch (err) {
           initError = err;
         }
@@ -3553,6 +3605,8 @@
             console.warn(
               "settings/social_links read denied by Firestore rules; using default links until rules are published."
             );
+          } else if (isFirestoreOfflineError(err)) {
+            console.warn("settings/social_links unavailable (client offline or slow network); keeping cached/default links.");
           } else {
             console.error("Failed to load settings/social_links from Firestore:", err);
           }
@@ -4134,7 +4188,11 @@
           }
           if (forceRefresh) showReaderToast("Catalog refreshed.");
         } catch (err) {
-          console.error("Firestore series load error:", err);
+          if (isFirestoreOfflineError(err)) {
+            console.warn("Firestore series temporarily unavailable (client offline or slow network).");
+          } else {
+            console.error("Firestore series load error:", err);
+          }
           if (!silent) {
             if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
               appState.seriesList = cached.items;
@@ -4260,7 +4318,12 @@
           }
           return mapped;
         } catch (err) {
-          console.error("Firestore single series load error:", err);
+          if (isFirestoreOfflineError(err)) {
+            delete appState.missingSeriesFetchTried[seriesId];
+            console.warn(`Firestore single series "${seriesId}" unavailable (client offline or slow network); using cached data if available.`);
+          } else {
+            console.error("Firestore single series load error:", err);
+          }
           return existing || null;
         }
       }
@@ -4340,6 +4403,7 @@
             const q = query(colRef, orderBy("chapterNo", "desc"), limit(CHAPTER_QUERY_LIMIT));
             snapshot = await getDocs(q);
           } catch (orderErr) {
+            if (isFirestoreOfflineError(orderErr)) throw orderErr;
             console.error(`Firestore ordered chapters query failed for "${seriesId}", falling back to unordered query:`, orderErr);
             orderedQuery = false;
             const fallbackQ = query(colRef, limit(CHAPTER_QUERY_LIMIT));
@@ -4373,7 +4437,11 @@
           if (appState.activeSeriesId === seriesId) appState.chaptersError = null;
           return chapters;
         } catch (err) {
-          console.error(`Firestore chapters load error (${seriesId}):`, err);
+          if (isFirestoreOfflineError(err)) {
+            console.warn(`Firestore chapters for "${seriesId}" unavailable (client offline or slow network).`);
+          } else {
+            console.error(`Firestore chapters load error (${seriesId}):`, err);
+          }
           appState.chaptersErrorBySeries[seriesId] = "Could not load chapters from Firestore. Please try again.";
           if (appState.activeSeriesId === seriesId) {
             appState.chaptersError = appState.chaptersErrorBySeries[seriesId];
@@ -5617,13 +5685,12 @@
         els.adGateSeriesTitle.textContent = series.title;
         els.adGateChapterTitle.textContent = formatChapterLabel(chapter);
         els.adGateActionBtn.setAttribute("href", "#pending");
+        const gateCopy = getAdGateCopy(safeTgUrl);
         if (els.adGateInstruction) {
           if (!safeTgUrl) {
             els.adGateInstruction.textContent = "This chapter link is currently unavailable.";
-          } else if (gateSeconds > 0) {
-            els.adGateInstruction.textContent = `Support us — please stay on this screen for ${gateSeconds} second${gateSeconds === 1 ? "" : "s"} to unlock your Telegram link.`;
           } else {
-            els.adGateInstruction.textContent = "Your Telegram link is ready below.";
+            els.adGateInstruction.textContent = gateCopy.instructionText(gateSeconds);
           }
         }
         if (els.adGateCountdownPanel) {
@@ -5693,10 +5760,13 @@
         els.countdownRingFill.style.strokeDashoffset = String(dashOffset);
         els.countdownProgressBar.style.width = `${progressPct}%`;
 
+        const pendingUrl = appState.pendingChapter ? appState.pendingChapter.safeTgUrl : "";
+        const gateCopy = getAdGateCopy(pendingUrl);
+
         if (remainingMs > 0) {
           els.countdownStatusText.textContent = isPaused
             ? "Paused — return to continue"
-            : `Preparing Telegram link in ${secondsLeft}s...`;
+            : gateCopy.countdownText(secondsLeft);
           els.adGateActionBtn.textContent = isPaused
             ? `Paused (${secondsLeft}s left)`
             : `Please wait ${secondsLeft}s...`;
@@ -5706,8 +5776,7 @@
           els.adGateActionBtn.setAttribute("aria-disabled", "true");
           els.adGateActionBtn.setAttribute("tabindex", "-1");
         } else {
-          const unlockedUrl = appState.pendingChapter ? appState.pendingChapter.safeTgUrl : "";
-          if (!unlockedUrl) {
+          if (!pendingUrl) {
             els.countdownStatusText.textContent = "This chapter link is invalid or unavailable.";
             els.adGateActionBtn.textContent = "Link Unavailable";
             els.adGateActionBtn.setAttribute("href", "#pending");
@@ -5717,9 +5786,9 @@
             els.adGateActionBtn.setAttribute("tabindex", "-1");
             return;
           }
-          els.countdownStatusText.textContent = "Your Telegram link is ready.";
-          els.adGateActionBtn.textContent = "Open in Telegram ↗";
-          els.adGateActionBtn.setAttribute("href", unlockedUrl);
+          els.countdownStatusText.textContent = gateCopy.readyText;
+          els.adGateActionBtn.textContent = gateCopy.buttonLabel;
+          els.adGateActionBtn.setAttribute("href", pendingUrl);
           els.adGateActionBtn.classList.remove("is-disabled");
           els.adGateActionBtn.classList.add("is-ready");
           els.adGateActionBtn.setAttribute("aria-disabled", "false");
@@ -6100,6 +6169,14 @@
           }
         } catch {
           if (db) fetchSiteSettings({ forceRefresh: true, silent: true });
+        }
+      });
+
+      window.addEventListener("online", () => {
+        if (!db) return;
+        fetchSiteSettings({ silent: true });
+        if (appState.seriesError || appState.seriesList.length === 0) {
+          fetchAllSeries({ forceRefresh: false, silent: false });
         }
       });
 
