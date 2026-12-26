@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#09090b">
+  <title>Manga-Hinglish Reader</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Sticky minimal top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 52px;
+      padding: 0 12px;
+      padding-top: env(safe-area-inset-top);
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #27272a;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      color: #f4f4f5;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .back-btn:hover,
+    .back-btn:active {
+      background: #27272a;
+    }
+
+    .chapter-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f4f4f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .page-counter {
+      min-width: 52px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #a1a1aa;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Zero-gap vertical webtoon image stack */
+    .reader-stage {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      line-height: 0;
+      font-size: 0;
+      background: #09090b;
+    }
+
+    .page-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      vertical-align: top;
+      background: #09090b;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Fallback card if an individual image fails to load */
+    .page-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 160px;
+      padding: 20px 16px;
+      background: #111113;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+      line-height: 1.4;
+      font-size: 13px;
+      color: #a1a1aa;
+      text-align: center;
+    }
+
+    /* Status / Loading / Error states */
+    .state-box {
+      max-width: 440px;
+      margin: 64px auto;
+      padding: 28px 20px;
+      text-align: center;
+      color: #a1a1aa;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 14px;
+      border: 3px solid #27272a;
+      border-top-color: #f4f4f5;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .state-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+
+    .state-msg {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #a1a1aa;
+    }
+
+    .btn-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid #3f3f46;
+      background: #18181b;
+      color: #f4f4f5;
+      font: 600 13px/1 inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-btn.primary {
+      background: #f4f4f5;
+      border-color: #f4f4f5;
+      color: #09090b;
+    }
+
+    /* Minimal end-of-chapter footer (outside zero-gap stack) */
+    .reader-footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px calc(36px + env(safe-area-inset-bottom));
+      text-align: center;
+      border-top: 1px solid #18181b;
+    }
+
+    .footer-note {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #71717a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Chapter navigation">
+    <a href="index.html" class="back-btn" aria-label="Back to Manga-Hinglish home">&larr; Back</a>
+    <h1 id="chapter-title" class="chapter-title">Loading chapter&hellip;</h1>
+    <span id="page-counter" class="page-counter" aria-live="polite">&ndash;</span>
+  </header>
+
+  <main>
+    <div id="loading-state" class="state-box" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="state-title">Loading chapter</p>
+      <p class="state-msg">Fetching pages from edge cache&hellip;</p>
+    </div>
+
+    <div id="error-state" class="state-box hidden" role="alert">
+      <p id="error-title" class="state-title">Unable to load chapter</p>
+      <p id="error-msg" class="state-msg"></p>
+      <div class="btn-row">
+        <button id="retry-btn" type="button" class="action-btn primary">Retry</button>
+        <a href="index.html" class="action-btn">Back to Library</a>
+      </div>
+    </div>
+
+    <section id="reader-stage" class="reader-stage hidden" aria-label="Chapter pages"></section>
+
+    <footer id="reader-footer" class="reader-footer hidden">
+      <p class="footer-note">End of chapter &mdash; Manga-Hinglish</p>
+      <div class="btn-row">
+        <button id="top-btn" type="button" class="action-btn">Back to Top</button>
+        <a href="index.html" class="action-btn primary">Back to Library</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 👇 PASTE YOUR CLOUDFLARE WORKER URL HERE (no trailing slash)
+    // Example: const WORKER_BASE_URL = "https://mangahinglishbot.YOUR-SUBDOMAIN.workers.dev";
+    // =========================================================================
+    const WORKER_BASE_URL = "https://mangahinglishbot.chauszaid888.workers.dev";
+
+    const titleEl = document.getElementById("chapter-title");
+    const counterEl = document.getElementById("page-counter");
+    const loadingEl = document.getElementById("loading-state");
+    const errorEl = document.getElementById("error-state");
+    const errorTitleEl = document.getElementById("error-title");
+    const errorMsgEl = document.getElementById("error-msg");
+    const retryBtn = document.getElementById("retry-btn");
+    const stageEl = document.getElementById("reader-stage");
+    const footerEl = document.getElementById("reader-footer");
+    const topBtn = document.getElementById("top-btn");
+
+    const params = new URLSearchParams(window.location.search);
+    const chapterId = (params.get("id") || "").trim();
+    const baseUrl = WORKER_BASE_URL.trim().replace(/\/+$/, "");
+
+    let observer = null;
+
+    function showError(title, message, allowRetry) {
+      loadingEl.classList.add("hidden");
+      stageEl.classList.add("hidden");
+      footerEl.classList.add("hidden");
+      errorTitleEl.textContent = title;
+      errorMsgEl.textContent = message;
+      retryBtn.classList.toggle("hidden", !allowRetry);
+      errorEl.classList.remove("hidden");
+      titleEl.textContent = title;
+      counterEl.textContent = "–";
+    }
+
+    function createPageImage(imgUrl, index, total) {
+      const img = document.createElement("img");
+      img.className = "page-img";
+      img.alt = "Page " + (index + 1) + " of " + total;
+      img.decoding = "async";
+      img.loading = index < 3 ? "eager" : "lazy";
+      if (index === 0) {
+        img.setAttribute("fetchpriority", "high");
+      }
+      img.dataset.page = String(index + 1);
+      img.referrerPolicy = "no-referrer";
+      img.src = imgUrl;
+
+      img.addEventListener("error", function handleImgError() {
+        const errCard = document.createElement("div");
+        errCard.className = "page-error";
+        errCard.dataset.page = String(index + 1);
+
+        const label = document.createElement("span");
+        label.textContent = "Page " + (index + 1) + " failed to load.";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "action-btn";
+        btn.textContent = "Retry Page " + (index + 1);
+        btn.addEventListener("click", function () {
+          const freshImg = createPageImage(imgUrl, index, total);
+          errCard.replaceWith(freshImg);
+          if (observer) observer.observe(freshImg);
+        });
+
+        errCard.appendChild(label);
+        errCard.appendChild(btn);
+        img.replaceWith(errCard);
+        if (observer) observer.observe(errCard);
+      }, { once: true });
+
+      return img;
+    }
+
+    function setupPageCounter(total) {
+      counterEl.textContent = "1 / " + total;
+      if (!("IntersectionObserver" in window)) return;
+
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver(function (entries) {
+        let bestPage = null;
+        let bestRatio = 0;
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
+            const p = Number(entry.target.dataset.page || "0");
+            if (p > 0) {
+              bestRatio = entry.intersectionRatio;
+              bestPage = p;
+            }
+          }
+        }
+        if (bestPage !== null) {
+          counterEl.textContent = bestPage + " / " + total;
+        }
+      }, {
+        rootMargin: "-40% 0px -40% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1]
+      });
+
+      const items = stageEl.children;
+      for (let i = 0; i < items.length; i++) {
+        observer.observe(items[i]);
+      }
+    }
+
+    async function loadChapter() {
+      if (!chapterId || !/^[A-Za-z0-9_-]{3,80}$/.test(chapterId)) {
+        showError("Invalid Chapter Link", "This link is missing a valid chapter ID. Please go back and tap the chapter again.", false);
+        return;
+      }
+
+      if (!baseUrl || baseUrl.includes("YOUR-WORKER-SUBDOMAIN")) {
+        showError("Reader Setup Needed", "Paste your Cloudflare Worker URL into WORKER_BASE_URL inside reader.html.", false);
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      stageEl.classList.add("hidden");
+      footerEl.classList.add("hidden");
+      loadingEl.classList.remove("hidden");
+      stageEl.textContent = "";
+
+      try {
+        const res = await fetch(baseUrl + "/api/chapter?id=" + encodeURIComponent(chapterId), {
+          method: "GET",
+          mode: "cors"
+        });
+        const data = await res.json().catch(function () { return null; });
+
+        if (!res.ok || !data || !data.ok || !Array.isArray(data.files) || data.files.length === 0) {
+          const msg = (data && data.error) ? data.error : "Chapter could not be found. It may have been removed or the link is outdated.";
+          showError(res.status === 404 ? "Chapter Not Found" : "Could Not Load Chapter", msg, res.status >= 500);
+          return;
+        }
+
+        const chapterTitle = String(data.title || "Chapter").trim() || "Chapter";
+        titleEl.textContent = chapterTitle;
+        document.title = chapterTitle + " — Manga-Hinglish";
+
+        const frag = document.createDocumentFragment();
+        const total = data.files.length;
+        for (let i = 0; i < total; i++) {
+          const fid = String(data.files[i] || "").trim();
+          if (!/^[A-Za-z0-9_-]{10,200}$/.test(fid)) continue;
+          const imgUrl = baseUrl + "/api/img?fid=" + encodeURIComponent(fid);
+          frag.appendChild(createPageImage(imgUrl, i, total));
+        }
+
+        if (!frag.childNodes.length) {
+          showError("Empty Chapter", "No valid image pages were found for this chapter.", false);
+          return;
+        }
+
+        stageEl.appendChild(frag);
+        loadingEl.classList.add("hidden");
+        stageEl.classList.remove("hidden");
+        footerEl.classList.remove("hidden");
+        setupPageCounter(stageEl.children.length);
+      } catch (err) {
+        showError("Connection Error", "Could not reach the chapter server. Please check your internet and try again.", true);
+      }
+    }
+
+    retryBtn.addEventListener("click", loadChapter);
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    loadChapter();
+  </script>
+</body>
+</html>
