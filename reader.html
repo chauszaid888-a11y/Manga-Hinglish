@@ -6,6 +6,8 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#09090b">
   <title>Manga-Hinglish Reader</title>
+  <link rel="preconnect" href="https://mangahinglishbot.chauszaid888.workers.dev">
+  <link rel="preconnect" href="https://mangahinglishbot.chauszaid888.workers.dev" crossorigin>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -111,6 +113,11 @@
       background: #09090b;
       user-select: none;
       -webkit-user-drag: none;
+    }
+
+    /* Reserve viewport height until loaded so off-screen images don't collapse to 0px and all fetch at once */
+    .page-img:not([data-loaded]) {
+      min-height: 100vh;
     }
 
     /* Fallback card if an individual image fails to load */
@@ -292,13 +299,15 @@
       img.className = "page-img";
       img.alt = "Page " + (index + 1) + " of " + total;
       img.decoding = "async";
-      img.loading = index < 3 ? "eager" : "lazy";
       if (index === 0) {
         img.setAttribute("fetchpriority", "high");
       }
       img.dataset.page = String(index + 1);
+      img.dataset.src = imgUrl;
       img.referrerPolicy = "no-referrer";
-      img.src = imgUrl;
+      img.addEventListener("load", function () {
+        img.dataset.loaded = "1";
+      }, { once: true });
 
       img.addEventListener("error", function handleImgError() {
         const errCard = document.createElement("div");
@@ -315,6 +324,7 @@
         btn.addEventListener("click", function () {
           const freshImg = createPageImage(imgUrl, index, total);
           errCard.replaceWith(freshImg);
+          loadPage(freshImg);
           if (observer) observer.observe(freshImg);
         });
 
@@ -325,6 +335,40 @@
       }, { once: true });
 
       return img;
+    }
+
+    const PRELOAD_AHEAD = 3;
+    let loader = null;
+
+    function loadPage(el) {
+      if (el && el.dataset.src && !el.getAttribute("src")) {
+        el.src = el.dataset.src;
+      }
+    }
+
+    function setupLoader() {
+      const pages = Array.from(stageEl.children);
+      if (!("IntersectionObserver" in window)) {
+        pages.forEach(loadPage);
+        return;
+      }
+      if (loader) loader.disconnect();
+      loader = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const kids = stageEl.children;
+          const i = Array.prototype.indexOf.call(kids, entry.target);
+          if (i < 0) return;
+          for (let j = i; j <= i + PRELOAD_AHEAD; j++) {
+            loadPage(kids[j]);
+          }
+          loader.unobserve(entry.target);
+        });
+      }, { rootMargin: "300px 0px" });
+
+      pages.forEach(function (el) {
+        loader.observe(el);
+      });
     }
 
     function setupPageCounter(total) {
@@ -411,6 +455,7 @@
         loadingEl.classList.add("hidden");
         stageEl.classList.remove("hidden");
         footerEl.classList.remove("hidden");
+        setupLoader();
         setupPageCounter(stageEl.children.length);
       } catch (err) {
         showError("Connection Error", "Could not reach the chapter server. Please check your internet and try again.", true);
