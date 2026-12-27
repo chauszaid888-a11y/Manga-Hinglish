@@ -469,5 +469,25 @@
 
     loadChapter();
   </script>
+  <!-- Cloudflare Web Analytics (with self-ignore filter) -->
+  <script>
+    (function () {
+      var ignoreMe = false;
+      try {
+        if (new URLSearchParams(location.search).get('me') === '1') {
+          localStorage.setItem('ignore_me', '1');
+        }
+        ignoreMe = localStorage.getItem('ignore_me') === '1';
+      } catch (e) {}
+      if (!ignoreMe) {
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "29dee4926f444e31ab25951dab111c03"}');
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
