@@ -337,7 +337,7 @@
       return img;
     }
 
-    const PRELOAD_AHEAD = 3;
+    const PRELOAD_AHEAD = 1;
     let loader = null;
 
     function loadPage(el) {
@@ -364,7 +364,7 @@
           }
           loader.unobserve(entry.target);
         });
-      }, { rootMargin: "300px 0px" });
+      }, { rootMargin: "100% 0px" });
 
       pages.forEach(function (el) {
         loader.observe(el);
